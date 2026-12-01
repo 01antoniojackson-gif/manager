@@ -1,0 +1,114 @@
+// Teste de ponta a ponta do sino de notificações, dos ícones de tema e do seletor de paletas, no modo local.
+// Uso: node tools/testes/t_notificacoes.js   (precisa do Playwright com o Chromium instalado)
+const path = require('path');
+const fs = require('fs');
+const { chromium } = require('playwright');
+
+const APP = 'file://' + path.resolve(__dirname, '../../index.html');
+const SAIDA = path.resolve(__dirname, 'saida');
+let falhas = 0;
+function confere(nome, ok, extra) { console.log((ok ? 'OK    ' : 'FALHOU ') + nome + (extra != null ? ' · ' + extra : '')); if (!ok) falhas++; }
+function dia(n) { const d = new Date(Date.now() + n * 864e5); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
+(async () => {
+  fs.mkdirSync(SAIDA, { recursive: true });
+  const nav = await chromium.launch();
+  const ctx = await nav.newContext({ viewport: { width: 1280, height: 860 } });
+  const pg = await ctx.newPage();
+  const erros = [];
+  pg.on('pageerror', e => erros.push(e.message));
+  await pg.goto(APP); await pg.waitForTimeout(600);
+  const painel = async () => (await pg.textContent('.npan')) || '';
+  const badge = async () => { const b = await pg.$('.bell .bdg'); return b ? +(await b.textContent()) : 0; };
+  const abre = async () => { if (!(await pg.$('.npan'))) await pg.click('.bell'); await pg.waitForTimeout(120); };
+
+  // Ícones de tema
+  const tm = await pg.$$eval('.seg.thm button', x => x.map(b => [b.getAttribute('data-theme'), !!b.querySelector('svg use'), b.getAttribute('aria-label')]));
+  confere('tema com ícones de lua, sol e auto', tm.length === 3 && tm.every(t => t[1]) && tm[0][2] === 'Tema escuro' && tm[1][2] === 'Tema claro', JSON.stringify(tm));
+  const usos = await pg.$$eval('.seg.thm use', x => x.map(u => u.getAttribute('href') || u.getAttribute('xlink:href')));
+  confere('lua no escuro, sol no claro, meio círculo no auto', usos.join(',') === '#lua,#sol,#auto', usos.join(','));
+
+  // Sino: horímetros sem leitura já aparecem
+  await pg.click('.rail [data-go="mapa"]'); await pg.waitForTimeout(100);
+  const n0 = await badge();
+  confere('sino no topo com número de avisos', n0 >= 1, n0);
+  await abre();
+  confere('painel com Em andamento e Pendências', (await painel()).includes('Em andamento') && (await painel()).includes('Nada em andamento') && (await painel()).includes('8 horímetros sem atualização'));
+  await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
+  confere('Esc fecha o painel', !(await pg.$('.npan')));
+  await abre(); await pg.click('#main h1'); await pg.waitForTimeout(100);
+  confere('clicar fora fecha o painel', !(await pg.$('.npan')));
+  confere('sem faixas de "Continuar" nas telas', !(await pg.textContent('#main')).includes('Continuar'));
+
+  // Em andamento: conferência aberta, conferência só no aparelho, avaliação
+  await pg.evaluate(async (hoje) => {
+    const im = window.__im, D = im.D, a = D.aspersores.p10.itens.filter(x => x.t === 'a');
+    D.conferencias.ab = { pivo: 'p09', ini: '2026-11-28', status: 'aberta', itens: { 3: { r: 'ok', e: 6 }, 5: { r: 'ok', e: 6 } }, resp: 'João', total: 161 };
+    const it = {}; a.forEach((x, k) => { it[x.s] = k < 3 ? { r: 'dif', e: x.b, b: null, sem: true } : { r: 'ok', e: x.b }; });
+    D.conferencias.fin = { pivo: 'p10', ini: hoje, fim: hoje, status: 'finalizada', itens: it, resp: 'Ana', total: 106 };
+    await im.kvSet('conf:p05', { id: 'cfloc', pivo: 'p05', ini: hoje, itens: { 4: { r: 'ok', e: 6 } }, vao: 1 });
+    await im.kvSet('draft', { pivo: 'p01', k: 4, n: 20 });
+    im.refreshDraftBanner();
+  }, dia(0));
+  await pg.waitForTimeout(300);
+  await abre();
+  let t = await painel();
+  confere('avaliação em andamento no sino', t.includes('Avaliação de uniformidade em andamento') && t.includes('Pivô 01 · coletor 4 de 20'));
+  confere('conferência aberta de outro dia no sino', t.includes('Conferência de bocais aberta') && t.includes('Pivô 09 · 2 de 161') && t.includes('o ideal é terminar no dia'));
+  confere('conferência só no aparelho no sino', t.includes('Conferência de bocais não salva') && t.includes('Pivô 05'));
+  confere('trocas pendentes no sino', t.includes('3 bocais a trocar') && t.includes('Pivô 10 (3)'));
+  await pg.screenshot({ path: path.join(SAIDA, 'sino.png') });
+
+  // Cancelar a avaliação (pede confirmação)
+  await pg.click('.npan [data-act="descAval"]'); await pg.waitForTimeout(100);
+  confere('cancelar pede confirmação', (await pg.textContent('.npan [data-act="descAval"]')).includes('Confirmar'));
+  await pg.click('.npan [data-act="descAval"]'); await pg.waitForTimeout(300);
+  confere('avaliação descartada sai do sino', !(await painel()).includes('Avaliação de uniformidade'));
+  // Cancelar a conferência aberta
+  await pg.click('.npan [data-act="confCan"]'); await pg.waitForTimeout(100);
+  await pg.click('.npan [data-act="confCan"]'); await pg.waitForTimeout(300);
+  confere('conferência cancelada pelo sino fica no histórico', (await pg.evaluate(() => window.__im.D.conferencias.ab.status)) === 'cancelada' && !(await painel()).includes('Pivô 09 · 2 de 161'));
+  // Continuar a conferência do aparelho
+  await pg.click('.npan [data-act="confNova"][data-id="p05"]'); await pg.waitForSelector('#wiz .cfi');
+  confere('Continuar abre a conferência e fecha o painel', (await pg.textContent('#wiz .wbar b')).includes('Pivô 05 · 1 de') && !(await pg.$('.npan')));
+  await pg.click('#wiz [data-cx]'); await pg.waitForTimeout(300);
+
+  // Pendências: Ver e Dispensar hoje
+  await abre();
+  const nAntes = await badge();
+  await pg.click('.npan .nit:has-text("horímetros") [data-act="nDis"]'); await pg.waitForTimeout(150);
+  confere('dispensar hoje diminui o número e marca o aviso', (await badge()) === nAntes - 1 && (await painel()).includes('dispensado hoje'));
+  await pg.click('.npan .nit:has-text("bocais a trocar") [data-act="pendVer"]'); await pg.waitForTimeout(400);
+  confere('Ver leva às trocas do pivô', (await pg.textContent('.ptitle')).includes('Pivô 10') && !!(await pg.$('#cardTroca')) && !(await pg.$('.npan')));
+  await abre();
+  await pg.click('.npan .nit:has-text("horímetros") [data-act="nIr"]'); await pg.waitForTimeout(300);
+  confere('Ver horímetros leva à aba Pivôs', (await pg.textContent('.top h1')) === 'Pivôs' && !!(await pg.$('#cardHor')));
+  // aviso some quando resolvido
+  await pg.evaluate(() => { const c = window.__im.D.conferencias.fin; Object.values(c.itens).forEach(i => { if (i.r === 'dif') i.corr = '2026-12-01'; }); });
+  await abre(); await pg.waitForTimeout(100);
+  confere('trocas resolvidas somem do sino', !(await painel()).includes('a trocar'));
+  await pg.keyboard.press('Escape');
+
+  // Paleta de todos: Oliva e cana
+  await pg.click('.rail [data-go="cfg"]'); await pg.waitForTimeout(100);
+  confere('quadro de teste de paletas saiu', !(await pg.$('#cardPal')));
+  const ac = await pg.evaluate(() => [document.documentElement.getAttribute('data-pal'), getComputedStyle(document.documentElement).getPropertyValue('--ac').trim()]);
+  confere('Oliva e cana no escuro: verde-cana', ac[0] === 'oliva' && ac[1] === '#a9c45c', ac.join(' '));
+  await pg.click('.seg.thm [data-theme="light"]'); await pg.waitForTimeout(100);
+  confere('Oliva e cana no claro: verde-oliva', (await pg.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--ac').trim())) === '#556b1f');
+  await pg.evaluate(() => localStorage.setItem('im-pal', 'terra')); await pg.reload(); await pg.waitForTimeout(500);
+  confere('paleta de teste antiga é ignorada; tema continua guardado', (await pg.evaluate(() => document.documentElement.getAttribute('data-pal'))) === 'oliva' && (await pg.evaluate(() => document.documentElement.getAttribute('data-theme'))) === 'light');
+
+  // Celular: só ícones no tema, painel ocupa a largura
+  await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(150);
+  confere('no celular o tema mostra só os ícones', await pg.$eval('.seg.thm .tl', e => getComputedStyle(e).display === 'none'));
+  await abre();
+  const bx = await pg.$eval('.npan', e => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right)]; });
+  confere('painel no celular com 16 px de margem', bx[0] === 16 && bx[1] === 374, bx.join(','));
+  confere('sem rolagem lateral', (await pg.evaluate(() => document.documentElement.scrollWidth)) <= 390);
+
+  confere('sem erros de script na página', erros.length === 0, erros.join(' | '));
+  await nav.close();
+  console.log(falhas ? `\n${falhas} verificação(ões) falharam.` : '\nTudo certo.');
+  process.exit(falhas ? 1 : 0);
+})();

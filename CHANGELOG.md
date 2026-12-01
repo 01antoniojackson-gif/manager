@@ -1,5 +1,40 @@
 # Histórico de versões
 
+## 0.7.3 · 01/12/2026 · Oliva e cana
+
+- Oliva e cana passa a ser a paleta de todos, no claro e no escuro (escolha de 01/12/2026).
+- Sai o quadro "Paleta de cores · teste" de Configurações e as outras paletas; uma paleta de teste guardada no aparelho é ignorada.
+
+## 0.7.2 · 01/12/2026 · paletas em verde, roxo e vermelho
+
+Aprovada em 01/12/2026 (itens 100 e 101). Paleta escolhida: Oliva e cana.
+
+Feita a partir do pedido de 01/12: mais opções além das sem azul, em tons de verde, roxo e vermelho.
+
+- 4 paletas novas, com claro e escuro: Verde-mata, Verde-menta, Ameixa e Telha. Contraste conferido; cores de situação com o trio validado para daltonismo (na Telha, o “Vencida” puxa mais para o carmim para não se confundir com o destaque).
+- O quadro de teste em Configurações mostra 9 opções; Terra e cerrado continua o padrão.
+
+## 0.7.1 · 01/12/2026 · Terra e cerrado e paletas sem azul
+
+Feita a partir da escolha de 01/12: Terra e cerrado como paleta, mas com mais opções que não sejam azuis para comparar.
+
+- Terra e cerrado passa a ser a paleta padrão de todos, no claro e no escuro.
+- 4 paletas novas sem azul, com claro e escuro: Café e palha, Oliva e cana, Vinho e areia e Mostarda e grafite. Contraste conferido e o mesmo trio de cores de situação, validado para daltonismo.
+- O quadro de teste em Configurações mostra só Terra e cerrado e as 4 novas; as azuis saem do quadro (quem já tinha escolhido uma delas continua com ela até trocar).
+
+## 0.7.0 · 01/12/2026 · paletas, ícones de tema e notificações
+
+Aprovada por inteiro em 01/12/2026 (itens 94 a 97; o item 94 foi marcado como reprovado por engano). A paleta definitiva ainda vai ser escolhida.
+
+Feita a partir do pedido de 01/12: mais sugestões de paleta no claro e no escuro, ícones de sol e lua no tema, e um sino de notificações para as atividades que ficam em aberto e outros avisos. Respostas: seletor de paletas em Configurações para testar; notificações iguais para todos por enquanto (a separação por perfil fica para depois).
+
+- 4 paletas novas, cada uma com claro e escuro: Água e folha, Terra e cerrado, Céu limpo e Grafite e lima. A atual (Noite de campo) continua como padrão. Contraste conferido (texto 7:1, textos menores e botões 4,5:1) e cores de situação (em dia, próxima, vencida) conferidas para daltonismo.
+- Configurações: quadro "Paleta de cores · teste", que vale só no aparelho, até a escolha da paleta definitiva.
+- Tema com ícones: lua (escuro), sol (claro) e meio círculo (auto). No celular, só os ícones.
+- Sino de notificações no topo, com número de avisos. Em andamento: avaliação de uniformidade, inspeção e conferências de bocais (abertas ou só no aparelho), com Continuar e Cancelar. Pendências: bocais a trocar, tarefas da cartilha vencidas e próximas, horímetros desatualizados, apontamentos de irrigação para conferir (últimos 30 dias), mês fechado sem arquivar (editores) e pendências de checklist. Cada aviso leva à tela certa, some quando o assunto é resolvido e pode ser dispensado por hoje.
+- Saem das telas as faixas "Avaliação em andamento / Inspeção em andamento · Continuar".
+- Teste tools/testes/t_notificacoes.js; t_checklist.js passa a continuar a inspeção pelo sino.
+
 ## 0.6.2 · 01/12/2026 · histórico de conferências
 
 Aprovada por inteiro em 01/12/2026 (itens 91 a 93).

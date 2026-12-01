@@ -2,7 +2,7 @@
 
 App para gestão de pivôs centrais: mapa das áreas com a situação da manutenção, controle de horímetro, irrigação aplicada (consumo de água), cartilha de manutenção preventiva, checklist de inspeção diária e avaliação de uniformidade de irrigação (CUC e CUD), feitos no celular, no campo.
 
-**Versão 0.6.2 · histórico de conferências** (0.1.0 aprovada em 23/11/2026; 0.2.0 com ajustes em 24/11/2026; 0.3.0 em 25/11/2026; 0.3.1 a 0.5.1 em 26/11/2026; 0.5.2 em 27/11/2026; 0.6.0 em 30/11/2026; 0.6.1 em 01/12/2026; 0.6.2 em 01/12/2026).
+**Versão 0.7.3 · paleta Oliva e cana** (0.1.0 aprovada em 23/11/2026; 0.2.0 com ajustes em 24/11/2026; 0.3.0 em 25/11/2026; 0.3.1 a 0.5.1 em 26/11/2026; 0.5.2 em 27/11/2026; 0.6.0 em 30/11/2026; 0.6.1 em 01/12/2026; 0.6.2 em 01/12/2026; 0.7.0 em 01/12/2026; 0.7.2 em 01/12/2026; 0.7.3 aguardando aprovação).
 
 ## O que o app faz
 
@@ -96,6 +96,10 @@ docs/aprovacao-v0.5.2.html página de aprovação do arquivamento mensal
 docs/aprovacao-v0.6.0.html página de aprovação da conferência de bocais
 docs/aprovacao-v0.6.1.html página de aprovação das trocas pendentes
 docs/aprovacao-v0.6.2.html página de aprovação do histórico de conferências
+docs/aprovacao-v0.7.0.html página de aprovação das paletas e notificações
+docs/aprovacao-v0.7.1.html página de aprovação da paleta Terra e cerrado e das opções sem azul
+docs/aprovacao-v0.7.2.html página de aprovação das paletas em verde, roxo e vermelho
+docs/aprovacao-v0.7.3.html página de aprovação da paleta Oliva e cana
 docs/padrao-pagina-aprovacao.md  padrão das páginas de aprovação
 tools/build.py             gera index.html (ou dist/ para publicar no Claude)
 tools/aprovacao_src.html   fonte da página de aprovação (as imagens entram no lugar de /*SHOTS*/)
@@ -105,6 +109,7 @@ tools/testes/t_aspersores.js teste da aba Aspersores, com valores lidos das cart
 tools/testes/t_cartilha.js  teste da Cartilha de manutenção (situação, registros, ocorrências, PDF e Excel)
 tools/testes/t_horimetros.js teste da atualização semanal dos horímetros
 tools/testes/t_conferencia.js teste da conferência de bocais
+tools/testes/t_notificacoes.js teste do sino de notificações, dos ícones de tema e das paletas
 tools/testes/t_irrigacao.js teste da irrigação aplicada (histórico contra a TDin, WhatsApp, relatórios)
 ```
 

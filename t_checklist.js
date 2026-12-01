@@ -110,8 +110,10 @@ function confere(nome, ok, extra) { console.log((ok ? 'OK    ' : 'FALHOU ') + no
   await pg.click('[data-k="next"]'); await resp('e1', 'C'); await resp('e2', 'NC'); await pg.fill('[data-kf="e2|obs"]', 'Ferrugem');
   await pg.waitForTimeout(400); await pg.click('[data-kx="1"]'); await pg.waitForTimeout(300);
   await pg.reload(); await pg.waitForTimeout(800);
-  confere('aviso de inspeção em andamento', (await pg.textContent('#main')).includes('Inspeção em andamento'));
-  await pg.click('[data-act="continuarCk"]'); await pg.waitForSelector('[data-kf="e2|obs"]');
+  confere('sem faixa de inspeção em andamento na tela', !(await pg.textContent('#main')).includes('Inspeção (checklist) em andamento'));
+  await pg.click('.bell'); await pg.waitForTimeout(150);
+  confere('sino mostra a inspeção em andamento', (await pg.textContent('.npan')).includes('Inspeção (checklist) em andamento'));
+  await pg.click('.npan [data-act="continuarCk"]'); await pg.waitForSelector('[data-kf="e2|obs"]');
   confere('rascunho mantém respostas', (await pg.inputValue('[data-kf="e2|obs"]')) === 'Ferrugem');
   await pg.click('[data-kx="1"]');
 
