@@ -2,7 +2,7 @@
 
 App para gestão de pivôs centrais: mapa das áreas com a situação da manutenção, controle de horímetro, irrigação aplicada (consumo de água), cartilha de manutenção preventiva, checklist de inspeção diária e avaliação de uniformidade de irrigação (CUC e CUD), feitos no celular, no campo.
 
-**Versão 0.6.1 · trocas pendentes** (0.1.0 aprovada em 23/11/2026; 0.2.0 com ajustes em 24/11/2026; 0.3.0 em 25/11/2026; 0.3.1 a 0.5.1 em 26/11/2026; 0.5.2 em 27/11/2026; 0.6.0 em 30/11/2026; 0.6.1 aguardando aprovação).
+**Versão 0.6.2 · histórico de conferências** (0.1.0 aprovada em 23/11/2026; 0.2.0 com ajustes em 24/11/2026; 0.3.0 em 25/11/2026; 0.3.1 a 0.5.1 em 26/11/2026; 0.5.2 em 27/11/2026; 0.6.0 em 30/11/2026; 0.6.1 em 01/12/2026; 0.6.2 em 01/12/2026).
 
 ## O que o app faz
 
@@ -27,7 +27,7 @@ App para gestão de pivôs centrais: mapa das áreas com a situação da manuten
   - saídas tampadas (bujão), desenho do pivô com as torres e os bocais na cor, lista completa e quantidade de cada bocal;
   - dono e editores podem corrigir uma saída quando o campo for diferente da carta (a carta original fica guardada);
   - dados das cartas Senninger dos pivôs 01 a 06 (`dados/aspersores.json`), conferidos com a lista de materiais e a folha de instalação de cada carta. Pivôs 09 e 10 com as cartas SB-ARS-152-26 e SB-ARS-151-26 (Hunter, 27/11/2026).
-  - **Conferência de bocais**: o operador percorre o pivô vão por vão e marca OK ou Diferente (bocal que estava ou sem bocal) em cada saída; pode ser feita em partes; o resultado traz a lista "Falta trocar" (só o que ainda não foi trocado, por vão e saída do vão), a folha de troca em PDF, o texto para WhatsApp, as diferenças, PDF e Excel. O quadro "Trocas pendentes" mostra todos os pivôs.
+  - **Conferência de bocais**: o operador percorre o pivô vão por vão e marca OK ou Diferente (bocal que estava ou sem bocal) em cada saída; pode ser feita em partes; o resultado traz a lista "Falta trocar" (só o que ainda não foi trocado, por vão e saída do vão), a folha de troca em PDF, o texto para WhatsApp, as diferenças, PDF e Excel. O quadro "Trocas pendentes" mostra todos os pivôs, e o "Histórico de conferências" guarda todas as conferências (com filtro, gráfico de evolução por pivô e Excel). Só o dono pode excluir uma conferência; as abertas por engano são canceladas e continuam no histórico.
 - **Irrigação aplicada** (aba Irrigação):
   - **Lançar**, no escritório: cola as mensagens do grupo do WhatsApp ("Informação irrigação pivô…") e o app monta as linhas (turno, pivô, talhão, sentido, lâmina, hidrômetro, data); também dá para lançar direto na tabela. Linha com problema fica em vermelho e não é salva;
   - consumo pelo hidrômetro nos pivôs 01 a 04 ((final − inicial) × 10) e no RU35 (final − inicial); nos pivôs 05, 06, 09 e 10, sem hidrômetro, lâmina × área do talhão × 10. Sem leitura ou com leitura absurda, sai provisório pela lâmina e fica para conferir; casa de bomba e semana saem do pivô e da data;
@@ -95,6 +95,7 @@ docs/aprovacao-v0.5.1.html página de aprovação do consumo pelo hidrômetro
 docs/aprovacao-v0.5.2.html página de aprovação do arquivamento mensal
 docs/aprovacao-v0.6.0.html página de aprovação da conferência de bocais
 docs/aprovacao-v0.6.1.html página de aprovação das trocas pendentes
+docs/aprovacao-v0.6.2.html página de aprovação do histórico de conferências
 docs/padrao-pagina-aprovacao.md  padrão das páginas de aprovação
 tools/build.py             gera index.html (ou dist/ para publicar no Claude)
 tools/aprovacao_src.html   fonte da página de aprovação (as imagens entram no lugar de /*SHOTS*/)

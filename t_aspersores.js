@@ -81,7 +81,7 @@ function confere(nome, ok, extra) { console.log((ok ? 'OK    ' : 'FALHOU ') + no
 
   // resumo de bocais confere com a lista de materiais da carta (PC-01: 8 bocais nº 16,5)
   await pg.click('[data-ap="p01"]'); await pg.waitForTimeout(100);
-  const q = await pg.$$eval('.card:last-of-type tbody tr', x => x.map(t => t.textContent));
+  const q = await pg.$$eval('.card', cs => { const c = cs.find(e => (e.querySelector('h3') || {}).textContent?.startsWith('Bocais deste pivô')); return c ? [...c.querySelectorAll('tbody tr')].map(t => t.textContent) : []; });
   confere('PC-01 tem 8 bocais nº 16,5 (lista de materiais)', q.some(t => t.startsWith('16,5') && t.trim().endsWith('8')));
 
   // correção de uma saída (editor)

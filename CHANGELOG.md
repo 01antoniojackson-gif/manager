@@ -1,6 +1,20 @@
 # Histórico de versões
 
+## 0.6.2 · 01/12/2026 · histórico de conferências
+
+Aprovada por inteiro em 01/12/2026 (itens 91 a 93).
+
+Feita a partir do pedido de 01/12: deve ficar um histórico de todas as conferências realizadas. Respostas: só o dono (Administrador) pode excluir uma conferência; o gráfico de evolução entra.
+
+- Aba Aspersores: quadro "Histórico de conferências" com todos os pivôs, da mais recente para a mais antiga, com filtro por pivô e período, média de % OK e Excel (abas Conferências e Diferenças, com quem trocou e quando). Tocar na linha abre a conferência.
+- Nenhuma conferência se perde: "Excluir" só aparece para o dono do app. Conferência aberta pode ser cancelada; fica no histórico como "Cancelada", com data e quem cancelou, e sai das trocas pendentes.
+- Cada troca mostra quem trocou e quando ("Trocado 30/11" e o nome), na tela e no Excel. O botão da tabela de diferenças passa a se chamar "Marcar trocado".
+- Gráfico de evolução do % OK nas conferências finalizadas de cada pivô.
+- Tabela do pivô ganha a coluna "Trocadas".
+
 ## 0.6.1 · 01/12/2026 · trocas pendentes
+
+Aprovada por inteiro em 01/12/2026 (itens 88 a 90).
 
 Feita a partir do pedido de 01/12: um resumo só com os bocais que ainda faltam trocar (bocal errado e sem bocal), com o vão e a saída do vão.
 

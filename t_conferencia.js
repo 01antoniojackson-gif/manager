@@ -93,7 +93,7 @@ function confere(nome, ok, extra) { console.log((ok ? 'OK    ' : 'FALHOU ') + no
   confere('desenho destaca as 2 saídas diferentes', aneis === 2, aneis);
   await pg.screenshot({ path: path.join(SAIDA, 'conf-resultado.png'), fullPage: true });
   await pg.click('[data-act="confCorr"][data-s="5"]'); await pg.waitForTimeout(200);
-  confere('marcar corrigido', (await D())[cid].itens[5].corr && (await pg.textContent('#cardConf')).includes('Corrigido') && (await pg.textContent('#cardConf')).includes('1 já corrigida'));
+  confere('marcar corrigido', (await D())[cid].itens[5].corr && (await pg.textContent('#cardConf')).includes('Trocado 30/11'.replace('30/11', new Date().toLocaleDateString('pt-BR').slice(0, 5))) && (await pg.textContent('#cardConf')).includes('1 já corrigida'));
   const [dl] = await Promise.all([pg.waitForEvent('download'), pg.click('[data-act="confPdf"]')]);
   const pp = path.join(SAIDA, 'conferencia.pdf'); await dl.saveAs(pp); const pb = fs.readFileSync(pp).toString('latin1');
   confere('PDF da conferência com o que trocar e as diferenças', pb.startsWith('%PDF-') && pb.includes('O que trocar') && pb.includes('sem bocal') && pb.includes('corrigido'));
@@ -125,6 +125,39 @@ function confere(nome, ok, extra) { console.log((ok ? 'OK    ' : 'FALHOU ') + no
   // Mantém as funções de consulta
   await pg.click('[data-ap="p10"]'); await pg.fill('#aspQ', '1'); await pg.waitForTimeout(150);
   confere('consulta por vão continua funcionando', !!(await pg.$('#aspRes')));
+
+  // v0.6.2: cancelar, excluir só o dono, histórico geral, evolução
+  await pg.click('[data-ap="p09"]'); await pg.waitForTimeout(100);
+  await pg.click('[data-act="confCan"][data-id="velha"]'); await pg.waitForTimeout(100);
+  confere('cancelar pede confirmação', (await pg.textContent('[data-act="confCan"][data-id="velha"]')).includes('Confirmar'));
+  await pg.click('[data-act="confCan"][data-id="velha"]'); await pg.waitForTimeout(250);
+  const vel = await pg.evaluate(() => window.__im.D.conferencias.velha);
+  confere('conferência cancelada continua guardada, com data', vel && vel.status === 'cancelada' && vel.canc && vel.canc.em);
+  confere('cancelada aparece no histórico do pivô e libera nova conferência', (await pg.textContent('#cardConf')).includes('Cancelada') && (await pg.textContent('[data-act="confNova"]')).includes('Conferir bocais') && !(await pg.textContent('#cardConf')).includes('aberta desde'));
+  confere('cancelada não tem botão Cancelar', !(await pg.$('[data-act="confCan"][data-id="velha"]')));
+  confere('dono vê Excluir', !!(await pg.$('[data-act="confDel"][data-id="velha"]')));
+  await pg.evaluate(() => { window.__im.S.isOwner = false; }); await pg.click('[data-ap="p10"]'); await pg.click('[data-ap="p09"]'); await pg.waitForTimeout(100);
+  confere('quem não é o dono não vê Excluir', !(await pg.$('[data-act="confDel"]')));
+  await pg.evaluate(() => { window.__im.S.isOwner = true; });
+  // histórico geral
+  const hist = await pg.textContent('#cardHist');
+  confere('histórico geral lista as 2 conferências de todos os pivôs', (await pg.$$('#cardHist tbody tr')).length === 2 && hist.includes('Pivô 10') && hist.includes('Pivô 09') && hist.includes('Cancelada'), hist.slice(0, 200));
+  await pg.selectOption('#hcP', 'p10'); await pg.waitForTimeout(100);
+  confere('filtro por pivô', (await pg.$$('#cardHist tbody tr')).length === 1 && (await pg.textContent('#cardHist tbody')).includes('Pivô 10'));
+  await pg.selectOption('#hcP', ''); await pg.fill('#hcAte', '2026-06-30'); await pg.dispatchEvent('#hcAte', 'change'); await pg.waitForTimeout(100);
+  confere('filtro por período', (await pg.$$('#cardHist tbody tr')).length === 1 && (await pg.textContent('#cardHist tbody')).includes('02/01/2026'));
+  await pg.fill('#hcAte', ''); await pg.dispatchEvent('#hcAte', 'change'); await pg.waitForTimeout(100);
+  const [dh] = await Promise.all([pg.waitForEvent('download'), pg.click('[data-act="histXls"]')]);
+  const hp = path.join(SAIDA, 'historico.xlsx'); await dh.saveAs(hp); const hb = fs.readFileSync(hp).toString('utf8');
+  confere('Excel do histórico com as abas Conferências e Diferenças', hb.startsWith('PK') && hb.includes('name="Conferências"') && hb.includes('name="Diferenças"'));
+  await pg.click('#cardHist tbody tr:has-text("Pivô 10") [data-act="histVer"]'); await pg.waitForTimeout(250);
+  confere('tocar no histórico abre a conferência no pivô', (await pg.textContent('.ptitle')).includes('Pivô 10') && !!(await pg.$('.cfdet')));
+  // evolução
+  confere('evolução com 1 conferência: só o ponto', !!(await pg.$('#cardConf .cfev')) && !(await pg.$('#cardConf .cfev polyline')) && (await pg.textContent('#cardConf .cfev')).includes('98,1%'));
+  await pg.evaluate(() => { const D = window.__im.D, a = D.aspersores.p10.itens.filter(x => x.t === 'a'), it = {}; a.forEach((x, k) => { it[x.s] = k < 10 ? { r: 'dif', e: x.b, b: null, sem: true, corr: '2026-10-02' } : { r: 'ok', e: x.b }; }); D.conferencias.antiga = { pivo: 'p10', ini: '2026-10-01', fim: '2026-10-01', status: 'finalizada', itens: it, resp: 'Ana', total: 106 }; });
+  await pg.click('[data-ap="p09"]'); await pg.click('[data-ap="p10"]'); await pg.waitForTimeout(150);
+  confere('evolução com 2 conferências: linha de 90,6% para 98,1%', !!(await pg.$('#cardConf .cfev polyline')) && (await pg.textContent('#cardConf .cfev')).includes('90,6%') && (await pg.textContent('#cardConf .cfev')).includes('01/10'));
+  await pg.screenshot({ path: path.join(SAIDA, 'conf-historico.png'), fullPage: true });
 
   confere('sem erros de script na página', erros.length === 0, erros.join(' | '));
   await nav.close();

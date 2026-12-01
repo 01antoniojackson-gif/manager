@@ -238,6 +238,8 @@ details.card[open] summary{margin-bottom:10px}
 .pendl{display:flex;gap:8px;flex-wrap:wrap}.pendl button{display:grid;grid-template-columns:auto auto;column-gap:12px;align-items:center;text-align:left;border:1px solid var(--ln);border-radius:12px;background:var(--sf);padding:8px 12px;color:var(--tx);min-height:48px}.pendl button .bn{grid-row:1/3;grid-column:2;font-size:22px;margin:0}.pendl button.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
 @media (max-width:620px){.tri{grid-template-columns:1fr 1fr;align-items:start}.trs{grid-column:1/-1;display:flex;gap:8px;align-items:baseline}.tri .b2{grid-column:1/-1}}
 @media (max-width:620px){.cflist{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.cflist>div{padding:6px 8px;gap:8px}.cflist .bn{font-size:18px}.cflist b{font-size:13px}.cflist small{font-size:10.5px}}
+.cfev{margin-top:12px;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}.cfev svg{display:block;width:100%;height:auto;margin-top:4px}
+tr.cfcan td{color:var(--tx3)}.hcf{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:620px){.hcf{grid-template-columns:1fr 1fr}.hcf label:first-child{grid-column:1/-1}}
 </style>
 </head><body>
 <div class="shell">
@@ -354,7 +356,7 @@ function del(c,id){
 }
 function errMsg(e){var c=e&&e.code;return c==='invalid_argument'?'Seu acesso a esta página é só de leitura.':c==='quota_exceeded'?'O espaço de dados da página está cheio.':c==='timeout'||c==='unavailable'?'Sem conexão com o servidor.':'Não foi possível salvar ('+(c||'erro')+').';}
 
-function startLocal(why){S.mode='local';S.canEdit=true;localLoad();derive();schedule();}
+function startLocal(why){S.mode='local';S.canEdit=true;S.isOwner=true;localLoad();derive();schedule();}
 function startDb(db){
  DB=db;S.mode='db';var got={};
  var t=setTimeout(function(){S.stale=true;schedule();},10000);
@@ -376,7 +378,7 @@ function boot(){
  window.claude.use('db').then(function(db){if(db)startDb(db);else startLocal();},function(){startLocal();});
  window.claude.use('assets').then(function(a){ASSETS=a;},function(){});
  window.claude.use('downloads').then(function(d){DL=d;},function(){});
- window.claude.use('user').then(function(u){USER=u;if(!u)return;u.id().then(function(i){S.userId=i;});u.name().then(function(n){S.userName=n||'';});u.canEdit().then(function(v){S.canEdit=!!v;schedule();});},function(){});
+ window.claude.use('user').then(function(u){USER=u;if(!u)return;u.id().then(function(i){S.userId=i;});u.name().then(function(n){S.userName=n||'';});u.canEdit().then(function(v){S.canEdit=!!v;schedule();});if(u.isOwner)u.isOwner().then(function(v){S.isOwner=!!v;schedule();});},function(){});
 }
 
 function stPill(r){return '<span class="pill '+r.st+'">'+esc(r.txt)+'</span>';}
@@ -632,7 +634,10 @@ document.addEventListener('click',function(e){
  else if(act==='confCorr')confCorr(id,t.getAttribute('data-s'));
  else if(act==='confPdf'){try{var cn=D.conferencias[id],pn=pv(cn.pivo);salvarArquivo('Conferencia de bocais '+(pn?pn.nome:'')+' '+cn.ini+'.pdf',new Blob([buildPDFconf(id)],{type:'application/pdf'}));}catch(e){toast('Erro ao gerar o PDF.','crit');}}
  else if(act==='confXls'){try{var cx=D.conferencias[id],px=pv(cx.pivo);salvarArquivo('Conferencia de bocais '+(px?px.nome:'')+' '+cx.ini+'.xlsx',xlsxConf(id));}catch(e){toast('Erro ao gerar o Excel.','crit');}}
- else if(act==='confDel'){if(S.cfmDel!==id){S.cfmDel=id;schedule();setTimeout(function(){if(S.cfmDel===id){S.cfmDel=null;schedule();}},5000);return;}S.cfmDel=null;if(S.cfSel===id)S.cfSel=null;del('conferencias',id).then(function(){toast('Conferência excluída.');}).catch(function(e){toast(errMsg(e),'crit');});}
+ else if(act==='confCan'){if(S.cfmCan!==id){S.cfmCan=id;schedule();setTimeout(function(){if(S.cfmCan===id){S.cfmCan=null;schedule();}},5000);return;}S.cfmCan=null;confCan(id);}
+ else if(act==='histVer'){var hc=D.conferencias[id];if(hc){S.aP=hc.pivo;S.cfSel=id;schedule();setTimeout(function(){var e=$('cardConf');if(e)e.scrollIntoView({block:'start',behavior:'smooth'});},80);}}
+ else if(act==='histXls'){try{salvarArquivo('Historico de conferencias de bocais '+today()+'.xlsx',xlsxHist());}catch(e){toast('Erro ao gerar o Excel.','crit');}}
+ else if(act==='confDel'){if(!S.isOwner)return;if(S.cfmDel!==id){S.cfmDel=id;schedule();setTimeout(function(){if(S.cfmDel===id){S.cfmDel=null;schedule();}},5000);return;}S.cfmDel=null;if(S.cfSel===id)S.cfSel=null;del('conferencias',id).then(function(){toast('Conferência excluída.');}).catch(function(e){toast(errMsg(e),'crit');});}
  else if(act==='ckPdf')exportCkPDF(id);
  else if(act==='ckXlsx')exportCkXLSX(id);
  else if(act==='ckAdd'){S.ckEdit.push({id:uid('i'),sec:S.ckEdit.length?S.ckEdit[S.ckEdit.length-1].sec:'Geral',t:'',crit:false});schedule();}
@@ -676,6 +681,7 @@ document.addEventListener('keydown',function(e){var t=e.target;if((e.key==='Ente
 document.addEventListener('change',function(e){var t=e.target;
  if(t.id==='edTog'){S.ed=t.checked;schedule();}
  if(t.id==='aspTamp'){S.aspTamp=t.checked;schedule();}
+ if(t.id==='hcP'){S.hcP=t.value;schedule();}if(t.id==='hcDe'){S.hcDe=t.value;schedule();}if(t.id==='hcAte'){S.hcAte=t.value;schedule();}
  if(t.id==='aspV'){S.aspVao=+t.value;aspResolve();schedule();}
  var irk2=t.getAttribute&&t.getAttribute('data-ir');if(irk2){var q7=irk2.split('|'),r7=irlEstado().rows.filter(function(r){return r.k===q7[0];})[0];if(r7){r7[q7[1]]=t.value;if(q7[1]==='s'&&r7.tl&&sisTal(t.value).indexOf(r7.tl)<0)r7.tl='';if(q7[1]==='s'&&!r7.hi&&r7.hf){var u7=ultHf(t.value,r7.d);if(u7)r7.hi=String(u7.hf);}irlSalvaRasc();if(q7[1]==='s')schedule();else irlAtualiza();}}
  if(t.id==='irDe'||t.id==='irAte'||t.id==='irSi'){var F2=irFiltro();if(t.id==='irDe')F2.de=t.value||F2.de;if(t.id==='irAte')F2.ate=t.value||F2.ate;if(t.id==='irSi')F2.s=t.value;S.irLim=300;schedule();}
@@ -1742,6 +1748,7 @@ function vAsp(){
  var q={};sp.forEach(function(x){if(!x.es)q[x.b]=(q[x.b]||0)+(x.x2?2:1);});
  h+='<div class="card"><h3>Bocais deste pivô<small>quantidade de cada bocal, para conferir o estoque</small></h3><div class="tw"><table class="t"><thead><tr><th class="n">Bocal</th><th class="n">Diâmetro</th><th>Cor</th><th class="n">Quantidade</th></tr></thead><tbody>'+
   Object.keys(q).map(Number).sort(function(a,b){return a-b;}).map(function(b){return '<tr><td class="n">'+nb(b)+'</td><td class="n">'+nf(mm64(b),2)+' mm</td><td><span style="display:inline-flex;gap:8px;align-items:center">'+swatch(b)+esc(corTxt(b))+'</span></td><td class="n">'+q[b]+'</td></tr>';}).join('')+'</tbody></table></div><p class="crumb" style="margin:8px 0 0">“Saída do vão” recomeça em 1 depois de cada torre, como na folha de instalação da Senninger. Bocal Senninger: o número é o diâmetro em 64 avos de polegada. Meio número (ex.: 16,5) tem a cor do número inteiro e um entalhe na borda.'+(sp.some(function(x){return x.es;})?' Na ponta há 1 End Spray nº 32.':'')+(sp.some(function(x){return x.x2;})?' A última saída tem 2 aspersores (saída dupla); a tabela conta os dois.':'')+(m.canhao?' Canhão final '+esc(m.canhao.m)+' a '+nf(m.canhao.d,1)+' m.':'')+'</p></div>';
+ h+=cardHist();
  return h;
 }
 function dlgAspEdit(n){var pid=S.aP||S.sel,d=aspDe(pid),x=d&&saidaDe(d,n);if(!x||x.t!=='a')return;
@@ -1757,7 +1764,10 @@ function dlgAspEdit(n){var pid=S.aP||S.sel,d=aspDe(pid),x=d&&saidaDe(d,n);if(!x|
 // Coleção conferencias/<id>: pivo, ini, fim, status (aberta|finalizada), carta, itens {saída: {r:'ok'|'dif', e: esperado, b: encontrado|null, sem, obs, corr, corrPor}}, resp, obs.
 var CF=null;
 function confDe(pid){return Object.keys(D.conferencias||{}).map(function(id){return Object.assign({id:id},D.conferencias[id]);}).filter(function(c){return c.pivo===pid;}).sort(function(a,b){return (b.ini||'')<(a.ini||'')?-1:(b.ini||'')>(a.ini||'')?1:((b.criado||'')<(a.criado||'')?-1:1);});}
-function confAberta(pid){return confDe(pid).filter(function(c){return c.status!=='finalizada';})[0]||null;}
+function confAberta(pid){return confDe(pid).filter(function(c){return c.status!=='finalizada'&&c.status!=='cancelada';})[0]||null;}
+function cfAtiva(c){return c.status!=='cancelada';}
+function stPillCf(c){return c.status==='finalizada'?'<span class="pill ok np">Finalizada</span>':c.status==='cancelada'?'<span class="pill mut np">Cancelada</span>':'<span class="pill warn np">Aberta</span>';}
+function pctOk(c){var r=cfResumo(c);return r.n?r.ok/r.n*100:null;}
 function cfSaidas(d){return d.itens.filter(function(x){return x.t==='a';}).sort(function(a,b){return a.d-b.d;});}
 function cfResumo(c){var its=c.itens||{},n=0,ok=0,dif=0,ab=0,sem=0;Object.keys(its).forEach(function(s){var i=its[s];n++;if(i.r==='ok')ok++;else if(i.r==='dif'){dif++;if(i.sem)sem++;if(!i.corr)ab++;}});return {n:n,ok:ok,dif:dif,ab:ab,sem:sem};}
 function bocTxt(b){return 'bocal '+nb(b)+' · '+corTxt(b);}
@@ -1766,6 +1776,7 @@ function cfLista(c){var q={};Object.keys(c.itens||{}).forEach(function(s){var i=
 // abrir / continuar
 function abrirConf(pid){var d=aspDe(pid);if(!d)return;var ab=confAberta(pid);
  kvGet('conf:'+pid).then(function(loc){
+  var lx=loc&&D.conferencias[loc.id];if(lx&&(lx.status==='cancelada'||lx.status==='finalizada'))loc=null;
   if(loc&&loc.pivo===pid&&(!ab||loc.id===ab.id))CF=loc;
   else if(ab)CF={id:ab.id,pivo:pid,ini:ab.ini,itens:JSON.parse(JSON.stringify(ab.itens||{})),resp:ab.resp||S.userName||'',obs:ab.obs||'',vao:1,carta:ab.carta};
   else CF={id:uid('cf'),pivo:pid,ini:today(),itens:{},resp:S.userName||'',obs:'',vao:1,carta:d.meta.carta||''};
@@ -1826,21 +1837,54 @@ function cardConf(d,p){
  var cs=confDe(p.id),ab=confAberta(p.id),sa=cfSaidas(d),h='<div class="card" id="cardConf"><h3>Conferência de bocais<small>'+(cs.length?cs.length+' conferência'+(cs.length>1?'s':''):'nenhuma ainda')+'</small></h3>';
  h+='<div class="acts">'+(S.ro?'':'<button class="b1" data-act="confNova" data-id="'+esc(p.id)+'">'+ic('ck')+(ab?'Continuar a conferência de '+fd(ab.ini)+' ('+cfResumo(ab).n+' de '+sa.length+')':'Conferir bocais')+'</button>')+'</div>';
  if(ab&&ab.ini<today())h+='<p class="note warn" style="margin:8px 0 0">Conferência aberta desde '+fd(ab.ini)+'. O ideal é terminar no mesmo dia.</p>';
- if(cs.length){h+='<div class="tw" style="margin-top:10px"><table class="t"><thead><tr><th>Data</th><th>Situação</th><th class="n">Conferidas</th><th class="n">OK</th><th class="n">Diferentes</th><th class="n">A trocar</th><th>Responsável</th><th></th></tr></thead><tbody>'+cs.map(function(c){var r=cfResumo(c);return '<tr class="'+(S.cfSel===c.id?'sel':'')+'"><td>'+fd(c.ini)+(c.fim&&c.fim!==c.ini?' a '+fd(c.fim):'')+'</td><td>'+(c.status==='finalizada'?'<span class="pill ok np">Finalizada</span>':'<span class="pill warn np">Aberta</span>')+'</td><td class="n">'+r.n+' de '+(c.total||sa.length)+'</td><td class="n">'+r.ok+(r.n?' <span class="crumb">'+nf(r.ok/r.n*100,0)+'%</span>':'')+'</td><td class="n'+(r.dif?' warn':'')+'">'+r.dif+'</td><td class="n'+(r.ab?' crit':'')+'">'+r.ab+'</td><td>'+esc(c.resp||'')+'</td><td style="white-space:nowrap"><button class="lk" data-act="confVer" data-id="'+esc(c.id)+'">'+(S.cfSel===c.id?'Fechar':'Ver')+'</button>'+(S.canEdit&&!S.ro?' <button class="'+(S.cfmDel===c.id?'b3':'lk')+'" data-act="confDel" data-id="'+esc(c.id)+'">'+(S.cfmDel===c.id?'Confirmar':'Excluir')+'</button>':'')+'</td></tr>';}).join('')+'</tbody></table></div>';}
+ h+=evolCf(cs);
+ if(cs.length){h+='<div class="tw" style="margin-top:10px"><table class="t"><thead><tr><th>Data</th><th>Situação</th><th class="n">Conferidas</th><th class="n">OK</th><th class="n">Diferentes</th><th class="n">Trocadas</th><th class="n">A trocar</th><th>Responsável</th><th></th></tr></thead><tbody>'+cs.map(function(c){return linhaCf(c,sa.length,false);}).join('')+'</tbody></table></div>';}
  var sel=S.cfSel&&D.conferencias[S.cfSel]&&D.conferencias[S.cfSel].pivo===p.id?Object.assign({id:S.cfSel},D.conferencias[S.cfSel]):null;
  if(sel)h+=confDetalhe(d,sel);
  return h+'</div>';}
+// linha de conferência (tabela do pivô e histórico geral)
+function linhaCf(c,tot,geral){var r=cfResumo(c),can=c.status==='cancelada',p=pv(c.pivo);
+ var ac='<button class="lk" data-act="'+(geral?'histVer':'confVer')+'" data-id="'+esc(c.id)+'">'+(!geral&&S.cfSel===c.id?'Fechar':'Ver')+'</button>';
+ if(!geral&&!S.ro&&c.status==='aberta')ac+=' <button class="'+(S.cfmCan===c.id?'b3':'lk')+'" data-act="confCan" data-id="'+esc(c.id)+'">'+(S.cfmCan===c.id?'Confirmar cancelamento':'Cancelar')+'</button>';
+ if(!geral&&S.isOwner&&!S.ro)ac+=' <button class="'+(S.cfmDel===c.id?'b3':'lk')+'" data-act="confDel" data-id="'+esc(c.id)+'">'+(S.cfmDel===c.id?'Confirmar exclusão':'Excluir')+'</button>';
+ return '<tr class="'+(!geral&&S.cfSel===c.id?'sel':'')+(can?' cfcan':'')+'">'+(geral?'<td><b>'+esc(p?p.nome:c.pivo)+'</b></td>':'')+'<td>'+fd(c.ini)+(c.fim&&c.fim!==c.ini?' a '+fd(c.fim):'')+'</td><td>'+stPillCf(c)+(can&&c.canc?'<div class="crumb">'+esc(fd(c.canc.em))+(c.canc.por?' · '+esc(c.canc.por):'')+'</div>':'')+'</td><td class="n">'+r.n+' de '+(c.total||tot||'')+'</td><td class="n">'+(r.n?nf(r.ok/r.n*100,1)+'%':'')+' <span class="crumb">'+r.ok+'</span></td><td class="n'+(r.dif&&!can?' warn':'')+'">'+r.dif+'</td><td class="n">'+(r.dif-r.ab)+'</td><td class="n'+(r.ab&&!can?' crit':'')+'">'+(can?'—':r.ab)+'</td><td>'+esc(c.resp||'')+'</td><td style="white-space:nowrap">'+ac+'</td></tr>';}
+// evolução do % OK nas conferências finalizadas do pivô
+function evolCf(cs){var f=cs.filter(function(c){return c.status==='finalizada'&&pctOk(c)!=null;}).slice().reverse();if(!f.length)return '';
+ var W=640,H=150,L=40,Rr=16,T=22,B=28,vs=f.map(pctOk),lo=Math.max(0,Math.floor((Math.min.apply(null,vs)-10)/10)*10),hi=100;
+ var X=function(i){return f.length===1?(L+W-Rr)/2:L+i*(W-L-Rr)/(f.length-1);},Y=function(v){return T+(hi-v)/(hi-lo)*(H-T-B);};
+ var g='';for(var v=lo;v<=hi;v+=(hi-lo)>40?20:10)g+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="var(--ln)" stroke-width="1"/><text x="'+(L-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="10.5" fill="var(--tx3)">'+v+'%</text>';
+ var pts=vs.map(function(v,i){return X(i).toFixed(1)+','+Y(v).toFixed(1);}).join(' ');
+ var mk=f.map(function(c,i){var v=vs[i],lb=f.length<=8||i===f.length-1;return '<g><title>'+esc(fd(c.ini))+': '+nf(v,1)+'% OK ('+cfResumo(c).dif+' diferentes)</title><circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="12" fill="transparent"/><circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="4.5" fill="var(--ac)" stroke="var(--sf)" stroke-width="2"/>'+(lb?'<text x="'+X(i).toFixed(1)+'" y="'+(Y(v)-10).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="600" fill="var(--tx)">'+nf(v,1)+'%</text>':'')+'<text x="'+X(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10.5" fill="var(--tx3)">'+esc(fd(c.ini).slice(0,5))+'</text></g>';}).join('');
+ return '<div class="cfev"><div class="crumb">Evolução: % de bocais OK em cada conferência finalizada'+(f.length===1?' (a linha aparece a partir da 2ª)':'')+'</div><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Percentual de bocais OK por conferência">'+g+(f.length>1?'<polyline points="'+pts+'" fill="none" stroke="var(--ac)" stroke-width="2"/>':'')+mk+'</svg></div>';}
+// histórico geral (todos os pivôs)
+function histCf(){var de=S.hcDe||'',ate=S.hcAte||'',fp=S.hcP||'';
+ return Object.keys(D.conferencias||{}).map(function(id){return Object.assign({id:id},D.conferencias[id]);}).filter(function(c){return (!fp||c.pivo===fp)&&(!de||(c.ini||'')>=de)&&(!ate||(c.ini||'')<=ate);}).sort(function(a,b){return (b.ini||'')<(a.ini||'')?-1:(b.ini||'')>(a.ini||'')?1:((b.criado||'')<(a.criado||'')?-1:1);});}
+function cardHist(){var all=Object.keys(D.conferencias||{}).length,ls=histCf(),fin=ls.filter(function(c){return c.status==='finalizada';});
+ var h='<div class="card" id="cardHist"><h3>Histórico de conferências<small>todos os pivôs · '+all+' conferência'+(all===1?'':'s')+'</small></h3>';
+ if(!all)return h+'<p class="note" style="margin:0">Nenhuma conferência ainda.</p></div>';
+ h+='<div class="fg hcf"><label class="fl">Pivô<select id="hcP"><option value="">Todos</option>'+P.map(function(q){return '<option value="'+esc(q.id)+'"'+(S.hcP===q.id?' selected':'')+'>'+esc(q.nome)+'</option>';}).join('')+'</select></label><label class="fl">De<input type="date" id="hcDe" value="'+esc(S.hcDe||'')+'"></label><label class="fl">Até<input type="date" id="hcAte" value="'+esc(S.hcAte||'')+'"></label></div>';
+ h+='<p class="crumb" style="margin:6px 0">'+ls.length+' conferência'+(ls.length===1?'':'s')+' no filtro · '+fin.length+' finalizada'+(fin.length===1?'':'s')+(fin.length?' · média '+nf(fin.reduce(function(a,c){return a+(pctOk(c)||0);},0)/fin.length,1)+'% OK':'')+'</p>';
+ if(!ls.length)return h+'<p class="note" style="margin:0">Nenhuma conferência neste filtro.</p></div>';
+ h+='<div class="tw"><table class="t"><thead><tr><th>Pivô</th><th>Data</th><th>Situação</th><th class="n">Conferidas</th><th class="n">OK</th><th class="n">Diferentes</th><th class="n">Trocadas</th><th class="n">A trocar</th><th>Responsável</th><th></th></tr></thead><tbody>'+ls.map(function(c){return linhaCf(c,null,true);}).join('')+'</tbody></table></div>';
+ return h+'<div class="acts" style="margin-top:10px"><button class="b2" data-act="histXls">Exportar histórico (Excel)</button></div></div>';}
+function xlsxHist(){var rows=[{b:1,c:['Pivô','Início','Fim','Situação','Saídas do pivô','Conferidas','OK','% OK','Diferentes','Sem bocal','Trocadas','A trocar','Responsável','Observação','Cancelada em','Cancelada por']}];
+ histCf().forEach(function(c){var r=cfResumo(c),p=pv(c.pivo);rows.push([p?p.nome:c.pivo,fd(c.ini),c.fim?fd(c.fim):'',c.status==='finalizada'?'Finalizada':c.status==='cancelada'?'Cancelada':'Aberta',c.total||null,r.n,r.ok,r.n?Math.round(r.ok/r.n*1000)/10:null,r.dif,r.sem,r.dif-r.ab,c.status==='cancelada'?null:r.ab,c.resp||'',c.obs||'',c.canc?fd(c.canc.em):'',c.canc?c.canc.por||'':'']);});
+ var tr=[{b:1,c:['Pivô','Conferência','Vão','Saída do vão','Saída do centro','Na carta','Estava','Trocado em','Trocado por','Observação']}];
+ histCf().forEach(function(c){var d=aspDe(c.pivo),an=d?anot(d):null,p=pv(c.pivo);Object.keys(c.itens||{}).map(Number).sort(function(a,b){return a-b;}).forEach(function(s){var i=c.itens[s];if(i.r!=='dif')return;var a=an&&an.byS[s]||{v:0,vi:''};tr.push([p?p.nome:c.pivo,fd(c.ini),d&&a.v?vaoCurto(d,a.v):'',a.vi,s,'bocal '+nb(i.e),i.sem?'sem bocal':'bocal '+nb(i.b),i.corr?fd(i.corr):'',i.corrPor||'',i.obs||'']);});});
+ return buildXLSX([{name:'Conferências',rows:rows,widths:[10,11,11,11,12,11,8,8,10,10,10,9,22,30,13,18]},{name:'Diferenças',rows:tr,widths:[10,12,10,11,12,12,14,12,18,30]}]);}
+function confCan(id){var c=D.conferencias[id];if(!c)return;var nd=JSON.parse(JSON.stringify(c));nd.status='cancelada';nd.canc={em:today(),por:S.userName||''};
+ put('conferencias',id,nd).then(function(){kvGet('conf:'+c.pivo).then(function(l){if(l&&l.id===id)kvSet('conf:'+c.pivo,null);});toast('Conferência cancelada. Ela continua no histórico.');}).catch(function(e){toast(errMsg(e),'crit');});}
 function confDetalhe(d,c){
  var an=anot(d),r=cfResumo(c),lista=cfLista(c),difs=Object.keys(c.itens||{}).filter(function(s){return c.itens[s].r==='dif';}).map(Number).sort(function(a,b){return a-b;});
  var h='<div class="cfdet"><div class="cfk">'+[['Conferidas',r.n+' de '+(c.total||cfSaidas(d).length),fd(c.ini)],['OK',String(r.ok),r.n?nf(r.ok/r.n*100,1)+'%':''],['Diferentes',String(r.dif),r.sem?r.sem+' sem bocal':''],['A trocar',String(r.ab),r.dif-r.ab?(r.dif-r.ab)+' já corrigida'+(r.dif-r.ab>1?'s':''):'']].map(function(x){return '<div><span class="crumb">'+x[0]+'</span><b>'+x[1]+'</b><span class="crumb">'+x[2]+'</span></div>';}).join('')+'</div>';
- h+=cardTroca(d,c);
- h+='<div class="card" style="margin-top:10px"><h3>Saídas diferentes da carta<small>'+(difs.length?difs.length:'nenhuma')+'</small></h3>'+(difs.length?'<div class="tw"><table class="t"><thead><tr><th>Vão · saída</th><th class="n">Saída do centro</th><th>Na carta</th><th>Estava</th><th>Observação</th><th>Situação</th></tr></thead><tbody>'+difs.map(function(s){var i=c.itens[s],a=an.byS[s]||{v:0,vi:'?'};return '<tr><td><b>'+esc(a.v?vaoCurto(d,a.v):'')+' · Saída '+a.vi+'</b></td><td class="n crumb">'+s+'</td><td><span style="display:inline-flex;gap:8px;align-items:center">'+swatch(i.e)+esc(bocTxt(i.e))+'</span></td><td>'+(i.sem?'<b class="crit">Sem bocal</b>':'<span style="display:inline-flex;gap:8px;align-items:center">'+swatch(i.b)+esc(bocTxt(i.b))+'</span>')+'</td><td>'+esc(i.obs||'')+'</td><td>'+(i.corr?'<span class="pill ok np">Corrigido '+esc(fd(i.corr).slice(0,5))+'</span>':S.ro?'<span class="pill crit np">A trocar</span>':'<button class="b2" data-act="confCorr" data-id="'+esc(c.id)+'" data-s="'+s+'">Marcar corrigido</button>')+'</td></tr>';}).join('')+'</tbody></table></div>':'<p class="note" style="margin:0">Todos os bocais conferidos estão como na carta.</p>')+'</div>';
+ h+=c.status==='cancelada'?'<p class="note" style="margin-top:10px">Conferência cancelada em '+esc(c.canc?fd(c.canc.em):'')+(c.canc&&c.canc.por?' por '+esc(c.canc.por):'')+'. Fica só no histórico; não entra nas trocas pendentes.</p>':cardTroca(d,c);
+ h+='<div class="card" style="margin-top:10px"><h3>Saídas diferentes da carta<small>'+(difs.length?difs.length:'nenhuma')+'</small></h3>'+(difs.length?'<div class="tw"><table class="t"><thead><tr><th>Vão · saída</th><th class="n">Saída do centro</th><th>Na carta</th><th>Estava</th><th>Observação</th><th>Situação</th></tr></thead><tbody>'+difs.map(function(s){var i=c.itens[s],a=an.byS[s]||{v:0,vi:'?'};return '<tr><td><b>'+esc(a.v?vaoCurto(d,a.v):'')+' · Saída '+a.vi+'</b></td><td class="n crumb">'+s+'</td><td><span style="display:inline-flex;gap:8px;align-items:center">'+swatch(i.e)+esc(bocTxt(i.e))+'</span></td><td>'+(i.sem?'<b class="crit">Sem bocal</b>':'<span style="display:inline-flex;gap:8px;align-items:center">'+swatch(i.b)+esc(bocTxt(i.b))+'</span>')+'</td><td>'+esc(i.obs||'')+'</td><td>'+(i.corr?'<span class="pill ok np">Trocado '+esc(fd(i.corr).slice(0,5))+'</span>'+(i.corrPor?'<div class="crumb">'+esc(i.corrPor)+'</div>':''):S.ro?'<span class="pill crit np">A trocar</span>':'<button class="b2" data-act="confCorr" data-id="'+esc(c.id)+'" data-s="'+s+'">Marcar trocado</button>')+'</td></tr>';}).join('')+'</tbody></table></div>':'<p class="note" style="margin:0">Todos os bocais conferidos estão como na carta.</p>')+'</div>';
  h+='<div class="acts" style="margin-top:10px"><button class="b2" data-act="confPdf" data-id="'+esc(c.id)+'">PDF da conferência</button><button class="b2" data-act="confXls" data-id="'+esc(c.id)+'">Exportar Excel</button></div>'+(c.obs?'<p class="note">'+esc(c.obs)+'</p>':'')+'</div>';
  return h;}
 // trocas pendentes (bocal errado ou sem bocal, ainda não corrigido), agrupadas por vão
 function vaoTit(d,v){var t=vaoNome(d,v);return t.charAt(0).toUpperCase()+t.slice(1);}
 function confPend(d,c){var an=anot(d),g={};Object.keys(c.itens||{}).map(Number).sort(function(a,b){return a-b;}).forEach(function(s){var i=c.itens[s];if(i.r!=='dif'||i.corr)return;var a=an.byS[s]||{v:0,vi:'?'};(g[a.v]=g[a.v]||[]).push({s:s,vi:a.vi,i:i});});return Object.keys(g).map(Number).sort(function(a,b){return a-b;}).map(function(v){return {v:v,ls:g[v]};});}
-function pendTotal(){var t=[];P.forEach(function(p){var d=aspDe(p.id);if(!d)return;confDe(p.id).forEach(function(c){var n=cfResumo(c).ab;if(n)t.push({p:p,c:c,n:n});});});return t;}
+function pendTotal(){var t=[];P.forEach(function(p){var d=aspDe(p.id);if(!d)return;confDe(p.id).filter(cfAtiva).forEach(function(c){var n=cfResumo(c).ab;if(n)t.push({p:p,c:c,n:n});});});return t;}
 function cardTroca(d,c){var r=cfResumo(c);if(!r.dif)return '';var g=confPend(d,c),lista=cfLista(c);
  var h='<div class="card" id="cardTroca" style="margin-top:10px"><h3>Falta trocar<small>'+(r.ab?r.ab+' saída'+(r.ab>1?'s':'')+' · só o que ainda não foi trocado':'tudo trocado')+'</small></h3>';
  if(!r.ab)return h+'<p class="note ok" style="margin:0">Nada a trocar: as '+r.dif+' diferenças desta conferência já foram corrigidas.</p></div>';
@@ -1880,9 +1924,9 @@ function buildPDFconf(id){var c=D.conferencias[id],p=pv(c.pivo),d=aspDe(c.pivo),
  if(c.obs){y+=10;wrap('Observação: '+c.obs,100).forEach(function(l){pdf.text(40,y,l,9.5);y+=12;});}
  return pdf.build();}
 function xlsxConf(id){var c=D.conferencias[id],d=aspDe(c.pivo),an=anot(d),p=pv(c.pivo);
- var rows=[{b:1,c:['Pivô','Vão','Saída do vão','Saída do centro','Distância (m)','Bocal na carta','Cor na carta','Resultado','Bocal encontrado','Cor encontrada','Observação','Corrigido em']}];
- cfSaidas(d).forEach(function(x){var i=(c.itens||{})[x.s],a=an.byS[x.s];rows.push([p?p.nome:c.pivo,vaoCurto(d,a.v),a.vi,x.s,x.d,(i?i.e:x.b),corTxt(i?i.e:x.b),!i?'não conferida':i.r==='ok'?'OK':'Diferente',i&&i.r==='dif'?(i.sem?'sem bocal':i.b):null,i&&i.r==='dif'&&!i.sem&&i.b!=null?corTxt(i.b):'',i&&i.obs||'',i&&i.corr?fd(i.corr):'']);});
- return buildXLSX([{name:'Conferência',rows:rows,widths:[10,10,10,10,11,11,18,13,14,18,30,12]}]);}
+ var rows=[{b:1,c:['Pivô','Vão','Saída do vão','Saída do centro','Distância (m)','Bocal na carta','Cor na carta','Resultado','Bocal encontrado','Cor encontrada','Observação','Trocado em','Trocado por']}];
+ cfSaidas(d).forEach(function(x){var i=(c.itens||{})[x.s],a=an.byS[x.s];rows.push([p?p.nome:c.pivo,vaoCurto(d,a.v),a.vi,x.s,x.d,(i?i.e:x.b),corTxt(i?i.e:x.b),!i?'não conferida':i.r==='ok'?'OK':'Diferente',i&&i.r==='dif'?(i.sem?'sem bocal':i.b):null,i&&i.r==='dif'&&!i.sem&&i.b!=null?corTxt(i.b):'',i&&i.obs||'',i&&i.corr?fd(i.corr):'',i&&i.corrPor||'']);});
+ return buildXLSX([{name:'Conferência',rows:rows,widths:[10,10,10,10,11,11,18,13,14,18,30,12,18]}]);}
 
 
 // ---------- exportação: PDF (gerador próprio) ----------
