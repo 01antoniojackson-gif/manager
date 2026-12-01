@@ -89,15 +89,23 @@ function dia(n) { const d = new Date(Date.now() + n * 864e5); return d.getFullYe
   confere('trocas resolvidas somem do sino', !(await painel()).includes('a trocar'));
   await pg.keyboard.press('Escape');
 
-  // Paleta de todos: Oliva e cana
+  // Paleta de todos: Âmbar; gráficos em azul; cores vivas por tipo de informação
   await pg.click('.rail [data-go="cfg"]'); await pg.waitForTimeout(100);
   confere('quadro de teste de paletas saiu', !(await pg.$('#cardPal')));
-  const ac = await pg.evaluate(() => [document.documentElement.getAttribute('data-pal'), getComputedStyle(document.documentElement).getPropertyValue('--ac').trim()]);
-  confere('Oliva e cana no escuro: verde-cana', ac[0] === 'oliva' && ac[1] === '#a9c45c', ac.join(' '));
+  const ac = await pg.evaluate(() => { const c = getComputedStyle(document.documentElement); return [document.documentElement.getAttribute('data-pal'), c.getPropertyValue('--ac').trim(), c.getPropertyValue('--page').trim(), c.getPropertyValue('--c-graf').trim()]; });
+  confere('Âmbar no escuro, base quase preta, gráfico azul', ac[0] === 'ambar' && ac[1] === '#f5a524' && ac[2] === '#0b0b0e' && ac[3] === '#38c8ec', ac.join(' '));
   await pg.click('.seg.thm [data-theme="light"]'); await pg.waitForTimeout(100);
-  confere('Oliva e cana no claro: verde-oliva', (await pg.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--ac').trim())) === '#556b1f');
-  await pg.evaluate(() => localStorage.setItem('im-pal', 'terra')); await pg.reload(); await pg.waitForTimeout(500);
-  confere('paleta de teste antiga é ignorada; tema continua guardado', (await pg.evaluate(() => document.documentElement.getAttribute('data-pal'))) === 'oliva' && (await pg.evaluate(() => document.documentElement.getAttribute('data-theme'))) === 'light');
+  confere('Âmbar no claro', (await pg.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--ac').trim())) === '#8a4f00');
+  await pg.click('.rail [data-go="irr"]'); await pg.waitForTimeout(150); const rr = await pg.$('[data-irs="rel"]'); if (rr) await rr.click(); await pg.waitForTimeout(200);
+  const barra = await pg.$eval('#main svg path[fill^="var(--c-graf"]', e => getComputedStyle(e).fill).catch(() => '');
+  confere('barras do gráfico em azul', barra === 'rgb(11, 111, 153)', barra);
+  confere('números de água em cor viva no relatório de irrigação', (await pg.$$('#main .bn.v-agua')).length >= 2);
+  await pg.click('.rail [data-go="pivos"]'); await pg.waitForTimeout(150);
+  confere('horímetro em cor viva', (await pg.$$('#cardHor .v-hora')).length >= 1);
+  const pf = await pg.$eval('#cardHor .pill.warn', e => getComputedStyle(e).backgroundColor);
+  confere('etiqueta de situação preenchida', pf !== 'rgba(0, 0, 0, 0)' && pf !== 'transparent', pf);
+  await pg.evaluate(() => localStorage.setItem('im-pal', 'violeta')); await pg.reload(); await pg.waitForTimeout(500);
+  confere('paleta de teste antiga é ignorada; tema continua guardado', (await pg.evaluate(() => document.documentElement.getAttribute('data-pal'))) === 'ambar' && (await pg.evaluate(() => document.documentElement.getAttribute('data-theme'))) === 'light');
 
   // Celular: só ícones no tema, painel ocupa a largura
   await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(150);

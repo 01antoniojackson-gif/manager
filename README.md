@@ -2,7 +2,7 @@
 
 App para gestão de pivôs centrais: mapa das áreas com a situação da manutenção, controle de horímetro, irrigação aplicada (consumo de água), cartilha de manutenção preventiva, checklist de inspeção diária e avaliação de uniformidade de irrigação (CUC e CUD), feitos no celular, no campo.
 
-**Versão 0.7.3 · paleta Oliva e cana** (0.1.0 aprovada em 23/11/2026; 0.2.0 com ajustes em 24/11/2026; 0.3.0 em 25/11/2026; 0.3.1 a 0.5.1 em 26/11/2026; 0.5.2 em 27/11/2026; 0.6.0 em 30/11/2026; 0.6.1 em 01/12/2026; 0.6.2 em 01/12/2026; 0.7.0 em 01/12/2026; 0.7.2 em 01/12/2026; 0.7.3 aguardando aprovação).
+**Versão 0.7.7 · paleta Âmbar** (0.1.0 aprovada em 23/11/2026; 0.2.0 com ajustes em 24/11/2026; 0.3.0 em 25/11/2026; 0.3.1 a 0.5.1 em 26/11/2026; 0.5.2 em 27/11/2026; 0.6.0 em 30/11/2026; 0.6.1 em 01/12/2026; 0.6.2 em 01/12/2026; 0.7.0 em 01/12/2026; 0.7.2 em 01/12/2026; 0.7.3 substituída; 0.7.4 e 0.7.5 em 01/12/2026; 0.7.6 em 01/12/2026; 0.7.7 em 01/12/2026).
 
 ## O que o app faz
 
@@ -100,6 +100,7 @@ docs/aprovacao-v0.7.0.html página de aprovação das paletas e notificações
 docs/aprovacao-v0.7.1.html página de aprovação da paleta Terra e cerrado e das opções sem azul
 docs/aprovacao-v0.7.2.html página de aprovação das paletas em verde, roxo e vermelho
 docs/aprovacao-v0.7.3.html página de aprovação da paleta Oliva e cana
+docs/aprovacao-v0.7.4.html página de aprovação da paleta Esmeralda
 docs/padrao-pagina-aprovacao.md  padrão das páginas de aprovação
 tools/build.py             gera index.html (ou dist/ para publicar no Claude)
 tools/aprovacao_src.html   fonte da página de aprovação (as imagens entram no lugar de /*SHOTS*/)

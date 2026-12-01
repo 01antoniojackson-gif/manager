@@ -1,5 +1,38 @@
 # Histórico de versões
 
+## 0.7.7 · 01/12/2026 · Âmbar para todos
+
+Aprovada em 01/12/2026 (item 108).
+
+- Âmbar passa a ser a paleta de todos, no claro e no escuro (escolha de 01/12/2026).
+- Gráficos (barras de irrigação e legenda) em azul, o mesmo ciano da água (token --c-graf). O comentário do item 107 pedia verde-esmeralda, mas com o Âmbar escolhido o pedido mudou para manter o azul.
+- Sai o quadro de teste de paletas e as outras paletas; uma paleta de teste guardada no aparelho é ignorada.
+
+## 0.7.6 · 01/12/2026 · mais paletas no estilo Esmeralda e cores vivas
+
+Aprovada em 01/12/2026 (itens 106 e 107), com o comentário: manter o gráfico esmeralda. Paleta escolhida: Âmbar.
+
+Feita a partir do pedido de 01/12: outras opções além da Esmeralda e cores vivas em algumas informações.
+
+- 4 paletas novas com a mesma base escura e neutra da Esmeralda: Ciano, Âmbar, Violeta e Coral (claro e escuro, contraste conferido). O quadro de teste volta a Configurações com as 5; Esmeralda continua o padrão.
+- Cores vivas por tipo de informação, em todas as paletas: água (m³, consumo, lâmina e barras dos gráficos de irrigação) em ciano; horas e horímetro em âmbar; custos de peças em verde; vencidas, para conferir e a trocar em vermelho.
+- Etiquetas de situação (Em dia, Próxima, Vencida etc.) passam a ser preenchidas com a cor.
+
+## 0.7.5 · 01/12/2026 · Esmeralda para todos
+
+Aprovada em 01/12/2026 (item 105).
+
+- Esmeralda fica como a paleta de todos, no claro e no escuro (escolha de 01/12: cores parecidas com as do LiDarX).
+- Sai o quadro de teste de paletas e a Oliva e cana; uma paleta de teste guardada no aparelho é ignorada.
+
+## 0.7.4 · 01/12/2026 · paleta Esmeralda
+
+A Oliva e cana não agradou depois de aplicada; a referência passou a ser o app LiDarX (capturas de 01/12).
+
+- Paleta nova Esmeralda, no estilo da referência: fundo quase preto neutro, quadros grafite com borda fina, verde-esmeralda nos botões e menu, âmbar e vermelho nas situações, ciano nos links. Versão clara com fundo branco-gelo. Contraste e daltonismo conferidos.
+- Esmeralda vira a paleta padrão; o quadro de teste volta a Configurações com Esmeralda e Oliva e cana para comparar.
+- Links (botões de texto) ganham cor própria (--lk), ciano na Esmeralda.
+
 ## 0.7.3 · 01/12/2026 · Oliva e cana
 
 - Oliva e cana passa a ser a paleta de todos, no claro e no escuro (escolha de 01/12/2026).
