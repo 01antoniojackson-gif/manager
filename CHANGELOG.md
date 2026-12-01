@@ -1,6 +1,33 @@
 # Histórico de versões
 
+## 0.6.1 · 01/12/2026 · trocas pendentes
+
+Feita a partir do pedido de 01/12: um resumo só com os bocais que ainda faltam trocar (bocal errado e sem bocal), com o vão e a saída do vão.
+
+- Resultado da conferência: quadro "Falta trocar" só com o que ainda não foi trocado, por vão, do centro para a ponta. Cada linha tem a saída do vão e a contada do centro, o bocal a colocar e o que estava, e o botão "Marcar trocado". No topo fica o que levar para o campo, por bocal. Substitui o antigo quadro "O que trocar"; a tabela "Saídas diferentes da carta" continua.
+- Folha de troca em PDF, por vão, com caixinha para riscar e campo "Trocado por / Data"; botão "Copiar texto para WhatsApp".
+- Aba Aspersores: quadro geral "Trocas pendentes" com todos os pivôs; tocar no pivô abre a lista dele.
+- End Spray (bocal 32) aparece como "End Spray" no lugar da cor.
+- Teste t_irrigacao.js: "ontem" passa a ser hoje no dia 1º do mês, para ficar no mês atual.
+
+## 0.6.0 · 30/11/2026 · conferência de bocais e mapas dos pivôs 09 e 10
+
+Aprovada por inteiro em 30/11/2026 (itens 82 a 87; torres do pivô 03 conforme as fotos da carta anotada em campo, numeração da carta mantida).
+
+Feita a partir do resumo de 30/11 e das respostas: confere só o bocal (sem regulador), pode ser feita em partes mas o ideal é terminar no dia, e a troca é feita na hora ou no mesmo dia (nada vira pendência).
+
+- Mapas de aspersores dos pivôs 09 (SB-ARS-152-26, FT41585, 397,36 m, 7 lances) e 10 (SB-ARS-151-26, FT45207, 272,49 m, 4 lances e canhão R55 #90 azul). Bocais conferidos com a lista de materiais das cartas (162 e 107, contando a saída dupla da ponta).
+- Aba Aspersores: quadro "Conferência de bocais" com botão "Conferir bocais" e histórico por pivô; a consulta continua igual.
+- Conferência no campo vão por vão: cada saída mostra o bocal da carta; OK ou Diferente (bocal que estava ou sem bocal, observação, "já troquei"); "Vão todo OK"; contagem por vão.
+- Rascunho guardado no aparelho; salvar parcial e continuar depois; aviso de conferência aberta desde outro dia; finalizar pede responsável.
+- Resultado: % OK, o que trocar (quantidade por bocal), saídas diferentes com o esperado e o encontrado, "Marcar corrigido", anéis no desenho do pivô, PDF e Excel.
+- Pivô 03: torres 3, 4 e 5 movidas conforme a conferência em campo de 30/11 (saídas 76 a 78, 100 a 102 e 124 a 126 antes da torre seguinte; torre 6 continua depois da 147). Vãos 3 a 5 com 24 saídas; o vão curto passa a ser o 6.
+- Nova coleção conferencias (operador grava; mapa continua só para dono e editores).
+- Teste tools/testes/t_conferencia.js.
+
 ## 0.5.2 · 27/11/2026 · arquivar apontamentos por mês
+
+Aprovada por inteiro (item 81).
 
 - Em Apontamentos, dono e editores veem os meses fechados com apontamentos avulsos e o botão "Arquivar" (com confirmação), usado quando quiserem.
 - Arquivar junta os apontamentos do mês num registro só (irr_arq), como os importados da planilha; a base passa a guardar 1 registro por mês em vez de cerca de 600.

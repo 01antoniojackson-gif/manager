@@ -2,7 +2,7 @@
 
 App para gestão de pivôs centrais: mapa das áreas com a situação da manutenção, controle de horímetro, irrigação aplicada (consumo de água), cartilha de manutenção preventiva, checklist de inspeção diária e avaliação de uniformidade de irrigação (CUC e CUD), feitos no celular, no campo.
 
-**Versão 0.5.2 · arquivar apontamentos por mês** (0.1.0 aprovada em 23/11/2026; 0.2.0 com ajustes em 24/11/2026; 0.3.0 em 25/11/2026; 0.3.1 a 0.5.1 em 26/11/2026; 0.5.2 em 27/11/2026).
+**Versão 0.6.1 · trocas pendentes** (0.1.0 aprovada em 23/11/2026; 0.2.0 com ajustes em 24/11/2026; 0.3.0 em 25/11/2026; 0.3.1 a 0.5.1 em 26/11/2026; 0.5.2 em 27/11/2026; 0.6.0 em 30/11/2026; 0.6.1 aguardando aprovação).
 
 ## O que o app faz
 
@@ -21,12 +21,13 @@ App para gestão de pivôs centrais: mapa das áreas com a situação da manuten
   - 4 itens críticos: não conformes, fazem o app sugerir "inapto"; marcar "apto" mesmo assim exige justificativa;
   - responsável e assinatura. O horímetro não é lançado na inspeção: o Checklist mostra a última leitura do pivô até a data da inspeção.
 - **Aba Checklist**: pendências abertas (com prazo vencido em vermelho e botão Resolver), resultado, itens, assinatura e histórico de inspeções do pivô. O mapa marca o pivô inapto.
-- **Aba Aspersores** (só consulta): para cada pivô, o bocal (número Senninger e diâmetro em mm), a cor, o regulador de pressão e o emissor de cada saída da tubulação.
+- **Aba Aspersores**: para cada pivô, o bocal (número Senninger e diâmetro em mm), a cor, o regulador de pressão e o emissor de cada saída da tubulação.
   - busca principal por **vão e saída do vão** (a contagem recomeça em 1 depois de cada torre, como na folha de instalação da Senninger), com "Vão 3 · Saída 13" em destaque e o bocal e a cor logo abaixo;
   - também busca pela saída contando do centro ou pelo nº do aspersor na carta;
   - saídas tampadas (bujão), desenho do pivô com as torres e os bocais na cor, lista completa e quantidade de cada bocal;
   - dono e editores podem corrigir uma saída quando o campo for diferente da carta (a carta original fica guardada);
-  - dados das cartas Senninger dos pivôs 01 a 06 (`dados/aspersores.json`), conferidos com a lista de materiais e a folha de instalação de cada carta. Pivôs 09 e 10 aguardam as cartas.
+  - dados das cartas Senninger dos pivôs 01 a 06 (`dados/aspersores.json`), conferidos com a lista de materiais e a folha de instalação de cada carta. Pivôs 09 e 10 com as cartas SB-ARS-152-26 e SB-ARS-151-26 (Hunter, 27/11/2026).
+  - **Conferência de bocais**: o operador percorre o pivô vão por vão e marca OK ou Diferente (bocal que estava ou sem bocal) em cada saída; pode ser feita em partes; o resultado traz a lista "Falta trocar" (só o que ainda não foi trocado, por vão e saída do vão), a folha de troca em PDF, o texto para WhatsApp, as diferenças, PDF e Excel. O quadro "Trocas pendentes" mostra todos os pivôs.
 - **Irrigação aplicada** (aba Irrigação):
   - **Lançar**, no escritório: cola as mensagens do grupo do WhatsApp ("Informação irrigação pivô…") e o app monta as linhas (turno, pivô, talhão, sentido, lâmina, hidrômetro, data); também dá para lançar direto na tabela. Linha com problema fica em vermelho e não é salva;
   - consumo pelo hidrômetro nos pivôs 01 a 04 ((final − inicial) × 10) e no RU35 (final − inicial); nos pivôs 05, 06, 09 e 10, sem hidrômetro, lâmina × área do talhão × 10. Sem leitura ou com leitura absurda, sai provisório pela lâmina e fica para conferir; casa de bomba e semana saem do pivô e da data;
@@ -79,7 +80,7 @@ src/icones.html            ícones SVG
 src/mapas.json             imagens do mapa e suas dimensões em pixels
 assets/                    prints das áreas RU e JD
 dados/dados-iniciais.json  os 8 pivôs, os parâmetros iniciais e as tarefas da cartilha
-dados/aspersores.json      mapas de aspersores dos pivôs 01 a 06 (das cartas Senninger)
+dados/aspersores.json      mapas de aspersores dos pivôs 01 a 06, 09 e 10 (das cartas Senninger)
 dados/irrigacao-historico.json  histórico de consumo (BD Volume, por dia e sistema) e apontamentos importados do controle de lâminas
 docs/aprovacao-etapa1.html página de aprovação da etapa 1 (v0.1.0)
 docs/aprovacao-v0.2.0.html página de aprovação do checklist
@@ -92,6 +93,8 @@ docs/aprovacao-v0.4.1.html página de aprovação da atualização dos horímetr
 docs/aprovacao-v0.5.0.html página de aprovação da irrigação aplicada
 docs/aprovacao-v0.5.1.html página de aprovação do consumo pelo hidrômetro
 docs/aprovacao-v0.5.2.html página de aprovação do arquivamento mensal
+docs/aprovacao-v0.6.0.html página de aprovação da conferência de bocais
+docs/aprovacao-v0.6.1.html página de aprovação das trocas pendentes
 docs/padrao-pagina-aprovacao.md  padrão das páginas de aprovação
 tools/build.py             gera index.html (ou dist/ para publicar no Claude)
 tools/aprovacao_src.html   fonte da página de aprovação (as imagens entram no lugar de /*SHOTS*/)
@@ -100,6 +103,7 @@ tools/testes/t_checklist.js teste de ponta a ponta do checklist
 tools/testes/t_aspersores.js teste da aba Aspersores, com valores lidos das cartas
 tools/testes/t_cartilha.js  teste da Cartilha de manutenção (situação, registros, ocorrências, PDF e Excel)
 tools/testes/t_horimetros.js teste da atualização semanal dos horímetros
+tools/testes/t_conferencia.js teste da conferência de bocais
 tools/testes/t_irrigacao.js teste da irrigação aplicada (histórico contra a TDin, WhatsApp, relatórios)
 ```
 

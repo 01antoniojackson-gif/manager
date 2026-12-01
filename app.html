@@ -216,6 +216,26 @@ details.card[open] summary{margin-bottom:10px}
  .t.ct td:nth-child(6){grid-area:r}.t.ct td:nth-child(6) .b2{width:100%;min-height:38px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.cfp{height:6px;border-radius:99px;background:var(--sf2);overflow:hidden;margin:0 0 10px}.cfp span{display:block;height:100%;background:var(--ok);transition:width .2s}
+.cfv{display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;flex:none;min-height:56px}.cfv button{display:grid;justify-items:center;min-height:48px;min-width:56px;padding:4px 10px;line-height:1.1;flex:none}.cfv button small{font-size:11px;font-weight:600;opacity:.8}
+.cfv button.cfok:not(.on){border-color:var(--ok);color:var(--ok)}.cfv button.cfdif:not(.on){border-color:var(--crit);color:var(--crit)}
+.cfhd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0 8px;flex-wrap:wrap}.cfhd b{display:block;font-size:16px}
+.cfl{display:grid;gap:8px}
+.cfi{border:1.5px solid var(--ln);border-radius:12px;background:var(--sf);padding:10px}.cfi.cok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 6%,var(--sf))}.cfi.cdif{border-color:var(--crit);background:color-mix(in srgb,var(--crit) 6%,var(--sf))}
+.cfr{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center}.cfn b{display:block;font-size:14px}.cfn small,.cfe small{display:block;font-size:11.5px;color:var(--tx3)}
+.cfe{display:flex;gap:10px;align-items:center;min-width:0}.cfe b{display:block;font:600 17px/1.15 var(--n)}
+.cfb{display:flex;gap:6px}.cfbt{min-height:48px;min-width:62px;border-radius:10px;border:1.5px solid var(--ln);background:var(--sf);font-weight:700;color:var(--tx2);padding:0 10px}
+.cfbt.on{background:var(--ok);border-color:var(--ok);color:#fff}.cfbt.dif.on{background:var(--crit);border-color:var(--crit)}
+.cfd{margin-top:10px;display:grid;gap:8px}.cfres{text-align:left;text-decoration:none;font-weight:500;color:var(--tx);display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;min-height:36px}
+.cfk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.cfk>div{border:1px solid var(--ln);border-radius:10px;padding:10px 12px;display:grid;gap:2px;background:var(--sf)}.cfk b{font:600 24px/1.1 var(--n)}@media (max-width:620px){.cfk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cflist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.cflist>div{display:flex;gap:10px;align-items:center;border:1px solid var(--ln);border-radius:10px;padding:8px 10px}.cflist>div>div{flex:1;min-width:0}.cflist small{display:block;font-size:11.5px;color:var(--tx3)}.cflist .bn{font-size:22px;margin:0}
+@media (max-width:520px){.cfr{grid-template-columns:1fr auto}.cfn{grid-column:1/-1;display:flex;gap:8px;align-items:baseline}.cfn small{display:inline}}
+.trv{margin-top:14px}.trh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700;padding-bottom:6px;border-bottom:1px solid var(--ln);margin-bottom:6px}
+.tri{display:grid;grid-template-columns:110px 1fr 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--ln)}.tri:last-child{border-bottom:0}.trs b{display:block}.trs small{font-size:11.5px;color:var(--tx3)}
+.trb{display:grid;gap:2px}.trc{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.tro{grid-column:1/-1}
+.pendl{display:flex;gap:8px;flex-wrap:wrap}.pendl button{display:grid;grid-template-columns:auto auto;column-gap:12px;align-items:center;text-align:left;border:1px solid var(--ln);border-radius:12px;background:var(--sf);padding:8px 12px;color:var(--tx);min-height:48px}.pendl button .bn{grid-row:1/3;grid-column:2;font-size:22px;margin:0}.pendl button.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+@media (max-width:620px){.tri{grid-template-columns:1fr 1fr;align-items:start}.trs{grid-column:1/-1;display:flex;gap:8px;align-items:baseline}.tri .b2{grid-column:1/-1}}
+@media (max-width:620px){.cflist{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.cflist>div{padding:6px 8px;gap:8px}.cflist .bn{font-size:18px}.cflist b{font-size:13px}.cflist small{font-size:10.5px}}
 </style>
 
 <div class="shell">
@@ -276,8 +296,8 @@ function kvGet(k){return idb().then(function(d){if(!d)return null;return new Pro
 function kvSet(k,v){return idb().then(function(d){if(!d)return false;return new Promise(function(res){try{var t=d.transaction('kv','readwrite');if(v==null)t.objectStore('kv').delete(k);else t.objectStore('kv').put(v,k);t.oncomplete=function(){res(true);};t.onerror=function(){res(false);};}catch(e){res(false);}});});}
 
 // ---------- estado e dados ----------
-var COLS=['pivos','avaliacoes','leituras','cfg','checklists','pendencias','aspersores','manutencoes','ocorrencias','irrigacoes','irr_hist','irr_arq'];
-var D={pivos:{},avaliacoes:{},leituras:{},cfg:{},checklists:{},pendencias:{},aspersores:{},manutencoes:{},ocorrencias:{},irrigacoes:{},irr_hist:{},irr_arq:{}};
+var COLS=['pivos','avaliacoes','leituras','cfg','checklists','pendencias','aspersores','manutencoes','ocorrencias','irrigacoes','irr_hist','irr_arq','conferencias'];
+var D={pivos:{},avaliacoes:{},leituras:{},cfg:{},checklists:{},pendencias:{},aspersores:{},manutencoes:{},ocorrencias:{},irrigacoes:{},irr_hist:{},irr_arq:{},conferencias:{}};
 var S={mode:'loading',stale:false,ro:false,view:'mapa',sel:null,selT:0,area:1,ed:false,uP:null,uA:null,pend:[],userName:'',userId:null,cfmDel:null,cP:null,cA:null,ckEdit:null,canEdit:false,aP:null,aspS:null,aspTamp:false,aspOff:false,aspM:'v',aspIn:'',aspVao:1,tP:null,tMode:'p',ctEdit:null};
 var DB=null,ASSETS=null,DL=null,USER=null;
 var P=[],A=[],L=[],C=[],PD=[],MT=[],OC=[],CFG=Object.assign({},CFG0),FOTO={tipo:'aval'};
@@ -302,7 +322,7 @@ var LKEY='irrigamanager-local-v1';
 function localLoad(){var j=null;try{j=JSON.parse(lsGet(LKEY)||'null');}catch(e){}
  if(j){COLS.forEach(function(c){if(j[c])D[c]=j[c];});}
  if(!Object.keys(D.pivos).length){DEF_PIVOS.forEach(function(p){var o=Object.assign({},p);delete o.id;o.fazenda=AREA[o.area];o.laminaRec=10;o.ativo=true;D.pivos[p.id]=o;});localSave();}
- if(!Object.keys(D.aspersores||{}).length&&ASP_EST){D.aspersores=JSON.parse(JSON.stringify(ASP_EST));localSave();}
+ if(ASP_EST){var na=0;Object.keys(ASP_EST).forEach(function(k){var cur=(D.aspersores||{})[k];if(!cur||(ASP_EST[k].meta.obs&&!cur.meta.obs)){D.aspersores[k]=JSON.parse(JSON.stringify(ASP_EST[k]));na++;}});if(na)localSave();}
  if(!Object.keys(D.irr_hist||{}).length&&IRR_HIST){D.irr_hist=JSON.parse(JSON.stringify(IRR_HIST.hist));D.irr_arq=JSON.parse(JSON.stringify(IRR_HIST.arq));localSave();}}
 function localSave(){if(!lsSet(LKEY,JSON.stringify(D)))toast('Não foi possível salvar neste navegador','crit');}
 
@@ -590,6 +610,15 @@ document.addEventListener('click',function(e){
  else if(act==='continuarCk')abrirCk(null,true);
  else if(act==='resolver')dlgResolver(id);
  else if(act==='aspEdit')dlgAspEdit(+id);
+ else if(act==='confNova')abrirConf(id);
+ else if(act==='pendVer'){var pc=D.conferencias[id];if(pc){S.aP=pc.pivo;S.cfSel=id;schedule();setTimeout(function(){var e=$('cardTroca');if(e)e.scrollIntoView({block:'start',behavior:'smooth'});},80);}}
+ else if(act==='trocaTxt')copiarTxt(txtTroca(id));
+ else if(act==='trocaPdf'){try{var ct=D.conferencias[id],pt=pv(ct.pivo);salvarArquivo('Folha de troca '+(pt?pt.nome:'')+' '+ct.ini+'.pdf',new Blob([buildPDFtroca(id)],{type:'application/pdf'}));}catch(e){toast('Erro ao gerar o PDF.','crit');}}
+ else if(act==='confVer'){S.cfSel=S.cfSel===id?null:id;schedule();}
+ else if(act==='confCorr')confCorr(id,t.getAttribute('data-s'));
+ else if(act==='confPdf'){try{var cn=D.conferencias[id],pn=pv(cn.pivo);salvarArquivo('Conferencia de bocais '+(pn?pn.nome:'')+' '+cn.ini+'.pdf',new Blob([buildPDFconf(id)],{type:'application/pdf'}));}catch(e){toast('Erro ao gerar o PDF.','crit');}}
+ else if(act==='confXls'){try{var cx=D.conferencias[id],px=pv(cx.pivo);salvarArquivo('Conferencia de bocais '+(px?px.nome:'')+' '+cx.ini+'.xlsx',xlsxConf(id));}catch(e){toast('Erro ao gerar o Excel.','crit');}}
+ else if(act==='confDel'){if(S.cfmDel!==id){S.cfmDel=id;schedule();setTimeout(function(){if(S.cfmDel===id){S.cfmDel=null;schedule();}},5000);return;}S.cfmDel=null;if(S.cfSel===id)S.cfSel=null;del('conferencias',id).then(function(){toast('Conferência excluída.');}).catch(function(e){toast(errMsg(e),'crit');});}
  else if(act==='ckPdf')exportCkPDF(id);
  else if(act==='ckXlsx')exportCkXLSX(id);
  else if(act==='ckAdd'){S.ckEdit.push({id:uid('i'),sec:S.ckEdit.length?S.ckEdit[S.ckEdit.length-1].sec:'Geral',t:'',crit:false});schedule();}
@@ -1628,7 +1657,7 @@ function idTxt(d,x){var a=anot(d).byS[x.s];return 'saída '+x.s+' contando do ce
 function vaoCurto(d,k){var ts=torresDe(d);return k>ts.length?'Balanço':'Vão '+k;}
 function idSec(d,x){var a=anot(d).byS[x.s];return 'Saída '+x.s+' contando do centro'+(x.t==='a'?' · aspersor nº '+x.p+' na carta':'')+' · '+nf(x.d,1)+' m do centro · '+vaoNome(d,a.v);}
 function aspDe(pid){var d=D.aspersores[pid];return d&&d.itens&&d.itens.length?d:null;}
-function corDe(b){return COR[Math.floor(b)]||['—','#999'];}
+function corDe(b){return COR[Math.floor(b)]||(b>=32?['End Spray','#8a8f8c']:['—','#999']);}
 function meio(b){return Math.round(b*2)%2===1;}
 function nb(b){return String(b).replace('.',',');}
 function mm64(b){return b*25.4/64;}
@@ -1656,7 +1685,8 @@ function aspDiag(d){
  var W=1000,H=120,l=24,r=24,L=d.meta.comprimento||Math.max.apply(0,d.itens.map(function(x){return x.d;})),X=function(v){return l+v/L*(W-l-r);};
  var s='<svg class="chart" id="aspSvg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Pivô do centro à ponta, com torres e aspersores na cor do bocal" style="cursor:pointer"><line x1="'+l+'" x2="'+(W-r)+'" y1="56" y2="56" stroke="var(--tx3)" stroke-width="3"/><circle cx="'+l+'" cy="56" r="7" fill="var(--tx2)"/><text x="'+l+'" y="92" font-size="12" text-anchor="middle" fill="var(--tx3)">centro</text>';
  torresDe(d).forEach(function(t){s+='<line x1="'+X(t.d)+'" x2="'+X(t.d)+'" y1="34" y2="80" stroke="var(--tx2)" stroke-width="2.5"/><text x="'+X(t.d)+'" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="var(--tx2)">T'+t.n+'</text><text x="'+X(t.d)+'" y="96" font-size="11" text-anchor="middle" fill="var(--tx3)">'+nf(t.d)+' m</text>';});
- d.itens.forEach(function(x){if(x.t!=='a')return;var on=x.s===S.aspS;s+='<circle cx="'+X(x.d).toFixed(1)+'" cy="56" r="'+(on?9:4)+'" fill="'+corDe(x.b)[1]+'" stroke="'+(on?'var(--ac)':'rgba(0,0,0,.45)')+'" stroke-width="'+(on?3:.8)+'"/>';});
+ var cfx=S.cfSel&&D.conferencias[S.cfSel]&&D.conferencias[S.cfSel].pivo===(S.aP||S.sel)?D.conferencias[S.cfSel].itens||{}:null;
+ d.itens.forEach(function(x){if(x.t!=='a')return;var on=x.s===S.aspS,ci=cfx&&cfx[x.s];if(ci&&ci.r==='dif')s+='<circle cx="'+X(x.d).toFixed(1)+'" cy="56" r="11" fill="none" stroke="'+(ci.corr?'var(--ok)':'var(--crit)')+'" stroke-width="2.5"/>';s+='<circle cx="'+X(x.d).toFixed(1)+'" cy="56" r="'+(on?9:4)+'" fill="'+corDe(x.b)[1]+'" stroke="'+(on?'var(--ac)':'rgba(0,0,0,.45)')+'" stroke-width="'+(on?3:.8)+'"/>';});
  s+='<text x="'+(W-r)+'" y="114" font-size="12" text-anchor="end" fill="var(--tx3)">ponta · '+nf(L,1)+' m</text>';
  var sx=saidaDe(d,S.aspS);if(sx){var an0=anot(d).byS[sx.s];s+='<text x="'+Math.min(W-80,Math.max(80,X(sx.d)))+'" y="11" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ac)">'+vaoCurto(d,an0.v).toLowerCase()+' · saída '+an0.vi+'</text>';}
  return s+'</svg>';
@@ -1677,13 +1707,14 @@ function vAsp(){
  if(!P.length)return '<div class="card empty">Cadastre os pivôs primeiro.</div>';
  var pid=S.aP||S.sel||P[0].id,p=pv(pid)||P[0];pid=p.id;var d=aspDe(pid);
  var h='<div class="pv" role="group" aria-label="Pivô">'+P.map(function(q){return '<button type="button" data-ap="'+esc(q.id)+'" class="'+(q.id===pid?'on':'')+'">'+esc(q.nome)+(aspDe(q.id)?'':' · sem mapa')+'</button>';}).join('')+'</div>';
+ h+=cardPendGeral(pid);
  if(S.aspOff)h+='<div class="banner">Mostrando o mapa guardado neste aparelho.</div>';
  if(!d)return h+'<div class="card empty"><b>'+esc(p.nome)+' ainda não tem mapa de aspersores.</b><span>Mande a carta de aspersores (PDF da Senninger) deste pivô para entrar aqui.</span></div>';
  var m=d.meta,its=d.itens,sp=its.filter(function(x){return x.t==='a';}),tamp=its.filter(function(x){return x.t==='b';}),mx=maxSaida(d);
  h+='<div class="card" style="display:grid;gap:12px"><div><span class="crumb">'+esc(m.fonte||'')+' · carta '+esc(m.carta||'')+' de '+esc(m.data||'')+'</span><h2 class="ptitle">'+esc(p.nome)+' · mapa de aspersores</h2></div>'+
   buscaAsp(d,p,mx)+
   aspDiag(d)+
-  '<div class="pills"><span class="pill mut np">'+nf(m.comprimento,1)+' m</span><span class="pill mut np">'+sp.length+' aspersores</span><span class="pill mut np">'+tamp.length+' saídas tampadas</span><span class="pill mut np">'+torresDe(d).length+' torres</span><span class="pill mut np">pressão no pivô '+nf(m.pPivo,2)+' bar · na ponta '+nf(m.pPonta,2)+' bar</span><span class="pill mut np">vazão '+nf(m.vazao,1)+' m³/h</span></div></div>';
+  '<div class="pills"><span class="pill mut np">'+nf(m.comprimento,1)+' m</span><span class="pill mut np">'+sp.length+' aspersores</span><span class="pill mut np">'+tamp.length+' saídas tampadas</span><span class="pill mut np">'+torresDe(d).length+' torres</span><span class="pill mut np">pressão no pivô '+nf(m.pPivo,2)+' bar · na ponta '+nf(m.pPonta,2)+' bar</span><span class="pill mut np">vazão '+nf(m.vazao,1)+' m³/h</span>'+(m.canhao?'<span class="pill mut np">canhão na ponta: '+esc(m.canhao.m)+'</span>':'')+'</div>'+(m.obs?'<p class="note warn" style="margin:0">'+esc(m.obs)+'</p>':'')+(S.cfSel&&D.conferencias[S.cfSel]&&D.conferencias[S.cfSel].pivo===pid?'<p class="crumb" style="margin:0">No desenho, anel vermelho = bocal diferente da carta (a trocar); verde = já corrigido.</p>':'')+'</div>'+cardConf(d,p);
  // lista por vão
  var rows='',vant='';
  its.slice().sort(function(a,b){return a.d-b.d||(a.t==='T'?-1:1);}).forEach(function(x){
@@ -1694,9 +1725,9 @@ function vAsp(){
   rows+='<tr data-asps="'+x.s+'" style="cursor:pointer" class="'+(x.s===S.aspS?'sel':'')+'"><td class="n"><b>'+anot(d).byS[x.s].vi+'</b></td><td class="n crumb">'+x.s+'</td><td class="n">'+nf(x.d,1)+' m</td><td class="n">'+nb(x.b)+' <span class="crumb">'+nf(mm64(x.b),2)+' mm</span></td><td><span style="display:inline-flex;gap:8px;align-items:center">'+(x.es?'':swatch(x.b))+esc(x.es?'End Spray':corTxt(x.b))+'</span></td><td>'+esc(x.r||'—')+'</td><td class="n crumb">'+x.p+'</td></tr>';});
  h+='<div class="card"><h3>Saídas do centro à ponta<small><label class="tog" style="min-height:0"><input type="checkbox" id="aspTamp"'+(S.aspTamp?' checked':'')+'> mostrar as tampadas</label></small></h3><div class="tw"><table class="t"><thead><tr><th class="n">Saída do vão</th><th class="n">Saída do centro</th><th class="n">Distância</th><th class="n">Bocal</th><th>Cor</th><th>Regulador</th><th class="n">Nº do aspersor</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
  // resumo dos bocais
- var q={};sp.forEach(function(x){if(!x.es)q[x.b]=(q[x.b]||0)+1;});
+ var q={};sp.forEach(function(x){if(!x.es)q[x.b]=(q[x.b]||0)+(x.x2?2:1);});
  h+='<div class="card"><h3>Bocais deste pivô<small>quantidade de cada bocal, para conferir o estoque</small></h3><div class="tw"><table class="t"><thead><tr><th class="n">Bocal</th><th class="n">Diâmetro</th><th>Cor</th><th class="n">Quantidade</th></tr></thead><tbody>'+
-  Object.keys(q).map(Number).sort(function(a,b){return a-b;}).map(function(b){return '<tr><td class="n">'+nb(b)+'</td><td class="n">'+nf(mm64(b),2)+' mm</td><td><span style="display:inline-flex;gap:8px;align-items:center">'+swatch(b)+esc(corTxt(b))+'</span></td><td class="n">'+q[b]+'</td></tr>';}).join('')+'</tbody></table></div><p class="crumb" style="margin:8px 0 0">“Saída do vão” recomeça em 1 depois de cada torre, como na folha de instalação da Senninger. Bocal Senninger: o número é o diâmetro em 64 avos de polegada. Meio número (ex.: 16,5) tem a cor do número inteiro e um entalhe na borda.'+(sp.some(function(x){return x.es;})?' Na ponta há 1 End Spray nº 32.':'')+'</p></div>';
+  Object.keys(q).map(Number).sort(function(a,b){return a-b;}).map(function(b){return '<tr><td class="n">'+nb(b)+'</td><td class="n">'+nf(mm64(b),2)+' mm</td><td><span style="display:inline-flex;gap:8px;align-items:center">'+swatch(b)+esc(corTxt(b))+'</span></td><td class="n">'+q[b]+'</td></tr>';}).join('')+'</tbody></table></div><p class="crumb" style="margin:8px 0 0">“Saída do vão” recomeça em 1 depois de cada torre, como na folha de instalação da Senninger. Bocal Senninger: o número é o diâmetro em 64 avos de polegada. Meio número (ex.: 16,5) tem a cor do número inteiro e um entalhe na borda.'+(sp.some(function(x){return x.es;})?' Na ponta há 1 End Spray nº 32.':'')+(sp.some(function(x){return x.x2;})?' A última saída tem 2 aspersores (saída dupla); a tabela conta os dois.':'')+(m.canhao?' Canhão final '+esc(m.canhao.m)+' a '+nf(m.canhao.d,1)+' m.':'')+'</p></div>';
  return h;
 }
 function dlgAspEdit(n){var pid=S.aP||S.sel,d=aspDe(pid),x=d&&saidaDe(d,n);if(!x||x.t!=='a')return;
@@ -1705,6 +1736,140 @@ function dlgAspEdit(n){var pid=S.aP||S.sel,d=aspDe(pid),x=d&&saidaDe(d,n);if(!x|
  '<button class="b2" data-close="1">Cancelar</button><button class="b1" id="aeOk">Salvar</button>');
  $('aeOk').onclick=function(){var nd=JSON.parse(JSON.stringify(d)),y=saidaDe(nd,n);if(!y.orig)y.orig={b:x.b,r:x.r||''};y.b=+$('aeB').value;y.r=$('aeR').value.trim();y.obs=$('aeO').value.trim();y.alt=fd(today());y.por=S.userName||'';
   this.disabled=true;put('aspersores',pid,nd).then(function(){closeModal();toast('Saída '+n+' atualizada.');}).catch(function(e){$('aeOk').disabled=false;$('aeI').className='note crit';$('aeI').textContent=e&&e.code==='invalid_argument'?'Só o dono ou um editor pode corrigir o mapa.':errMsg(e);});};}
+
+// ---------- conferência de bocais ----------
+// O operador percorre o pivô vão por vão e confere o bocal de cada saída com o mapa (carta Senninger).
+// Certo = OK; errado = qual bocal estava no lugar ou "sem bocal". A troca é feita na hora ou no mesmo dia (marcar "corrigido").
+// Coleção conferencias/<id>: pivo, ini, fim, status (aberta|finalizada), carta, itens {saída: {r:'ok'|'dif', e: esperado, b: encontrado|null, sem, obs, corr, corrPor}}, resp, obs.
+var CF=null;
+function confDe(pid){return Object.keys(D.conferencias||{}).map(function(id){return Object.assign({id:id},D.conferencias[id]);}).filter(function(c){return c.pivo===pid;}).sort(function(a,b){return (b.ini||'')<(a.ini||'')?-1:(b.ini||'')>(a.ini||'')?1:((b.criado||'')<(a.criado||'')?-1:1);});}
+function confAberta(pid){return confDe(pid).filter(function(c){return c.status!=='finalizada';})[0]||null;}
+function cfSaidas(d){return d.itens.filter(function(x){return x.t==='a';}).sort(function(a,b){return a.d-b.d;});}
+function cfResumo(c){var its=c.itens||{},n=0,ok=0,dif=0,ab=0,sem=0;Object.keys(its).forEach(function(s){var i=its[s];n++;if(i.r==='ok')ok++;else if(i.r==='dif'){dif++;if(i.sem)sem++;if(!i.corr)ab++;}});return {n:n,ok:ok,dif:dif,ab:ab,sem:sem};}
+function bocTxt(b){return 'bocal '+nb(b)+' · '+corTxt(b);}
+function cfLista(c){var q={};Object.keys(c.itens||{}).forEach(function(s){var i=c.itens[s];if(i.r==='dif'&&!i.corr)q[i.e]=(q[i.e]||0)+1;});return Object.keys(q).map(Number).sort(function(a,b){return a-b;}).map(function(b){return {b:b,n:q[b]};});}
+
+// abrir / continuar
+function abrirConf(pid){var d=aspDe(pid);if(!d)return;var ab=confAberta(pid);
+ kvGet('conf:'+pid).then(function(loc){
+  if(loc&&loc.pivo===pid&&(!ab||loc.id===ab.id))CF=loc;
+  else if(ab)CF={id:ab.id,pivo:pid,ini:ab.ini,itens:JSON.parse(JSON.stringify(ab.itens||{})),resp:ab.resp||S.userName||'',obs:ab.obs||'',vao:1,carta:ab.carta};
+  else CF={id:uid('cf'),pivo:pid,ini:today(),itens:{},resp:S.userName||'',obs:'',vao:1,carta:d.meta.carta||''};
+  var an=anot(d);if(!CF.vao||CF.vao>an.nv)CF.vao=1;
+  // começa no primeiro vão que ainda tem saída sem conferir
+  if(!CF.itens||!Object.keys(CF.itens).length)CF.vao=1;else{var sa=cfSaidas(d);for(var i=0;i<sa.length;i++){if(!CF.itens[sa[i].s]){CF.vao=an.byS[sa[i].s].v;break;}}}
+  CF.aberto=null;crender();
+ });}
+function cfGuarda(){if(!CF)return;clearTimeout(cfGuarda.t);cfGuarda.t=setTimeout(function(){if(CF)kvSet('conf:'+CF.pivo,CF);},250);}
+function fecharConf(){if(CF)kvSet('conf:'+CF.pivo,CF);CF=null;$('wiz').innerHTML='';$('wiz').onclick=null;$('wiz').oninput=null;$('wiz').onchange=null;}
+function crender(keep){
+ var d=aspDe(CF.pivo),p=pv(CF.pivo),an=anot(d),sa=cfSaidas(d),feitas=sa.filter(function(x){return CF.itens[x.s];}).length,ndif=sa.filter(function(x){var i=CF.itens[x.s];return i&&i.r==='dif';}).length,vz=CF.vao;
+ var wb=document.querySelector('#wiz .wbody'),sc=keep&&wb?wb.scrollTop:0,tam=[];for(var b=4;b<=32;b+=0.5)tam.push(b);
+ var h='<div class="wiz"><div class="wz" role="dialog" aria-modal="true" aria-label="Conferência de bocais"><div class="wbar"><div><small>Aspersores · conferência de bocais'+(CF.ini<today()?' · aberta desde '+fd(CF.ini):'')+'</small><b>'+esc(p?p.nome:'')+' · '+feitas+' de '+sa.length+' saídas'+(ndif?' · '+ndif+' diferente'+(ndif>1?'s':''):'')+'</b></div><button class="x" data-cx="1" aria-label="Fechar (fica guardado neste aparelho)">✕</button></div><div class="wbody">';
+ h+='<div class="cfp"><span style="width:'+(sa.length?feitas/sa.length*100:0)+'%"></span></div>';
+ h+='<div class="pv cfv" role="group" aria-label="Vão">'+Array.from({length:an.nv},function(_,i){var k=i+1,ls=sa.filter(function(x){return an.byS[x.s].v===k;});if(!ls.length)return '';var f=ls.filter(function(x){return CF.itens[x.s];}).length,df=ls.some(function(x){var it=CF.itens[x.s];return it&&it.r==='dif';});return '<button type="button" data-cv="'+k+'" class="'+(k===vz?'on':'')+(f===ls.length?' cfok':'')+(df?' cfdif':'')+'">'+vaoCurto(d,k)+'<small>'+f+'/'+ls.length+'</small></button>';}).join('')+'</div>';
+ var ls=sa.filter(function(x){return an.byS[x.s].v===vz;}),pend=ls.filter(function(x){return !CF.itens[x.s];}).length;
+ h+='<div class="cfhd"><div><b>'+esc(vaoNome(d,vz))+'</b><span class="crumb">'+ls.length+' bocais · '+pend+' sem conferir</span></div>'+(pend?'<button class="b2" data-c="vaook">Vão todo OK</button>':'')+'</div><div class="cfl">';
+ ls.forEach(function(x){var i=CF.itens[x.s],a=an.byS[x.s],ab=CF.aberto===x.s||(i&&i.r==='dif'&&CF.aberto===x.s);
+  h+='<div class="cfi'+(i?(i.r==='ok'?' cok':' cdif'):'')+'" id="cf-'+x.s+'"><div class="cfr"><div class="cfn"><b>Saída '+a.vi+'</b><small>'+x.s+'ª do centro</small></div><div class="cfe">'+swatch(x.b,true)+'<div><b>'+(x.es?'End Spray · ':'')+'Bocal '+nb(x.b)+(x.x2?' × 2':'')+'</b><small>'+esc(corTxt(x.b))+(x.x2?' · saída dupla, confira os 2':'')+'</small></div></div><div class="cfb"><button class="cfbt'+(i&&i.r==='ok'?' on':'')+'" data-c="ok" data-s="'+x.s+'">OK</button><button class="cfbt dif'+(i&&i.r==='dif'?' on':'')+'" data-c="dif" data-s="'+x.s+'">Diferente</button></div></div>';
+  if(i&&i.r==='dif')h+='<div class="cfd">'+(ab?'<div class="fg"><label class="fl">Bocal que estava no lugar<select data-cb="'+x.s+'"><option value="">escolha…</option><option value="sem"'+(i.sem?' selected':'')+'>Sem bocal</option>'+tam.map(function(b){return '<option value="'+b+'"'+(!i.sem&&i.b===b?' selected':'')+'>'+nb(b)+' · '+esc(corTxt(b))+'</option>';}).join('')+'</select></label><label class="fl">Observação<input data-co="'+x.s+'" value="'+esc(i.obs||'')+'" maxlength="120" placeholder="opcional"></label></div><label class="tog"><input type="checkbox" data-cc="'+x.s+'"'+(i.corr?' checked':'')+'> Já troquei pelo bocal '+nb(x.b)+'</label><button class="lk" data-c="fecha" data-s="'+x.s+'">Pronto</button>':
+   '<button class="lk cfres" data-c="abre" data-s="'+x.s+'">'+(i.sem?'<b>Sem bocal</b>':i.b!=null?'Estava: '+swatch(i.b)+' <b>'+esc(bocTxt(i.b))+'</b>':'<b class="crit">Escolha o bocal que estava</b>')+(i.corr?' · <span class="ok">trocado</span>':'')+(i.obs?' · '+esc(i.obs):'')+' · editar</button>')+'</div>';
+  h+='</div>';});
+ h+='</div>';
+ var prox=null;for(var k=vz+1;k<=an.nv;k++){if(sa.some(function(x){return an.byS[x.s].v===k;})){prox=k;break;}}
+ h+='<div class="acts" style="margin-top:12px">'+(prox?'<button class="b1" data-cv="'+prox+'">Próximo: '+vaoCurto(d,prox)+'</button>':'')+'</div>';
+ if(feitas===sa.length){h+='<div class="h5">Fechamento</div><label class="fl">Responsável<input id="cfR" value="'+esc(CF.resp||'')+'" maxlength="80" autocomplete="name"></label><label class="fl">Observação<textarea id="cfO" maxlength="400">'+esc(CF.obs||'')+'</textarea></label>';}
+ h+='<p class="note" id="cfMsg"></p></div><div class="wfoot"><div class="r"><button class="b2" data-c="parcial">Salvar e continuar depois</button><button class="b1" data-c="fim"'+(feitas===sa.length?'':' disabled')+'>Finalizar ('+feitas+'/'+sa.length+')</button></div></div></div></div>';
+ $('wiz').innerHTML=h;$('wiz').onclick=cclick;$('wiz').onchange=cchange;$('wiz').oninput=cinput;
+ var nb2=document.querySelector('#wiz .wbody');if(nb2)nb2.scrollTop=keep?sc:0;}
+function cmsg(m,k){var e=$('cfMsg');if(e){e.className='note '+(k||'crit');e.textContent=m;e.scrollIntoView({block:'nearest'});}}
+function cinput(e){var t=e.target,s=t.getAttribute('data-co');if(s){CF.itens[s].obs=t.value;cfGuarda();return;}if(t.id==='cfR'){CF.resp=t.value;cfGuarda();}if(t.id==='cfO'){CF.obs=t.value;cfGuarda();}}
+function cchange(e){var t=e.target,s=t.getAttribute('data-cb');if(s){var i=CF.itens[s];if(t.value==='sem'){i.sem=true;i.b=null;}else{i.sem=false;i.b=t.value?+t.value:null;}cfGuarda();return;}
+ s=t.getAttribute('data-cc');if(s){var it=CF.itens[s];if(t.checked){it.corr=today();it.corrPor=CF.resp||S.userName||'';}else{delete it.corr;delete it.corrPor;}cfGuarda();}}
+function cclick(e){var b=e.target.closest('[data-c],[data-cv],[data-cx]');if(!b)return;if(b.getAttribute('data-cx')){fecharConf();schedule();return;}
+ var d=aspDe(CF.pivo),an=anot(d);
+ if(b.getAttribute('data-cv')){CF.vao=+b.getAttribute('data-cv');CF.aberto=null;cfGuarda();crender();return;}
+ var a=b.getAttribute('data-c'),s=b.getAttribute('data-s'),x=s?saidaDe(d,+s):null;
+ if(a==='ok'){CF.itens[s]={r:'ok',e:x.b};if(CF.aberto===+s)CF.aberto=null;cfGuarda();crender(true);return;}
+ if(a==='dif'){var old=CF.itens[s];CF.itens[s]=old&&old.r==='dif'?old:{r:'dif',e:x.b,b:null,sem:false};CF.aberto=+s;cfGuarda();crender(true);return;}
+ if(a==='abre'){CF.aberto=+s;crender(true);return;}
+ if(a==='fecha'){var it=CF.itens[s];if(!it.sem&&it.b==null)return cmsg('Escolha o bocal que estava no lugar ou “Sem bocal”.');if(!it.sem&&it.b===it.e)return cmsg('O bocal escolhido é o mesmo da carta: marque OK.');CF.aberto=null;crender(true);return;}
+ if(a==='vaook'){cfSaidas(d).forEach(function(y){if(an.byS[y.s].v===CF.vao&&!CF.itens[y.s])CF.itens[y.s]={r:'ok',e:y.b};});cfGuarda();crender(true);return;}
+ if(a==='parcial'||a==='fim')salvarConf(a==='fim');}
+function salvarConf(fim){
+ var d=aspDe(CF.pivo),sa=cfSaidas(d),falta=Object.keys(CF.itens).filter(function(s){var i=CF.itens[s];return i.r==='dif'&&!i.sem&&i.b==null;});
+ if(falta.length){var an=anot(d),f=+falta[0];CF.vao=an.byS[f].v;CF.aberto=f;crender();return cmsg('Falta dizer qual bocal estava na saída '+an.byS[f].vi+' do '+vaoCurto(d,an.byS[f].v).toLowerCase()+'.');}
+ if(fim){if(sa.some(function(x){return !CF.itens[x.s];}))return cmsg('Ainda há saídas sem conferir.');if(!String(CF.resp||'').trim())return cmsg('Informe o responsável.');}
+ if(!Object.keys(CF.itens).length)return cmsg('Confira pelo menos uma saída antes de salvar.');
+ var doc={pivo:CF.pivo,ini:CF.ini,carta:CF.carta||'',itens:CF.itens,resp:String(CF.resp||'').trim(),obs:String(CF.obs||'').trim(),status:fim?'finalizada':'aberta',total:sa.length,porId:S.userId||null,criado:(D.conferencias[CF.id]&&D.conferencias[CF.id].criado)||new Date().toISOString()};
+ if(fim)doc.fim=today();
+ var id=CF.id,pid=CF.pivo;
+ put('conferencias',id,doc).then(function(){kvSet('conf:'+pid,null);CF=null;$('wiz').innerHTML='';$('wiz').onclick=null;S.view='asp';S.aP=pid;S.cfSel=id;toast(fim?'Conferência finalizada.':'Conferência salva. Continue quando quiser.');schedule();window.scrollTo(0,0);},
+  function(e){cmsg('Sem conexão: a conferência ficou guardada neste aparelho. Tente salvar de novo quando houver sinal. ('+errMsg(e)+')');});}
+
+// cartão na aba Aspersores
+function cardConf(d,p){
+ var cs=confDe(p.id),ab=confAberta(p.id),sa=cfSaidas(d),h='<div class="card" id="cardConf"><h3>Conferência de bocais<small>'+(cs.length?cs.length+' conferência'+(cs.length>1?'s':''):'nenhuma ainda')+'</small></h3>';
+ h+='<div class="acts">'+(S.ro?'':'<button class="b1" data-act="confNova" data-id="'+esc(p.id)+'">'+ic('ck')+(ab?'Continuar a conferência de '+fd(ab.ini)+' ('+cfResumo(ab).n+' de '+sa.length+')':'Conferir bocais')+'</button>')+'</div>';
+ if(ab&&ab.ini<today())h+='<p class="note warn" style="margin:8px 0 0">Conferência aberta desde '+fd(ab.ini)+'. O ideal é terminar no mesmo dia.</p>';
+ if(cs.length){h+='<div class="tw" style="margin-top:10px"><table class="t"><thead><tr><th>Data</th><th>Situação</th><th class="n">Conferidas</th><th class="n">OK</th><th class="n">Diferentes</th><th class="n">A trocar</th><th>Responsável</th><th></th></tr></thead><tbody>'+cs.map(function(c){var r=cfResumo(c);return '<tr class="'+(S.cfSel===c.id?'sel':'')+'"><td>'+fd(c.ini)+(c.fim&&c.fim!==c.ini?' a '+fd(c.fim):'')+'</td><td>'+(c.status==='finalizada'?'<span class="pill ok np">Finalizada</span>':'<span class="pill warn np">Aberta</span>')+'</td><td class="n">'+r.n+' de '+(c.total||sa.length)+'</td><td class="n">'+r.ok+(r.n?' <span class="crumb">'+nf(r.ok/r.n*100,0)+'%</span>':'')+'</td><td class="n'+(r.dif?' warn':'')+'">'+r.dif+'</td><td class="n'+(r.ab?' crit':'')+'">'+r.ab+'</td><td>'+esc(c.resp||'')+'</td><td style="white-space:nowrap"><button class="lk" data-act="confVer" data-id="'+esc(c.id)+'">'+(S.cfSel===c.id?'Fechar':'Ver')+'</button>'+(S.canEdit&&!S.ro?' <button class="'+(S.cfmDel===c.id?'b3':'lk')+'" data-act="confDel" data-id="'+esc(c.id)+'">'+(S.cfmDel===c.id?'Confirmar':'Excluir')+'</button>':'')+'</td></tr>';}).join('')+'</tbody></table></div>';}
+ var sel=S.cfSel&&D.conferencias[S.cfSel]&&D.conferencias[S.cfSel].pivo===p.id?Object.assign({id:S.cfSel},D.conferencias[S.cfSel]):null;
+ if(sel)h+=confDetalhe(d,sel);
+ return h+'</div>';}
+function confDetalhe(d,c){
+ var an=anot(d),r=cfResumo(c),lista=cfLista(c),difs=Object.keys(c.itens||{}).filter(function(s){return c.itens[s].r==='dif';}).map(Number).sort(function(a,b){return a-b;});
+ var h='<div class="cfdet"><div class="cfk">'+[['Conferidas',r.n+' de '+(c.total||cfSaidas(d).length),fd(c.ini)],['OK',String(r.ok),r.n?nf(r.ok/r.n*100,1)+'%':''],['Diferentes',String(r.dif),r.sem?r.sem+' sem bocal':''],['A trocar',String(r.ab),r.dif-r.ab?(r.dif-r.ab)+' já corrigida'+(r.dif-r.ab>1?'s':''):'']].map(function(x){return '<div><span class="crumb">'+x[0]+'</span><b>'+x[1]+'</b><span class="crumb">'+x[2]+'</span></div>';}).join('')+'</div>';
+ h+=cardTroca(d,c);
+ h+='<div class="card" style="margin-top:10px"><h3>Saídas diferentes da carta<small>'+(difs.length?difs.length:'nenhuma')+'</small></h3>'+(difs.length?'<div class="tw"><table class="t"><thead><tr><th>Vão · saída</th><th class="n">Saída do centro</th><th>Na carta</th><th>Estava</th><th>Observação</th><th>Situação</th></tr></thead><tbody>'+difs.map(function(s){var i=c.itens[s],a=an.byS[s]||{v:0,vi:'?'};return '<tr><td><b>'+esc(a.v?vaoCurto(d,a.v):'')+' · Saída '+a.vi+'</b></td><td class="n crumb">'+s+'</td><td><span style="display:inline-flex;gap:8px;align-items:center">'+swatch(i.e)+esc(bocTxt(i.e))+'</span></td><td>'+(i.sem?'<b class="crit">Sem bocal</b>':'<span style="display:inline-flex;gap:8px;align-items:center">'+swatch(i.b)+esc(bocTxt(i.b))+'</span>')+'</td><td>'+esc(i.obs||'')+'</td><td>'+(i.corr?'<span class="pill ok np">Corrigido '+esc(fd(i.corr).slice(0,5))+'</span>':S.ro?'<span class="pill crit np">A trocar</span>':'<button class="b2" data-act="confCorr" data-id="'+esc(c.id)+'" data-s="'+s+'">Marcar corrigido</button>')+'</td></tr>';}).join('')+'</tbody></table></div>':'<p class="note" style="margin:0">Todos os bocais conferidos estão como na carta.</p>')+'</div>';
+ h+='<div class="acts" style="margin-top:10px"><button class="b2" data-act="confPdf" data-id="'+esc(c.id)+'">PDF da conferência</button><button class="b2" data-act="confXls" data-id="'+esc(c.id)+'">Exportar Excel</button></div>'+(c.obs?'<p class="note">'+esc(c.obs)+'</p>':'')+'</div>';
+ return h;}
+// trocas pendentes (bocal errado ou sem bocal, ainda não corrigido), agrupadas por vão
+function vaoTit(d,v){var t=vaoNome(d,v);return t.charAt(0).toUpperCase()+t.slice(1);}
+function confPend(d,c){var an=anot(d),g={};Object.keys(c.itens||{}).map(Number).sort(function(a,b){return a-b;}).forEach(function(s){var i=c.itens[s];if(i.r!=='dif'||i.corr)return;var a=an.byS[s]||{v:0,vi:'?'};(g[a.v]=g[a.v]||[]).push({s:s,vi:a.vi,i:i});});return Object.keys(g).map(Number).sort(function(a,b){return a-b;}).map(function(v){return {v:v,ls:g[v]};});}
+function pendTotal(){var t=[];P.forEach(function(p){var d=aspDe(p.id);if(!d)return;confDe(p.id).forEach(function(c){var n=cfResumo(c).ab;if(n)t.push({p:p,c:c,n:n});});});return t;}
+function cardTroca(d,c){var r=cfResumo(c);if(!r.dif)return '';var g=confPend(d,c),lista=cfLista(c);
+ var h='<div class="card" id="cardTroca" style="margin-top:10px"><h3>Falta trocar<small>'+(r.ab?r.ab+' saída'+(r.ab>1?'s':'')+' · só o que ainda não foi trocado':'tudo trocado')+'</small></h3>';
+ if(!r.ab)return h+'<p class="note ok" style="margin:0">Nada a trocar: as '+r.dif+' diferenças desta conferência já foram corrigidas.</p></div>';
+ h+='<div class="crumb" style="margin-bottom:6px">Levar para o campo</div><div class="cflist">'+lista.map(function(o){return '<div>'+swatch(o.b,true)+'<div><b>Bocal '+nb(o.b)+'</b><small>'+esc(corTxt(o.b))+'</small></div><span class="bn">'+o.n+'</span></div>';}).join('')+'</div>';
+ h+=g.map(function(x){return '<div class="trv"><div class="trh">'+esc(vaoTit(d,x.v))+'<span class="crumb">'+x.ls.length+' a trocar</span></div>'+x.ls.map(function(o){var i=o.i;return '<div class="tri"><div class="trs"><b>Saída '+o.vi+'</b><small>'+o.s+'ª do centro</small></div><div class="trb"><span class="crumb">Colocar</span><span class="trc">'+swatch(i.e)+'<b>'+nb(i.e)+'</b> '+esc(corTxt(i.e))+'</span></div><div class="trb"><span class="crumb">Estava</span><span class="trc">'+(i.sem?'<b class="crit">sem bocal</b>':swatch(i.b)+'<b>'+nb(i.b)+'</b> '+esc(corTxt(i.b)))+'</span></div>'+(S.ro?'':'<button class="b2" data-act="confCorr" data-id="'+esc(c.id)+'" data-s="'+o.s+'">Marcar trocado</button>')+(i.obs?'<div class="crumb tro">'+esc(i.obs)+'</div>':'')+'</div>';}).join('')+'</div>';}).join('');
+ return h+'<div class="acts" style="margin-top:12px"><button class="b1" data-act="trocaPdf" data-id="'+esc(c.id)+'">Folha de troca (PDF)</button><button class="b2" data-act="trocaTxt" data-id="'+esc(c.id)+'">Copiar texto para WhatsApp</button></div></div>';}
+function cardPendGeral(pid){var t=pendTotal(),tot=t.reduce(function(a,x){return a+x.n;},0);
+ var h='<div class="card" id="cardPend"><h3>Trocas pendentes<small>'+(tot?tot+(tot>1?' bocais':' bocal')+' em '+t.length+' conferência'+(t.length>1?'s':''):'nenhuma')+'</small></h3>';
+ if(!tot)return h+'<p class="note" style="margin:0">Nenhum bocal a trocar nas conferências de todos os pivôs.</p></div>';
+ return h+'<div class="pendl">'+t.map(function(x){return '<button type="button" data-act="pendVer" data-id="'+esc(x.c.id)+'" class="'+(x.p.id===pid&&S.cfSel===x.c.id?'on':'')+'"><b>'+esc(x.p.nome)+'</b><span class="crumb">conferência de '+fd(x.c.ini)+(x.c.status==='finalizada'?'':' · aberta')+'</span><span class="bn crit">'+x.n+'</span></button>';}).join('')+'</div></div>';}
+function txtTroca(id){var c=D.conferencias[id],d=aspDe(c.pivo),p=pv(c.pivo),g=confPend(d,c),r=cfResumo(c);
+ var o=['*'+(p?p.nome:c.pivo)+' · falta trocar ('+r.ab+')*','Conferência de '+fd(c.ini)+(c.resp?' · '+c.resp:''),'','*Levar:* '+cfLista(c).map(function(x){return x.n+'× bocal '+nb(x.b)+' '+corDe(x.b)[0];}).join(', ')];
+ g.forEach(function(x){o.push('','*'+vaoTit(d,x.v)+'*');x.ls.forEach(function(q){o.push('• Saída '+q.vi+' ('+q.s+'ª do centro): colocar '+nb(q.i.e)+' '+corDe(q.i.e)[0]+' · estava '+(q.i.sem?'SEM BOCAL':nb(q.i.b)+' '+corDe(q.i.b)[0]));});});
+ return o.join('\n');}
+function copiarTxt(t){function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}a.remove();toast(ok?'Texto copiado. Cole no WhatsApp.':'Não deu para copiar neste aparelho.',ok?'':'crit');}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Texto copiado. Cole no WhatsApp.');},fb);else fb();}
+function buildPDFtroca(id){var c=D.conferencias[id],p=pv(c.pivo),d=aspDe(c.pivo),r=cfResumo(c),g=confPend(d,c),pdf=PDF().page(),y=50,G='0.29 0.36 0.32';
+ pdf.text(40,y,'IrrigaManager · Folha de troca de bocais',10,{color:G});y+=22;pdf.text(40,y,(p?p.nome:c.pivo)+' · falta trocar: '+r.ab,18,{bold:true});y+=16;
+ pdf.text(40,y,'Conferência de '+fd(c.ini)+(c.resp?' · '+c.resp:'')+' · carta '+(c.carta||d.meta.carta||''),10,{color:G});y+=22;
+ pdf.text(40,y,'Levar para o campo',11,{bold:true});y+=16;cfLista(c).forEach(function(x,k){pdf.text(40+(k%3)*172,y,x.n+'x  bocal '+nb(x.b)+' ('+corDe(x.b)[0]+')',9.5);if(k%3===2)y+=14;});if(cfLista(c).length%3)y+=14;y+=12;
+ var cx=[40,62,160,330,470];
+ g.forEach(function(x){if(y>760){pdf.page();y=50;}pdf.text(40,y,vaoTit(d,x.v).replace('→','a'),11,{bold:true});y+=6;pdf.line(40,y,555,y);y+=14;
+  x.ls.forEach(function(q){if(y>790){pdf.page();y=50;}var K='0.2 0.2 0.2';pdf.line(cx[0],y-9,cx[0]+10,y-9,K,0.9);pdf.line(cx[0],y+1,cx[0]+10,y+1,K,0.9);pdf.line(cx[0],y-9,cx[0],y+1,K,0.9);pdf.line(cx[0]+10,y-9,cx[0]+10,y+1,K,0.9);pdf.text(cx[1],y,'Saída '+q.vi+' ('+q.s+'ª)',10,{bold:true});pdf.text(cx[2],y,'colocar bocal '+nb(q.i.e)+' ('+corDe(q.i.e)[0]+')',10);pdf.text(cx[3],y,'estava: '+(q.i.sem?'sem bocal':'bocal '+nb(q.i.b)+' ('+corDe(q.i.b)[0]+')'),10);if(q.i.obs)pdf.text(cx[4],y,String(q.i.obs).slice(0,24),8.5,{color:G});y+=17;});y+=8;});
+ if(y>740){pdf.page();y=50;}y+=14;pdf.text(40,y,'Trocado por: ______________________________     Data: ____/____/______',10);
+ return pdf.build();}
+function confCorr(id,s){var c=D.conferencias[id];if(!c)return;var nd=JSON.parse(JSON.stringify(c));nd.itens[s].corr=today();nd.itens[s].corrPor=S.userName||'';put('conferencias',id,nd).then(function(){toast('Marcado como trocado.');}).catch(function(e){toast(errMsg(e),'crit');});}
+function buildPDFconf(id){var c=D.conferencias[id],p=pv(c.pivo),d=aspDe(c.pivo),an=anot(d),r=cfResumo(c),pdf=PDF().page(),y=50,G='0.29 0.36 0.32';
+ pdf.text(40,y,'IrrigaManager · Conferência de bocais',10,{color:G});y+=22;pdf.text(40,y,(p?p.nome:c.pivo),18,{bold:true});y+=16;
+ pdf.text(40,y,'Carta '+(c.carta||d.meta.carta||'')+' · '+fd(c.ini)+(c.fim&&c.fim!==c.ini?' a '+fd(c.fim):'')+' · '+(c.status==='finalizada'?'finalizada':'aberta')+(c.resp?' · '+c.resp:''),10,{color:G});y+=22;
+ [['Conferidas',r.n+' de '+(c.total||'')],['OK',r.ok+(r.n?' ('+nf(r.ok/r.n*100,1)+'%)':'')],['Diferentes',String(r.dif)],['A trocar',String(r.ab)]].forEach(function(k,i){pdf.text(40+i*130,y,k[0],8.5,{color:G});pdf.text(40+i*130,y+16,k[1],13,{bold:true});});y+=40;
+ var lista=cfLista(c);if(lista.length){pdf.text(40,y,'O que trocar',11,{bold:true});y+=16;lista.forEach(function(o){pdf.text(46,y,'Bocal '+nb(o.b)+' · '+corTxt(o.b)+': '+o.n,10);y+=14;});y+=8;}
+ var difs=Object.keys(c.itens||{}).filter(function(s){return c.itens[s].r==='dif';}).map(Number).sort(function(a,b){return a-b;});
+ pdf.text(40,y,'Saídas diferentes da carta ('+difs.length+')',11,{bold:true});y+=16;var cx=[40,140,200,330,460];
+ ['Vão · saída','Do centro','Na carta','Estava','Situação'].forEach(function(t,i){pdf.text(cx[i],y,t,8.5,{bold:true,color:G});});y+=6;pdf.line(40,y,555,y);y+=14;
+ difs.forEach(function(s){if(y>790){pdf.page();y=50;}var i=c.itens[s],a=an.byS[s]||{v:0,vi:'?'};pdf.text(cx[0],y,(a.v?vaoCurto(d,a.v):'')+' · saída '+a.vi,9);pdf.text(cx[1],y,String(s),9);pdf.text(cx[2],y,'bocal '+nb(i.e)+' ('+corDe(i.e)[0]+')',9);pdf.text(cx[3],y,i.sem?'sem bocal':'bocal '+nb(i.b)+' ('+corDe(i.b)[0]+')',9,{bold:true});pdf.text(cx[4],y,i.corr?'corrigido '+fd(i.corr):'a trocar',9);y+=15;});
+ if(!difs.length){pdf.text(46,y,'Todos os bocais conferidos estão como na carta.',10);y+=14;}
+ if(c.obs){y+=10;wrap('Observação: '+c.obs,100).forEach(function(l){pdf.text(40,y,l,9.5);y+=12;});}
+ return pdf.build();}
+function xlsxConf(id){var c=D.conferencias[id],d=aspDe(c.pivo),an=anot(d),p=pv(c.pivo);
+ var rows=[{b:1,c:['Pivô','Vão','Saída do vão','Saída do centro','Distância (m)','Bocal na carta','Cor na carta','Resultado','Bocal encontrado','Cor encontrada','Observação','Corrigido em']}];
+ cfSaidas(d).forEach(function(x){var i=(c.itens||{})[x.s],a=an.byS[x.s];rows.push([p?p.nome:c.pivo,vaoCurto(d,a.v),a.vi,x.s,x.d,(i?i.e:x.b),corTxt(i?i.e:x.b),!i?'não conferida':i.r==='ok'?'OK':'Diferente',i&&i.r==='dif'?(i.sem?'sem bocal':i.b):null,i&&i.r==='dif'&&!i.sem&&i.b!=null?corTxt(i.b):'',i&&i.obs||'',i&&i.corr?fd(i.corr):'']);});
+ return buildXLSX([{name:'Conferência',rows:rows,widths:[10,10,10,10,11,11,18,13,14,18,30,12]}]);}
+
 
 // ---------- exportação: PDF (gerador próprio) ----------
 var CP={'€':128,'‚':130,'„':132,'…':133,'†':134,'‡':135,'‰':137,'‹':139,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'™':153,'›':155,'−':45,'≥':62,'≤':60,'✓':86};

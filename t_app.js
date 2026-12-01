@@ -107,6 +107,7 @@ function calculoIndependente(a) {
   confere('avaliação guarda o comprimento do pivô', r.a.comp === 409.76 && r.a.n === 25);
 
   // pivô sem comprimento cadastrado: número de coletores digitado
+  await pg.evaluate(() => { delete window.__im.D.aspersores.p09; delete window.__im.D.pivos.p09.comp; });
   await pg.click('[data-up="p09"]'); await pg.click('.top [data-act="novaAval"]'); await pg.waitForSelector('#wPr');
   await pg.fill('#wPr', '2'); await pg.fill('#wVt', '1'); await pg.fill('#wTw', '3'); await pg.click('[data-w="next"]');
   confere('Pivô 09 sem comprimento: pede o nº de coletores', !!(await pg.$('#wN')) && (await pg.textContent('.wbody')).includes('não cadastrado'));

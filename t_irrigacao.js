@@ -10,7 +10,7 @@ let falhas = 0;
 function confere(nome, ok, extra) { console.log((ok ? 'OK    ' : 'FALHOU ') + nome + (extra != null ? ' · ' + extra : '')); if (!ok) falhas++; }
 function dia(n) { const d = new Date(Date.now() + n * 864e5); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 function br(iso) { const p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
-const ontem = dia(-1);
+const ontem = new Date().getDate() === 1 ? dia(0) : dia(-1); // precisa ser do mês atual (no dia 1º, ontem é do mês anterior)
 const zap = (t, f, tl, s, l, hi, hf, d) => `[${br(d).slice(0, 5)} 08:15] Operador: Informação irrigação pivô.\nTurno:${t}\nFrota: pivô ${f}.\nTalhão: ${tl}\nSentindo:${s}\nLâmina:${l}mm\nHidrômetro inicial${hi ? ': ' + hi : '.'}\nHidrômetro final${hf ? ': ' + hf : '.'}\nData:${br(d)}`;
 
 (async () => {
