@@ -23,10 +23,15 @@ function dia(n) { const d = new Date(Date.now() + n * 864e5); return d.getFullYe
   const abre = async () => { if (!(await pg.$('.npan'))) await pg.click('.bell'); await pg.waitForTimeout(120); };
 
   // Ícones de tema
-  const tm = await pg.$$eval('.seg.thm button', x => x.map(b => [b.getAttribute('data-theme'), !!b.querySelector('svg use'), b.getAttribute('aria-label')]));
-  confere('tema com ícones de lua, sol e auto', tm.length === 3 && tm.every(t => t[1]) && tm[0][2] === 'Tema escuro' && tm[1][2] === 'Tema claro', JSON.stringify(tm));
-  const usos = await pg.$$eval('.seg.thm use', x => x.map(u => u.getAttribute('href') || u.getAttribute('xlink:href')));
-  confere('lua no escuro, sol no claro, meio círculo no auto', usos.join(',') === '#lua,#sol,#auto', usos.join(','));
+  const tb = await pg.$eval('[data-pop="tema"]', b => [b.getAttribute('aria-label'), (b.querySelector('use').getAttribute('href') || b.querySelector('use').getAttribute('xlink:href'))]);
+  confere('tema discreto: um botão só, com a lua no escuro', tb[0] === 'Tema: escuro' && tb[1] === '#lua' && !(await pg.$('.seg.thm')), tb.join(' '));
+  await pg.click('[data-pop="tema"]'); await pg.waitForTimeout(80);
+  const tm = await pg.$$eval('.pmen [data-theme]', x => x.map(b => [b.getAttribute('data-theme'), b.querySelector('use').getAttribute('href') || b.querySelector('use').getAttribute('xlink:href'), b.getAttribute('aria-checked')]));
+  confere('menu do tema: Escuro, Claro e Auto com lua, sol e meio círculo', JSON.stringify(tm) === '[["dark","#lua","true"],["light","#sol","false"],["auto","#auto","false"]]', JSON.stringify(tm));
+  await pg.keyboard.press('Escape'); await pg.waitForTimeout(80);
+  confere('Esc fecha o menu do tema', !(await pg.$('.pmen')));
+  await pg.click('[data-pop="tema"]'); await pg.waitForTimeout(80); await pg.click('h1'); await pg.waitForTimeout(80);
+  confere('clicar fora fecha o menu do tema', !(await pg.$('.pmen')));
 
   // Sino: horímetros sem leitura já aparecem
   await pg.click('.rail [data-go="mapa"]'); await pg.waitForTimeout(100);
@@ -94,7 +99,8 @@ function dia(n) { const d = new Date(Date.now() + n * 864e5); return d.getFullYe
   confere('quadro de teste de paletas saiu', !(await pg.$('#cardPal')));
   const ac = await pg.evaluate(() => { const c = getComputedStyle(document.documentElement); return [document.documentElement.getAttribute('data-pal'), c.getPropertyValue('--ac').trim(), c.getPropertyValue('--page').trim(), c.getPropertyValue('--c-graf').trim()]; });
   confere('Âmbar no escuro, base quase preta, gráfico azul', ac[0] === 'ambar' && ac[1] === '#f5a524' && ac[2] === '#0b0b0e' && ac[3] === '#38c8ec', ac.join(' '));
-  await pg.click('.seg.thm [data-theme="light"]'); await pg.waitForTimeout(100);
+  await pg.click('[data-pop="tema"]'); await pg.waitForTimeout(80); await pg.click('.pmen [data-theme="light"]'); await pg.waitForTimeout(100);
+  confere('botão do tema mostra o sol no claro', (await pg.$eval('[data-pop="tema"] use', u => u.getAttribute('href') || u.getAttribute('xlink:href'))) === '#sol' && !(await pg.$('.pmen')));
   confere('Âmbar no claro', (await pg.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--ac').trim())) === '#8a4f00');
   await pg.click('.rail [data-go="irr"]'); await pg.waitForTimeout(150); const rr = await pg.$('[data-irs="rel"]'); if (rr) await rr.click(); await pg.waitForTimeout(200);
   const barra = await pg.$eval('#main svg path[fill^="var(--c-graf"]', e => getComputedStyle(e).fill).catch(() => '');
@@ -109,7 +115,8 @@ function dia(n) { const d = new Date(Date.now() + n * 864e5); return d.getFullYe
 
   // Celular: só ícones no tema, painel ocupa a largura
   await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(150);
-  confere('no celular o tema mostra só os ícones', await pg.$eval('.seg.thm .tl', e => getComputedStyle(e).display === 'none'));
+  const tops = await pg.$eval('.tops', e => { const r = e.getBoundingClientRect(); return [Math.round(r.height), Math.round(r.right)]; });
+  confere('no celular sino e tema numa linha só, dentro da tela', tops[0] <= 44 && tops[1] <= 390, tops.join(' '));
   await abre();
   const bx = await pg.$eval('.npan', e => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right)]; });
   confere('painel no celular com 16 px de margem', bx[0] === 16 && bx[1] === 374, bx.join(','));

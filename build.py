@@ -3,8 +3,8 @@
 
 Uso:
   python3 tools/build.py              -> index.html (página completa, abre direto no navegador)
-  python3 tools/build.py --artefato   -> dist/irrigamanager-app.html (sem o esqueleto html/head/body,
-                                         no formato que a ferramenta de artefatos do Claude publica)
+  python3 tools/build.py --artefato   -> dist/irrigamanager-app.html (página completa para publicar no Claude,
+                                         sem o histórico de Limoeiro embutido, que fica na base compartilhada)
 """
 import base64, json, pathlib, sys
 
@@ -22,20 +22,26 @@ imgs_js = "var IMGS=%s,DIM=%s;" % (json.dumps(urls), json.dumps(mapas["dimensoes
 asp = (RAIZ / "dados" / "aspersores.json").read_text(encoding="utf-8").strip().replace("<", "\\u003c")
 corpo = src.replace("<!--SYMBOLS-->", icones).replace("/*IMGS*/", imgs_js).replace("/*ASP*/null", asp)
 
+jag = (RAIZ / "dados" / "jaguaruana.json").read_text(encoding="utf-8").strip().replace("<", "\\u003c")
+corpo = corpo.replace("/*JAG0*/null", jag)
+
+histj = json.loads((RAIZ / "dados" / "irrigacao-historico-jaguaruana.json").read_text(encoding="utf-8"))["hist"]
+corpo = corpo.replace("/*IRRHISTJ*/null", json.dumps(histj, separators=(",", ":")))
+
 hist = (RAIZ / "dados" / "irrigacao-historico.json").read_text(encoding="utf-8").strip().replace("<", "\\u003c")
 # o histórico de irrigação só vai embutido na página local (GitHub); no Claude ele fica na base compartilhada
 corpo = corpo.replace("/*IRRHIST*/null", "null" if "--artefato" in sys.argv else hist)
 
+corte = corpo.index("</style>") + len("</style>")
+pagina = ('<!DOCTYPE html>\n<html lang="pt-BR"><head><meta charset="utf-8">'
+          '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
+          + corpo[:corte] + "\n</head><body>\n" + corpo[corte:].lstrip() + "\n</body></html>\n")
 if "--artefato" in sys.argv:
+    # página completa (a publicação de artefatos pede o documento inteiro, começando por <!DOCTYPE html>)
     destino = RAIZ / "dist" / "irrigamanager-app.html"
     destino.parent.mkdir(exist_ok=True)
-    destino.write_text(corpo, encoding="utf-8")
 else:
-    corte = corpo.index("</style>") + len("</style>")
-    pagina = ('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8">'
-              '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
-              + corpo[:corte] + "\n</head><body>\n" + corpo[corte:].lstrip() + "\n</body></html>\n")
     destino = RAIZ / "index.html"
-    destino.write_text(pagina, encoding="utf-8")
+destino.write_text(pagina, encoding="utf-8")
 
 print("gerado:", destino.relative_to(RAIZ), f"({destino.stat().st_size // 1024} KB)")

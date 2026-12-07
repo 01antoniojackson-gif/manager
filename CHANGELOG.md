@@ -1,5 +1,28 @@
 # Histórico de versões
 
+## 0.8.1 · 07/12/2026 · seletores mais discretos (aprovada, item 114)
+
+Feita a partir do comentário do item 109: muitos seletores próximos causavam confusão; o tema devia ficar menos evidente.
+
+- Tema: os três botões Escuro · Claro · Auto saíram do topo. No lugar, um botão redondo ao lado do sininho, com o ícone do modo atual (lua, sol ou meio círculo); ao tocar, abre um menu com as três opções. Fecha com Esc ou tocando fora.
+- Unidade: virou um botão "Unidade: Limoeiro ▾", com outro desenho (contorno arredondado) para não se confundir com Lançar · Apontamentos · Relatórios. Abre a lista Limoeiro · Jaguaruana · Todas, com uma linha explicando cada uma.
+- No celular, sino e tema ficam lado a lado numa linha só.
+- Resultado da aprovação da 0.8.0: itens 109, 110, 112 e 113 aprovados; 111 reprovado (o lançamento de Jaguaruana deve ser pelo mesmo quadro de colar mensagens do WhatsApp de Limoeiro). O 111 e as pendências de Jaguaruana ficam para quando o assunto for retomado.
+
+## 0.8.0 · 04/12/2026 · unidade Jaguaruana e irrigação conjugada
+
+Feita a partir do pedido de 03 e 04/12: acrescentar a unidade Jaguaruana (outros projetos, casas de bomba e talhões), com lançamento e relatórios padronizados com Limoeiro e divisão proporcional do volume nas irrigações conjugadas. Respostas: hidrômetro por projeto; a supervisora de irrigação lança; cadastro aberto para correções; divisão pela vazão × horas ou pela área × horas (as duas disponíveis).
+
+- Irrigação com seletor de unidade: Limoeiro · Jaguaruana · Todas. Lançar, apontamentos, relatórios e Excel seguem a unidade.
+- Cadastro de Jaguaruana importado da planilha de manejo de 06/11/2026 (dados/jaguaruana.json): 19 projetos em 6 casas de bomba (CBJ01, 02, 03, 04, 08 e 13), 87 talhões com área, válvulas, vazão projetada (m³/ha/h e m³/h), cultura e plantio. Editável em Configurações → Jaguaruana (dono e editores).
+- Lançamento do dia por projeto, como a programação da casa de bomba: data, hidrômetro inicial e final do projeto e linhas com hora inicial, hora final, talhões abertos juntos (botões) e aplicação (água ou fertirrigação). Mostra horas, vazão do conjunto e previsto (vazão × horas) na hora.
+- Irrigação conjugada: o volume do hidrômetro é dividido entre os talhões pela vazão projetada × horas (padrão) ou pela área × horas (Configurações). A tela de lançamento e os apontamentos mostram as duas contas lado a lado.
+- Sem leitura do hidrômetro, ou com leitura fora de 1/5 a 5× o previsto, o consumo vai pelo previsto e o lançamento fica para conferir, como em Limoeiro. Cada lançamento guarda a vazão e a área do dia.
+- Histórico de volume de Jaguaruana (01/01/2023 a 22/11/2026, 18 sistemas) embutido no app (dados/irrigacao-historico-jaguaruana.json); totais por ano iguais à TDin da planilha (2023: 5.200.780 m³; 2024: 4.635.886; 2025: 4.989.426; 2026: 3.535.179). Lançamentos a partir de 23/11/2026.
+- Relatórios com o mesmo padrão de Limoeiro: mensal, por projeto, por casa de bomba, semanal e hidrômetro × previsto. Novo relatório "Por talhão" nas duas unidades: volume por mês, dias irrigados e m³/ha/dia, com resumo por cultura.
+- Excel dos apontamentos de Jaguaruana com duas abas: lançamentos e volume de cada talhão.
+- Teste tools/testes/t_jaguaruana.js.
+
 ## 0.7.7 · 01/12/2026 · Âmbar para todos
 
 Aprovada em 01/12/2026 (item 108).

@@ -243,7 +243,15 @@ details.card[open] summary{margin-bottom:10px}
 tr.cfcan td{color:var(--tx3)}.hcf{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:620px){.hcf{grid-template-columns:1fr 1fr}.hcf label:first-child{grid-column:1/-1}}
 .tops{display:flex;gap:8px;align-items:center;position:relative}
 .top{position:relative}
-.seg.thm button{display:inline-flex;align-items:center;gap:6px;padding:0 12px}.seg.thm svg{width:17px;height:17px}
+.pwrap{position:relative;display:inline-flex}
+.pmen{position:absolute;right:0;top:calc(100% + 6px);z-index:45;min-width:230px;padding:6px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;box-shadow:0 14px 32px var(--sh);display:grid;gap:2px}
+.pmen button{display:grid;grid-template-columns:20px 1fr 16px;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 10px;border:0;border-radius:8px;background:none;color:var(--tx);text-align:left;font:inherit}
+.pmen button.sem{grid-template-columns:1fr 16px}.pmen svg{width:18px;height:18px;color:var(--tx2)}
+.pmen button:hover,.pmen button:focus-visible{background:var(--sf2)}.pmen b{display:block;font-size:14px;font-weight:600}.pmen small{display:block;font-size:12px;color:var(--tx3)}
+.pmen button[aria-checked=true] b,.pmen .pck{color:var(--ac)}.pmen .pck{font-style:normal;font-weight:700}
+.unb{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 14px;border:1px solid var(--ln);border-radius:99px;background:transparent;color:var(--tx);font:inherit}
+.unb small{font-size:12px;color:var(--tx3)}.unb b{font-size:14px;font-weight:600}.unb .chv{font-style:normal;color:var(--tx2);font-size:12px}.unb:hover,.unb.on{border-color:var(--ac)}
+.tbt svg{width:19px;height:19px}
 .bell{position:relative;display:inline-grid;place-items:center;width:42px;height:40px;border:1px solid var(--ln);border-radius:10px;background:var(--sf);color:var(--tx2)}.bell svg{width:20px;height:20px}.bell.on,.bell:hover{color:var(--tx);border-color:var(--ac)}
 .bdg{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--crit);color:#fff;font:700 11px/19px var(--f);text-align:center;box-shadow:0 0 0 2px var(--bg)}
 .npan{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:min(420px,calc(100vw - 32px));max-height:min(72vh,640px);display:flex;flex-direction:column;background:var(--sf);border:1px solid var(--ln);border-radius:14px;box-shadow:0 18px 40px var(--sh)}
@@ -254,9 +262,18 @@ tr.cfcan td{color:var(--tx3)}.hcf{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ntx b{display:block;font-size:13.5px;line-height:1.3}.ntx small{display:block;color:var(--tx3);font-size:12px;margin-top:2px}.nac{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.nac .b1,.nac .b2,.nac .b3{min-height:36px;padding:0 12px;font-size:13px}
 .palg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.palb{display:grid;gap:4px;text-align:left;border:1.5px solid var(--ln);border-radius:12px;background:var(--sf);padding:10px;color:var(--tx)}.palb[aria-pressed=true]{border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 35%,transparent)}.palb small{color:var(--tx3)}
 .palp{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:4px}.psw{display:grid;grid-template-columns:10px 1fr;gap:5px;padding:6px;border-radius:8px;border:1px solid rgba(128,128,128,.25)}.psw i{border-radius:3px}.psw>span{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:5px;border-radius:5px}.psw em{grid-column:1/-1;height:7px;border-radius:3px}.psw b{height:7px;border-radius:99px}
-@media (max-width:620px){.seg.thm .tl{display:none}.seg.thm button{padding:0 11px}.npan{position:fixed;left:16px;right:16px;top:64px;width:auto;max-height:calc(100vh - 90px)}}
+@media (max-width:620px){.npan{position:fixed;left:16px;right:16px;top:64px;width:auto;max-height:calc(100vh - 90px)}}
 .v-agua{color:var(--c-agua,var(--tx))}.v-hora{color:var(--c-hora,var(--tx))}.v-custo{color:var(--c-custo,var(--tx))}.v-alerta{color:var(--c-alerta,var(--crit))}
 .pill.ok,.pill.warn,.pill.crit{color:var(--onst,#fff);border-color:transparent}.pill.ok{background:var(--ok)}.pill.warn{background:var(--warn)}.pill.crit{background:var(--crit)}
+.irjf{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:760px){.irjf{grid-template-columns:1fr 1fr}}
+.irjl{display:grid;gap:10px}.irjr{border:1px solid var(--ln);border-radius:12px;padding:10px 12px;background:var(--sf)}
+.irjh{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}.irjh>b{align-self:center;min-width:58px}.irjh .fl{margin:0;min-width:120px}.irjh .x{margin-left:auto}
+.irjk{display:grid;gap:2px;min-width:92px}.irjk b{font:600 15px/1.2 var(--n)}
+.irjt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.irjc{display:grid;justify-items:center;min-width:76px;min-height:44px;padding:5px 10px;border:1.5px solid var(--ln);border-radius:10px;background:var(--sf2);color:var(--tx);font-weight:700;line-height:1.15}.irjc small{font-weight:500;font-size:10.5px;color:var(--tx3)}
+.irjc[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--onac)}.irjc[aria-pressed=true] small{color:inherit;opacity:.85}
+.irjon{font-weight:800}.irjst{margin:8px 0}.t td.irjprog{white-space:normal!important;min-width:240px;max-width:360px;font-size:12.5px;line-height:1.35}.irjdet>td{background:var(--sf2);padding:10px!important}
+.jgt input{height:34px;padding:0 6px;font-size:13px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);color:var(--tx)}
+.bn.bnt{font-size:19px;line-height:1.25;margin:6px 0 4px}
 </style>
 
 <div class="shell">
@@ -332,7 +349,7 @@ function derive(){setTimeout(function(){if(P.length!==nPv){nPv=P.length;refreshD
  PD=Object.keys(D.pendencias).map(function(id){return Object.assign({id:id},D.pendencias[id]);}).sort(function(a,b){return a.criada<b.criada?-1:1;});
  MT=Object.keys(D.manutencoes||{}).map(function(id){return Object.assign({id:id},D.manutencoes[id]);}).sort(function(a,b){return a.data<b.data?-1:a.data>b.data?1:((a.horim||0)-(b.horim||0))||(a.criado<b.criado?-1:1);});
  OC=Object.keys(D.ocorrencias||{}).map(function(id){return Object.assign({id:id},D.ocorrencias[id]);}).sort(function(a,b){return a.data<b.data?-1:a.data>b.data?1:(a.criado<b.criado?-1:1);});
- CFG=Object.assign({},CFG0,D.cfg.geral||{});STC={};IRC=null;
+ CFG=Object.assign({},CFG0,D.cfg.geral||{});STC={};IRC=null;jagRegistra();
  if(!S.sel||!pv(S.sel))S.sel=P[0]?P[0].id:null;
  if(S.uP&&!pv(S.uP))S.uP=null;
 }
@@ -552,7 +569,8 @@ function vUnif(){
 function saveCkModel(){var it=(S.ckEdit||[]).map(function(i){var o={id:i.id||uid('i'),sec:String(i.sec||'').trim(),t:String(i.t||'').trim(),crit:!!i.crit};if(String(i.un||'').trim()){o.un=String(i.un).trim();if(String(i.unl||'').trim())o.unl=String(i.unl).trim();}return o;});
  if(!it.length)return toast('O checklist precisa de pelo menos um item.','crit');var bad=it.filter(function(i){return !i.t||!i.sec;})[0];if(bad)return toast('Preencha a seção e o texto de todos os itens.','crit');
  put('cfg','checklist',{itens:it}).then(function(){S.ckEdit=null;toast('Itens do checklist salvos.');}).catch(function(e){toast(e&&e.code==='invalid_argument'?'Só o dono ou um editor da página pode alterar os itens.':errMsg(e),'crit');});}
-function vCfg(){
+function vCfg(){return vCfg0()+cardJag();}
+function vCfg0(){
  var c=CFG;function f(id,l,v,u,h){return '<label class="fl"><span>'+l+(u?' ('+u+')':'')+'</span><input id="'+id+'" inputmode="decimal" value="'+esc(nf(v,v%1?1:0))+'">'+(h?'<small>'+h+'</small>':'')+'</label>';}
  return '<div class="card" style="max-width:720px"><h3>Parâmetros<small>valem para toda a equipe</small></h3><div class="form"><div class="fg">'+
  f('cDiam','Diâmetro do coletor',c.diam,'mm','Converte o volume (mL) em lâmina (mm).')+f('cRec','Lâmina recomendada padrão',c.laminaRec,'mm','Cada pivô pode ter a sua, em Pivôs → Editar.')+
@@ -569,7 +587,7 @@ function schedule(){if(rq)return;rq=true;requestAnimationFrame(function(){rq=fal
 function render(){
  var ae=document.activeElement,fid=ae&&ae.id&&$('main').contains(ae)?ae.id:null,sel=fid&&ae.selectionStart!=null?[ae.selectionStart,ae.selectionEnd]:null;
  $('rail').innerHTML='<div class="brand" title="IrrigaManager">'+ic('logo')+'</div>'+Object.keys(VIEWS).map(function(k){return '<button type="button" data-go="'+k+'" class="'+(S.view===k?'on':'')+'"'+(S.view===k?' aria-current="page"':'')+'>'+ic(VIEWS[k][0],'')+(VIEWS[k][2]?'<span class="lg">'+VIEWS[k][1]+'</span><span class="sh">'+VIEWS[k][2]+'</span>':VIEWS[k][1])+'</button>';}).join('')+'<button type="button" disabled title="Próxima etapa">'+ic('fl','')+'Ações</button><span class="sp"></span>';
- var top='<div class="top"><div><span class="crumb">IrrigaManager</span><h1>'+VIEWS[S.view][1]+'</h1></div><div class="tops">'+sinoBtn()+'<div class="seg thm" role="group" aria-label="Tema">'+[['dark','Escuro','lua'],['light','Claro','sol'],['auto','Auto','auto']].map(function(t){return '<button type="button" data-theme="'+t[0]+'" aria-pressed="'+(THEME===t[0])+'" title="Tema '+t[1].toLowerCase()+(t[0]==='auto'?' (segue o aparelho)':'')+'" aria-label="Tema '+t[1].toLowerCase()+'">'+ic(t[2],'')+'<span class="tl">'+t[1]+'</span></button>';}).join('')+'</div></div>'+(S.nOpen?sinoPainel():'')+'</div>';
+ var top='<div class="top"><div><span class="crumb">IrrigaManager</span><h1>'+VIEWS[S.view][1]+'</h1></div><div class="tops">'+sinoBtn()+temaBtn()+'</div>'+(S.nOpen?sinoPainel():'')+'</div>';
  var bn='';
  if(S.mode==='loading')bn+='<div class="banner">Carregando os dados…</div>';
  if(S.mode==='local')bn+='<div class="banner warn"><b>Modo local.</b> Os dados ficam só neste navegador. Abra a página pelo Claude para compartilhar com a equipe.</div>';
@@ -608,6 +626,10 @@ function notifs(){var a=[],p=[],hj=today(),dis=nDis();
  if(pe.length)p.push({k:'pck|'+pe.length+'|'+pa2,ic:'ck',st:pa2?'crit':'warn',t:pe.length+' pendência'+(pe.length>1?'s':'')+' de checklist em aberto',x:pa2?pa2+' com prazo vencido':'nenhuma com prazo vencido',go:'nIr',gid:'ck'});
  p.forEach(function(x){x.dis=dis[x.k]===hj;});
  return {and:a,pend:p,n:a.length+p.filter(function(x){return !x.dis;}).length};}
+var TEMAS=[['dark','Escuro','lua','fundo escuro'],['light','Claro','sol','fundo claro'],['auto','Auto','auto','segue o aparelho']];
+function popMenu(id,lbl,itens){return '<div class="pmen" role="menu" aria-label="'+lbl+'" id="pm-'+id+'">'+itens.join('')+'</div>';}
+function popItem(attr,val,on,ico,txt,sub){return '<button type="button" role="menuitemradio" aria-checked="'+on+'" '+attr+'="'+val+'"'+(ico?'':' class="sem"')+'>'+(ico?ic(ico,''):'')+'<span><b>'+txt+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span><i class="pck">'+(on?'✓':'')+'</i></button>';}
+function temaBtn(){var t=TEMAS.filter(function(x){return x[0]===THEME;})[0]||TEMAS[0],o=S.pop==='tema';return '<span class="pwrap"><button type="button" class="bell tbt'+(o?' on':'')+'" data-pop="tema" aria-haspopup="menu" aria-expanded="'+o+'" aria-label="Tema: '+t[1].toLowerCase()+'" title="Tema: '+t[1].toLowerCase()+'">'+ic(t[2],'')+'</button>'+(o?popMenu('tema','Tema',TEMAS.map(function(x){return popItem('data-theme',x[0],THEME===x[0],x[2],x[1],x[3]);})):'')+'</span>';}
 function sinoBtn(){var n=notifs().n;return '<button type="button" class="bell'+(S.nOpen?' on':'')+'" data-act="sino" aria-expanded="'+(!!S.nOpen)+'" aria-label="Notificações'+(n?' ('+n+')':'')+'" title="Notificações">'+ic('bell','')+(n?'<span class="bdg">'+(n>9?'9+':n)+'</span>':'')+'</button>';}
 function sinoPainel(){var N=notifs(),h='<div class="npan" role="dialog" aria-label="Notificações"><div class="nhd"><b>Notificações</b><button class="x" data-act="sino" aria-label="Fechar">✕</button></div><div class="nbd">';
  var it=function(x,and){var dis=!and&&x.dis;return '<div class="nit'+(dis?' ndis':'')+'"><span class="nic '+(and?(x.warn?'warn':'ac'):x.st)+'">'+ic(x.ic,'')+'</span><div class="ntx"><b>'+esc(x.t)+'</b><small>'+esc(x.x)+'</small><div class="nac">'+
@@ -634,10 +656,12 @@ applyTheme();
 // ---------- eventos da página ----------
 document.addEventListener('click',function(e){
  if(S.nOpen&&!e.target.closest('.npan,.bell')){S.nOpen=false;S.cfmDesc=null;schedule();}
+ if(S.pop&&!e.target.closest('.pwrap')){S.pop=null;schedule();}
  var t=e.target.closest('button,[data-go],[data-p],tr[data-go],tr[data-gock],tr[data-asps],#aspSvg');if(!t)return;
  if(t.closest('#wiz'))return;
  if(t.getAttribute('data-nf')){S.nOpen=false;schedule();}
- if(t.hasAttribute('data-theme')){THEME=t.getAttribute('data-theme');lsSet('im-theme',THEME);applyTheme();schedule();return;}
+ if(t.hasAttribute('data-pop')){var popv=t.getAttribute('data-pop');S.pop=S.pop===popv?null:popv;S.nOpen=false;schedule();setTimeout(function(){var m=document.querySelector('#pm-'+popv+' [aria-checked=true]');if(m)m.focus();},30);return;}
+ if(t.hasAttribute('data-theme')){S.pop=null;THEME=t.getAttribute('data-theme');lsSet('im-theme',THEME);applyTheme();schedule();return;}
  if(t.hasAttribute('data-area')){S.area=+t.getAttribute('data-area');var f=P.filter(function(p){return (p.area||1)===S.area;})[0];if(f){S.sel=f.id;S.selT=0;}schedule();return;}
  if(t.hasAttribute('data-up')){S.uP=t.getAttribute('data-up');S.sel=S.uP;S.uA=null;S.cfmDel=null;schedule();return;}
  if(t.hasAttribute('data-cp')){S.cP=t.getAttribute('data-cp');S.sel=S.cP;S.cA=null;S.cfmDel=null;schedule();return;}
@@ -645,6 +669,7 @@ document.addEventListener('click',function(e){
  if(t.tagName==='TR'&&t.hasAttribute('data-gock')){S.cA=t.getAttribute('data-gock');S.cfmDel=null;schedule();return;}
  if(t.hasAttribute('data-cm')){var q2=t.getAttribute('data-cm').split('|'),k2=+q2[0],d2=+q2[1],L2=S.ckEdit,x2=L2[k2];L2[k2]=L2[k2+d2];L2[k2+d2]=x2;schedule();return;}
  if(t.hasAttribute('data-cdel')){S.ckEdit.splice(+t.getAttribute('data-cdel'),1);schedule();return;}
+ if(t.hasAttribute('data-un')){S.pop=null;S.un=t.getAttribute('data-un');lsSet('im-un',S.un);S.irjOpen=null;if(S.irF)S.irF.s='';schedule();return;}
  if(t.hasAttribute('data-irs')){S.irS=t.getAttribute('data-irs');S.cfmDel=null;schedule();return;}
  if(t.hasAttribute('data-irr')){S.irR=t.getAttribute('data-irr');schedule();return;}
  if(t.hasAttribute('data-iry')){S.irY=t.getAttribute('data-iry');if(S.irR==='lam')S.irR='mes';schedule();return;}
@@ -670,7 +695,7 @@ document.addEventListener('click',function(e){
  else if(act==='novoPivo')dlgPivo(null);
  else if(act==='editPivo')dlgPivo(id);
  else if(act==='novaAval')abrirWizard(id||S.sel);
- else if(act==='sino'){S.nOpen=!S.nOpen;S.cfmDesc=null;schedule();}
+ else if(act==='sino'){S.pop=null;S.nOpen=!S.nOpen;S.cfmDesc=null;schedule();}
  else if(act==='nIr')nIr(id);
  else if(act==='nDis'){var dd=nDis();dd[id]=today();Object.keys(dd).forEach(function(k){if(dd[k]<today())delete dd[k];});lsSet('im-ndis',JSON.stringify(dd));schedule();}
  else if(act==='descAval'||act==='descCk'||act==='descConf'){var nk=t.getAttribute('data-nk');if(S.cfmDesc!==nk){S.cfmDesc=nk;schedule();return;}S.cfmDesc=null;(act==='descAval'?kvSet('draft',null):act==='descCk'?kvSet('draftCk',null):kvSet('conf:'+id,null)).then(function(){refreshDraftBanner();toast('Rascunho descartado.');});}
@@ -701,7 +726,16 @@ document.addEventListener('click',function(e){
  else if(act==='irLimpar'){var st2=irlEstado();st2.rows=[];st2.txt='';irlSalvaRasc();schedule();}
  else if(act==='irDel'){var st3=irlEstado();st3.rows=st3.rows.filter(function(r){return r.k!==id;});irlSalvaRasc();schedule();}
  else if(act==='irSalvar')irlSalvar();
- else if(act==='irEdit')dlgIrEdit(id);
+ else if(act==='irEdit'){var xe=irAcha(id);if(xe&&xe.u==='jag')irjEditar(xe);else dlgIrEdit(id);}
+ else if(act==='irjAddL'){var sj=irjEstado(),ul=sj.li[sj.li.length-1];sj.li.push(irjLinha({a:ul&&ul.b||''}));irjSalvaRasc();schedule();}
+ else if(act==='irjDelL'){var sj2=irjEstado();sj2.li=sj2.li.filter(function(l){return l.k!==id;});if(!sj2.li.length)sj2.li=[irjLinha()];irjSalvaRasc();schedule();}
+ else if(act==='irjTal'){var sj3=irjEstado(),pj=id.split('|');sj3.li.forEach(function(l){if(l.k===pj[0]){var i3=l.tl.indexOf(pj[1]);if(i3>=0)l.tl.splice(i3,1);else l.tl.push(pj[1]);}});irjSalvaRasc();schedule();}
+ else if(act==='irjSalvar')irjSalvar();
+ else if(act==='irjLimpar'){IRJ=irjNovo({d:irjEstado().d,resp:irjEstado().resp});irjSalvaRasc();schedule();}
+ else if(act==='irjCancela'){IRJ=irjNovo({resp:irjEstado().resp});irjSalvaRasc();S.irS='apo';schedule();}
+ else if(act==='irjVer'){S.irjOpen=S.irjOpen===id?null:id;schedule();}
+ else if(act==='jagEdit')dlgJag(id);
+ else if(act==='jagNovo')dlgJag(null);
  else if(act==='irArq'){if(S.cfmArq!==id){S.cfmArq=id;schedule();}else{S.cfmArq=null;arquivarMes(id);}}
  else if(act==='irMais'){S.irLim=(S.irLim||300)+300;schedule();}
  else if(act==='irXlsApo'){try{salvarArquivo('Apontamentos de irrigacao '+irFiltro().de+' a '+irFiltro().ate+'.xlsx',xlsxIrrApo());}catch(e){toast('Erro ao gerar o Excel.','crit');}}
@@ -729,8 +763,11 @@ document.addEventListener('click',function(e){
   else del('leituras',id).then(function(){toast('Leitura excluída.');}).catch(function(e){toast(errMsg(e),'crit');});
  }
 });
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&S.nOpen){S.nOpen=false;schedule();var b=document.querySelector('.bell');if(b)b.focus();return;}var t=e.target;if((e.key==='Enter'||e.key===' ')&&t.getAttribute&&t.getAttribute('data-p')&&!S.ed){e.preventDefault();t.click();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&S.pop){var popv=S.pop;S.pop=null;schedule();setTimeout(function(){var b=document.querySelector('[data-pop="'+popv+'"]');if(b)b.focus();},30);return;}
+ if(S.pop&&(e.key==='ArrowDown'||e.key==='ArrowUp')&&e.target.closest&&e.target.closest('.pmen')){e.preventDefault();var its=[].slice.call(e.target.closest('.pmen').querySelectorAll('button')),ix=its.indexOf(e.target.closest('button'));var nx=its[(ix+(e.key==='ArrowDown'?1:its.length-1))%its.length];if(nx)nx.focus();return;}
+ if(e.key==='Escape'&&S.nOpen){S.nOpen=false;schedule();var b=document.querySelector('.bell');if(b)b.focus();return;}var t=e.target;if((e.key==='Enter'||e.key===' ')&&t.getAttribute&&t.getAttribute('data-p')&&!S.ed){e.preventDefault();t.click();}
  if(e.key==='Escape'&&$('modal').innerHTML){closeModal();}});
+document.addEventListener('change',function(e){var t=e.target;if(!t)return;if(t.id==='irjD'||t.id==='irjS'){var sj=irjEstado();if(t.id==='irjD')sj.d=t.value;else{sj.s=t.value;var tl=sisTal(t.value);sj.li.forEach(function(l){l.tl=l.tl.filter(function(x){return tl.indexOf(x)>=0;});});}irjSalvaRasc();schedule();}if(t.id==='jagDiv'){var J=jagCopia();J.div=t.value;jagSalvaCad(J,'Divisão do volume salva.').catch(function(){});}});
 document.addEventListener('change',function(e){var t=e.target;
  if(t.id==='edTog'){S.ed=t.checked;schedule();}
  if(t.id==='aspTamp'){S.aspTamp=t.checked;schedule();}
@@ -743,7 +780,7 @@ document.addEventListener('change',function(e){var t=e.target;
  var ce=t.getAttribute&&t.getAttribute('data-ce');if(ce){var q=ce.split('|');if(t.type==='checkbox')S.ckEdit[+q[0]].crit=t.checked;schedule();}
  if(t.id==='eO'||t.id==='eR'){var p=pv(S.sel);if(!p)return;saveGeom(p.id,t.id==='eO'?{o:Math.round(num(t.value)||0)%360}:{r:+t.value});}
 });
-document.addEventListener('input',function(e){var t=e.target;var irk=t.getAttribute&&t.getAttribute('data-ir');if(irk&&t.tagName==='INPUT'&&t.type!=='date'){var q6=irk.split('|'),r6=irlEstado().rows.filter(function(r){return r.k===q6[0];})[0];if(r6){r6[q6[1]]=t.value;irlSalvaRasc();irlAtualiza();}return;}if(t.id==='irZap'){irlEstado().txt=t.value;irlSalvaRasc();return;}if(t.id==='irResp'){irlEstado().resp=t.value;irlSalvaRasc();return;}if(t.id==='irQ'){irFiltro().q=t.value.trim();clearTimeout(S.irQt);S.irQt=setTimeout(function(){schedule();setTimeout(function(){var e2=$('irQ');if(e2){e2.focus();e2.setSelectionRange(e2.value.length,e2.value.length);}},30);},350);return;}var te=t.getAttribute&&t.getAttribute('data-te');if(te&&t.type!=='checkbox'){var q5=te.split('|');S.ctEdit[+q5[0]][q5[1]]=t.value;var sv5=document.querySelector('[data-act="ctSave"]');if(sv5&&!S.ro)sv5.disabled=false;return;}if(t.id==='aspQ'){S.aspIn=String(t.value).replace(/\D/g,'');aspResolve();schedule();return;}var ce=t.getAttribute&&t.getAttribute('data-ce');if(ce&&t.type!=='checkbox'){var q=ce.split('|');S.ckEdit[+q[0]][q[1]]=t.value;var sv=document.querySelector('[data-act="ckSave"]');if(sv&&!S.ro)sv.disabled=false;return;}if(t.id==='eR'){var p=pv(S.sel);if(!p)return;D.pivos[p.id]=Object.assign({},D.pivos[p.id],{r:+t.value});derive();overlay();}});
+document.addEventListener('input',function(e){var t=e.target;if(t&&(t.id==='irjHi'||t.id==='irjHf'||t.id==='irjObs'||t.id==='irjR')){var sj=irjEstado();sj[{irjHi:'hi',irjHf:'hf',irjObs:'obs',irjR:'resp'}[t.id]]=t.value;irjSalvaRasc();if(t.id==='irjHi'||t.id==='irjHf')irjAtualiza();return;}var jl=t&&t.getAttribute&&t.getAttribute('data-jl');if(jl){var qj=jl.split('|'),sj4=irjEstado();sj4.li.forEach(function(l){if(l.k===qj[0])l[qj[1]]=t.value;});irjSalvaRasc();irjAtualiza();return;}var irk=t.getAttribute&&t.getAttribute('data-ir');if(irk&&t.tagName==='INPUT'&&t.type!=='date'){var q6=irk.split('|'),r6=irlEstado().rows.filter(function(r){return r.k===q6[0];})[0];if(r6){r6[q6[1]]=t.value;irlSalvaRasc();irlAtualiza();}return;}if(t.id==='irZap'){irlEstado().txt=t.value;irlSalvaRasc();return;}if(t.id==='irResp'){irlEstado().resp=t.value;irlSalvaRasc();return;}if(t.id==='irQ'){irFiltro().q=t.value.trim();clearTimeout(S.irQt);S.irQt=setTimeout(function(){schedule();setTimeout(function(){var e2=$('irQ');if(e2){e2.focus();e2.setSelectionRange(e2.value.length,e2.value.length);}},30);},350);return;}var te=t.getAttribute&&t.getAttribute('data-te');if(te&&t.type!=='checkbox'){var q5=te.split('|');S.ctEdit[+q5[0]][q5[1]]=t.value;var sv5=document.querySelector('[data-act="ctSave"]');if(sv5&&!S.ro)sv5.disabled=false;return;}if(t.id==='aspQ'){S.aspIn=String(t.value).replace(/\D/g,'');aspResolve();schedule();return;}var ce=t.getAttribute&&t.getAttribute('data-ce');if(ce&&t.type!=='checkbox'){var q=ce.split('|');S.ckEdit[+q[0]][q[1]]=t.value;var sv=document.querySelector('[data-act="ckSave"]');if(sv&&!S.ro)sv.disabled=false;return;}if(t.id==='eR'){var p=pv(S.sel);if(!p)return;D.pivos[p.id]=Object.assign({},D.pivos[p.id],{r:+t.value});derive();overlay();}});
 var drag=null;
 document.addEventListener('pointerdown',function(e){if(!S.ed)return;var el=e.target.closest&&e.target.closest('#ovl [data-p]');if(!el)return;e.preventDefault();S.sel=el.getAttribute('data-p');S.selT=0;drag=S.sel;schedule();});
 window.addEventListener('pointermove',function(e){if(!drag)return;var sv=$('ovl');if(!sv)return;var pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var q=pt.matrixTransform(sv.getScreenCTM().inverse());D.pivos[drag]=Object.assign({},D.pivos[drag],{x:Math.round(q.x),y:Math.round(q.y)});derive();overlay();});
@@ -1190,6 +1227,8 @@ var SISORD=['P1','P2','P3','P4','P5','P6','P8','P9','P10','RU35','CBR02-00','CBR
 var AREAS0={'RU35.1':0.6,'RU35.2':0.6,'RU35.3':0.6,'RU35.4':0.6,RU36:10.04,RU37:10.06,RU38:9.87,RU39:10.01,RU40:15.95,RU41:15.98,RU42:15.85,RU43:15.62,RU44:9.86,RU45:10.04,RU46:9.91,RU47:9.89,RU48:12.59,RU49:12.6,RU50:12.58,RU51:12.6,RU54:11.68,RU55:11.68,RU56:11.57,RU57:11.68,RU58:12,RU59:12,JD01:13.89,JD02:13.73,JD03:14.4,JD04:14.4,JD05:8.27,JD06:8.06,JD07:8.3,JD08:4.7};
 var MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 var IRR_HIST=/*IRRHIST*/null;
+// histórico de Jaguaruana (planilha de volume, 01/01/2023 a 22/11/2026): fixo, vai embutido no app nas duas versões
+var IRR_HISTJ=/*IRRHISTJ*/null;
 function sisDe(k){return SIS0[k]||{n:k,cb:'—'};}
 function sisKeyDe(pid){var n=parseInt(String(pid).replace(/\D/g,''),10);return n?'P'+n:null;}
 function sisNome(k){var p=SIS0[k]&&SIS0[k].p?pv(SIS0[k].p):null;return p?p.nome:sisDe(k).n;}
@@ -1197,18 +1236,18 @@ function sisCb(k){var p=SIS0[k]&&SIS0[k].p?pv(SIS0[k].p):null;return (p&&p.cb)||
 function sisTal(k){var p=SIS0[k]&&SIS0[k].p?pv(SIS0[k].p):null;return p?(p.q||[]):(SIS0[k]&&SIS0[k].q)||[];}
 function sisLanc(){var a=[];P.forEach(function(p){var k=sisKeyDe(p.id);if(k&&p.ativo!==false)a.push(k);});a.sort(function(x,y){return SISORD.indexOf(x)-SISORD.indexOf(y);});a.push('RU35');return a;}
 function sisDoTal(tl){var ks=sisLanc();for(var i=0;i<ks.length;i++)if(sisTal(ks[i]).indexOf(tl)>=0)return ks[i];return null;}
-function areaTal(k,tl){var p=SIS0[k]&&SIS0[k].p?pv(SIS0[k].p):null;if(p&&p.areas&&p.areas[tl])return +p.areas[tl];return AREAS0[tl]||null;}
+function areaTal(k,tl){if(SIS0[k]&&SIS0[k].u==='jag'){var jt=jagTal(k,tl);return jt&&jt.ha?+jt.ha:null;}var p=SIS0[k]&&SIS0[k].p?pv(SIS0[k].p):null;if(p&&p.areas&&p.areas[tl])return +p.areas[tl];return AREAS0[tl]||null;}
 function fatorHid(k){return (k&&SIS0[k]&&SIS0[k].fh)||CFG.fatorHid||10;}
 // leitura do hidrômetro fora de metade a o dobro da lâmina: provável erro de digitação; fica fora dos totais de comparação
 function sisHid(k){var p=SIS0[k]&&SIS0[k].p?pv(SIS0[k].p):null;if(p&&p.hid!=null)return !!p.hid;return !!(SIS0[k]&&SIS0[k].hid);}
-function irrCons(x){var lam=x.l!=null?+x.l:null,ar=x.ar!=null?+x.ar:null,hi=x.hi!=null&&x.hi!==''?+x.hi:null,hf=x.hf!=null&&x.hf!==''?+x.hf:null,r={};
+function irrCons(x){if(x.u==='jag')return jagCons(x);var lam=x.l!=null?+x.l:null,ar=x.ar!=null?+x.ar:null,hi=x.hi!=null&&x.hi!==''?+x.hi:null,hf=x.hf!=null&&x.hf!==''?+x.hf:null,r={};
  r.cl=lam&&ar?Math.round(lam*ar*10*1000)/1000:null;r.ch=hi!=null&&hf!=null&&hf>=hi?Math.round((hf-hi)*fatorHid(x.s)*1000)/1000:null;r.hid=sisHid(x.s);
  if(r.ch!=null&&r.cl)r.rz=r.ch/r.cl;
  if(r.hid){if(r.ch!=null&&(r.rz==null||(r.rz<=5&&r.rz>=0.2))){r.c=r.ch;r.b='hid';}else if(r.cl!=null){r.c=r.cl;r.b='lam';r.av=r.ch!=null?'susp':'sem';}else r.c=null;}
  else{r.c=r.cl;r.b='lam';}
  return r;}
 function hidSusp(x){return x.av==='susp';}
-function baseTxt(x){return x.b==='hid'?'hidrômetro':x.av==='susp'?'lâmina · leitura suspeita':x.av==='sem'?'lâmina · sem leitura':'lâmina';}
+function baseTxt(x){if(x.u==='jag'&&x.b!=='hid')return x.av==='susp'?'previsto · leitura suspeita':x.av==='sem'?'previsto · sem leitura':'previsto';return x.b==='hid'?'hidrômetro':x.av==='susp'?'lâmina · leitura suspeita':x.av==='sem'?'lâmina · sem leitura':'lâmina';}
 function segunda(iso){var d=new Date(iso+'T12:00:00'),w=(d.getDay()+6)%7;return addDias(iso,-w);}
 function isoSem(iso){var d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+3-((d.getDay()+6)%7));var y=d.getFullYear(),j=new Date(y,0,4,12);return {y:y,w:1+Math.round(((d-j)/864e5-3+((j.getDay()+6)%7))/7)};}
 function m3(v){return v==null||!isFinite(v)?'—':nf(Math.round(v))+' m³';}
@@ -1226,17 +1265,19 @@ function irrItens(){if(IRC&&IRC.it)return IRC.it;IRC=IRC||{};var a=[];
  return IRC.it=a;}
 function irrDia(){if(IRC&&IRC.dia)return IRC.dia;IRC=IRC||{};var o={};
  function add(d,k,v){if(!v)return;var x=o[d]||(o[d]={});x[k]=(x[k]||0)+v;}
- Object.keys(D.irr_hist||{}).forEach(function(m){var dd=(D.irr_hist[m]||{}).dias||{};Object.keys(dd).forEach(function(dia){var v=dd[dia];Object.keys(v).forEach(function(k){add(m+'-'+dia,k,+v[k]);});});});
+ // documentos J2023-01… guardam o histórico de Jaguaruana; os sem prefixo, o de Limoeiro
+ Object.keys(D.irr_hist||{}).forEach(function(m){var dd=(D.irr_hist[m]||{}).dias||{},mm=m.replace(/^J/,'');Object.keys(dd).forEach(function(dia){var v=dd[dia];Object.keys(v).forEach(function(k){add(mm+'-'+dia,k,+v[k]);});});});
+ if(IRR_HISTJ)Object.keys(IRR_HISTJ).forEach(function(m){if(D.irr_hist&&D.irr_hist[m])return;var dd=IRR_HISTJ[m].dias||{},mm=m.replace(/^J/,'');Object.keys(dd).forEach(function(dia){var v=dd[dia];Object.keys(v).forEach(function(k){add(mm+'-'+dia,k,+v[k]);});});});
  irrItens().forEach(function(x){if(!x.x&&x.c!=null)add(x.d,x.s,+x.c);});
  return IRC.dia=o;}
-function irrAnos(){var y={};Object.keys(irrDia()).forEach(function(d){y[d.slice(0,4)]=1;});return Object.keys(y).sort();}
-function agrega(filtro,chave){var o={};var dd=irrDia();Object.keys(dd).forEach(function(d){if(filtro&&!filtro(d))return;var v=dd[d];Object.keys(v).forEach(function(k){var g=chave(d,k);if(g==null)return;o[g]=(o[g]||0)+v[k];});});return o;}
+function irrAnos(){var y={},dd=irrDia();Object.keys(dd).forEach(function(d){if(Object.keys(dd[d]).some(unOk))y[d.slice(0,4)]=1;});return Object.keys(y).sort();}
+function agrega(filtro,chave){var o={};var dd=irrDia();Object.keys(dd).forEach(function(d){if(filtro&&!filtro(d))return;var v=dd[d];Object.keys(v).forEach(function(k){if(!unOk(k))return;var g=chave(d,k);if(g==null)return;o[g]=(o[g]||0)+v[k];});});return o;}
 function ultHf(k,antes){var it=irrItens(),r=null;for(var i=it.length-1;i>=0;i--){var x=it[i];if(x.s===k&&x.hf&&(!antes||x.d<=antes)){r=x;break;}}return r;}
 function irrResumoPivo(p){var k=sisKeyDe(p.id),it=irrItens(),u=null;for(var i=it.length-1;i>=0;i--)if(it[i].s===k){u=it[i];break;}if(!u)return null;var mes=today().slice(0,7),c=0;it.forEach(function(x){if(x.s===k&&x.d.slice(0,7)===mes&&!x.x&&x.c)c+=+x.c;});return {u:u,mes:c};}
 
 // ----- tela -----
 function vIrr(){
- var sub=S.irS||'rel',h='<div class="top" style="align-items:flex-end"><span class="seg" role="group" aria-label="Seção"><button type="button" data-irs="lan" aria-pressed="'+(sub==='lan')+'">Lançar</button><button type="button" data-irs="apo" aria-pressed="'+(sub==='apo')+'">Apontamentos</button><button type="button" data-irs="rel" aria-pressed="'+(sub==='rel')+'">Relatórios</button></span></div>';
+ var sub=S.irS||'rel',h='<div class="top" style="align-items:flex-end"><span class="seg" role="group" aria-label="Seção"><button type="button" data-irs="lan" aria-pressed="'+(sub==='lan')+'">Lançar</button><button type="button" data-irs="apo" aria-pressed="'+(sub==='apo')+'">Apontamentos</button><button type="button" data-irs="rel" aria-pressed="'+(sub==='rel')+'">Relatórios</button></span>'+unSeg()+'</div>';
  return h+(sub==='lan'?irrLancar():sub==='apo'?irrApont():irrRel());}
 
 // lançar (escritório)
@@ -1278,7 +1319,8 @@ function irlCalc(r,todas){
   else if(todas&&todas.some(function(q){return q!==r&&q.d===r.d&&q.s===s&&q.tl===r.tl&&q.t===r.t&&num(q.l)===lam;}))e.push('repetido nesta lista');}
  if(o.av==='sem')w.push('sem leitura do hidrômetro: consumo pela lâmina');if(o.av==='susp')w.push('leitura suspeita ('+nf(o.ch/o.cl,o.ch/o.cl<1?2:0)+' vezes a lâmina): consumo pela lâmina; confira');
  return o;}
-function irrLancar(){
+function irrLancar(){var u=unAtual();if(u==='jag')return irrLancarJag();if(u==='all')return '<div class="card"><h3>Lançar<small>escolha a unidade</small></h3><p class="note" style="margin:0 0 10px">Limoeiro lança pelas mensagens dos operadores (pivô, talhão, lâmina e hidrômetro). Jaguaruana lança a programação diária de cada projeto (horários, talhões abertos e hidrômetro).</p><div class="acts"><button class="b1" data-un="lim">Lançar Limoeiro</button><button class="b1" data-un="jag">Lançar Jaguaruana</button></div></div>';return irrLancarLim();}
+function irrLancarLim(){
  var st=irlEstado(),rows=st.rows,ks=sisLanc(),ok=0,h='';
  h+='<div class="card"><h3>Colar mensagens do WhatsApp<small>uma ou várias de uma vez</small></h3><p class="note" style="margin:0 0 8px">Copie as mensagens do grupo (“Informação irrigação pivô…”) e cole aqui. O app lê turno, frota, talhão, sentido, lâmina, hidrômetro e data de cada uma e monta as linhas abaixo para você conferir.</p><textarea id="irZap" rows="6" style="width:100%;font:14px/1.45 var(--f,inherit)" placeholder="Informação irrigação pivô.\nTurno: B\nFrota: pivô 05.\nTalhão: jd02\nSentido: inverso\nLâmina: 9,50mm\nHidrômetro inicial.\nHidrômetro final.\nData: 25/11/2026">'+esc(st.txt||'')+'</textarea><div class="acts" style="margin-top:8px"><button class="b1" data-act="irLer">Ler mensagens</button><button class="b2" data-act="irLinha">'+ic('pl')+'Linha em branco</button>'+(rows.length?'<button class="lk" data-act="irLimpar">Limpar tudo</button>':'')+'</div><p class="note" id="irZapMsg"></p></div>';
  h+='<div class="card"><h3>Apontamentos para salvar<small>'+(rows.length?rows.length+' linha'+(rows.length>1?'s':''):'nenhuma linha')+'</small></h3>';
@@ -1308,19 +1350,22 @@ function irlSalvar(){
 // apontamentos
 function irFiltro(){if(!S.irF)S.irF={de:addDias(today(),-6),ate:today(),s:'',q:''};return S.irF;}
 function irrApont(){
- var f=irFiltro(),it=irrItens().filter(function(x){return x.d>=f.de&&x.d<=f.ate&&(!f.s||x.s===f.s)&&(!f.q||String(x.tl).indexOf(f.q.toUpperCase())>=0);}).slice().reverse(),tot=0,toth=0,totc=0,ncor=0;
+ var un=unAtual(),f=irFiltro(),it=irrItens().filter(function(x){return sisUn(x.s)==='lim'&&x.d>=f.de&&x.d<=f.ate&&(!f.s||x.s===f.s)&&(!f.q||String(x.tl).indexOf(f.q.toUpperCase())>=0);}).slice().reverse(),tot=0,toth=0,totc=0,ncor=0;
  var nsus=0,nsem=0,nh=0,nl=0;it.forEach(function(x){if(!x.x&&x.c){tot+=+x.c;if(x.b==='hid'){toth+=+x.c;nh++;}else{totc+=+x.c;nl++;}}if(x.av==='susp')nsus++;if(x.av==='sem')nsem++;if(x.x)ncor++;});
- var ks=SISORD.filter(function(k){return irrItens().some(function(x){return x.s===k;});});
- var h='<div class="card"><div class="fg irf"><label class="fl">De<input type="date" id="irDe" value="'+esc(f.de)+'"></label><label class="fl">Até<input type="date" id="irAte" value="'+esc(f.ate)+'"></label><label class="fl">Pivô<select id="irSi"><option value="">Todos</option>'+ks.map(function(k){return '<option value="'+k+'"'+(f.s===k?' selected':'')+'>'+esc(sisNome(k))+'</option>';}).join('')+'</select></label><label class="fl">Talhão<input id="irQ" value="'+esc(f.q)+'" placeholder="ex.: RU40" autocomplete="off"></label></div>';
- h+='<div class="acts" style="margin-top:8px"><button class="lk" data-irp="7">Últimos 7 dias</button><button class="lk" data-irp="mes">Este mês</button><button class="lk" data-irp="ant">Mês passado</button><button class="lk" data-irp="tudo">Tudo</button><span style="flex:1"></span><button class="b2" data-act="irXlsApo">Exportar Excel (modelo do controle)</button></div></div>';
+ var ks=SISORD.filter(function(k){return unOk(k)&&irrItens().some(function(x){return x.s===k;});});
+ var h='<div class="card"><div class="fg irf"><label class="fl">De<input type="date" id="irDe" value="'+esc(f.de)+'"></label><label class="fl">Até<input type="date" id="irAte" value="'+esc(f.ate)+'"></label><label class="fl">'+(un==='lim'?'Pivô':un==='jag'?'Projeto':'Sistema')+'<select id="irSi"><option value="">Todos</option>'+ks.map(function(k){return '<option value="'+k+'"'+(f.s===k?' selected':'')+'>'+esc(sisNome(k))+'</option>';}).join('')+'</select></label><label class="fl">Talhão<input id="irQ" value="'+esc(f.q)+'" placeholder="'+(un==='jag'?'ex.: CV05':un==='all'?'ex.: RU40 ou CV05':'ex.: RU40')+'" autocomplete="off"></label></div>';
+ h+='<div class="acts" style="margin-top:8px"><button class="lk" data-irp="7">Últimos 7 dias</button><button class="lk" data-irp="mes">Este mês</button><button class="lk" data-irp="ant">Mês passado</button><button class="lk" data-irp="tudo">Tudo</button><span style="flex:1"></span><button class="b2" data-act="irXlsApo">Exportar Excel'+(un==='jag'?'':' (modelo do controle)')+'</button></div></div>';
+ if(un==='jag')return irArqBanner()+h+irrApontJag();
+ if(un==='all')h+='<h2 class="h5" style="margin:18px 0 8px">Limoeiro</h2>';
  var kp=function(l,v,x){return '<div class="card"><span class="crumb">'+l+'</span><div class="bn'+vivo(l,v)+'">'+v+'</div>'+(x||'')+'</div>';};
  h+='<div class="k5">'+kp('Apontamentos',nf(it.length),'<span class="crumb">'+fd(f.de)+' a '+fd(f.ate)+'</span>')+kp('Consumo',m3k(tot),'<span class="crumb">'+m3k(toth)+' pelo hidrômetro ('+nf(nh)+') · '+m3k(totc)+' pela lâmina ('+nf(nl)+')</span>')+kp('Para conferir',String(nsus+nsem),'<span class="crumb">'+nsus+' leitura'+(nsus===1?'':'s')+' suspeita'+(nsus===1?'':'s')+' · '+nsem+' sem leitura, em pivô com hidrômetro</span>')+kp('A corrigir',String(ncor),'<span class="crumb">sem lâmina e sem leitura: fora dos totais</span>')+'</div>';
  h=irArqBanner()+h;
- if(!it.length)return h+'<div class="card empty">Nenhum apontamento neste período.</div>';
+ if(!it.length)return h+'<div class="card empty">Nenhum apontamento neste período.</div>'+(un==='all'?irrApontJag(true):'');
  var lim=S.irLim||300,vis=it.slice(0,lim);
  h+='<div class="card"><div class="tw"><table class="t ira"><thead><tr><th>Data</th><th>Turno</th><th class="n">Sem.</th><th>Pivô</th><th>CB</th><th>Talhão</th><th class="n">Lâmina</th><th>Sentido</th><th class="n">Hid. inicial</th><th class="n">Hid. final</th><th class="n">Consumo</th><th class="n">Pela lâmina</th><th>Lançado</th><th></th></tr></thead><tbody>'+vis.map(function(x){var w=isoSem(x.d).w,dif=x.ch!=null&&x.cl?x.ch/x.cl-1:null;
   return '<tr'+(x.x?' class="irbad"':'')+'><td>'+fd(x.d)+'</td><td>'+esc(x.t||'')+'</td><td class="n">'+w+'</td><td>'+esc(sisNome(x.s))+'</td><td>'+esc(sisCb(x.s))+'</td><td>'+esc(x.tl||'')+'</td><td class="n">'+(x.l!=null?md(x.l):'—')+'</td><td>'+esc(x.se||'—')+'</td><td class="n">'+(x.hi!=null?nf(x.hi):'')+'</td><td class="n">'+(x.hf!=null?nf(x.hf):'')+'</td><td class="n">'+(x.x?'<span class="pill crit np">a corrigir</span>':m3(x.c)+(x.av?'<div><span class="pill warn np">'+esc(baseTxt(x))+'</span></div>':'<div class="crumb">'+esc(baseTxt(x))+'</div>'))+'</td><td class="n">'+(x.b==='hid'&&x.cl!=null?m3(x.cl)+'<div class="crumb">hidrômetro '+pct1(dif)+'</div>':x.av==='susp'?'<span class="crumb">hidrômetro: '+m3(x.ch)+'</span>':'')+'</td><td>'+(x.src==='arq'?'<span class="crumb">planilha</span>':esc(x.resp||''))+(x.nota?'<div class="crumb" title="'+esc(x.nota)+'">ⓘ '+esc(x.nota.length>46?x.nota.slice(0,44)+'…':x.nota)+'</div>':'')+'</td><td style="white-space:nowrap">'+(irPodeEditar(x)?'<button class="lk" data-act="irEdit" data-id="'+esc(x.id)+'">Editar</button> <button class="'+(S.cfmDel===x.id?'b3':'lk')+'" data-act="irDelApo" data-id="'+esc(x.id)+'">'+(S.cfmDel===x.id?'Confirmar':'Excluir')+'</button>':'')+'</td></tr>';}).join('')+
   '<tr><td colspan="10" style="font-weight:700">Total ('+nf(it.length-ncor)+' apontamentos)</td><td class="n" style="font-weight:700">'+m3(tot)+'</td><td class="n">'+(toth?m3(toth):'')+'</td><td colspan="2"></td></tr></tbody></table></div>'+(it.length>lim?'<div class="acts" style="margin-top:8px"><button class="b2" data-act="irMais">Mostrar mais ('+(it.length-lim)+')</button></div>':'')+'</div>';
+ if(un==='all')h+=irrApontJag(true);
  return h;}
 // arquivar por mês: junta os apontamentos avulsos de um mês fechado num documento de irr_arq (um registro por mês)
 function irArqPend(){var cur=today().slice(0,7),o={};Object.keys(D.irrigacoes||{}).forEach(function(id){var m=String(D.irrigacoes[id].d||'').slice(0,7);if(m&&m<cur)o[m]=(o[m]||0)+1;});return o;}
@@ -1353,12 +1398,12 @@ function dlgIrEdit(id){var x=irAcha(id);if(!x)return;var ks=sisLanc();if(ks.inde
 
 // relatórios
 function irrRel(){
- var r=S.irR||'mes',anos=irrAnos(),ano=S.irY&&anos.indexOf(S.irY)>=0?S.irY:anos[anos.length-1]||today().slice(0,4);
- var h='<div class="top" style="margin-top:-4px"><span class="seg" role="group" aria-label="Relatório"><button type="button" data-irr="mes" aria-pressed="'+(r==='mes')+'">Mensal</button><button type="button" data-irr="piv" aria-pressed="'+(r==='piv')+'">Por pivô</button><button type="button" data-irr="cb" aria-pressed="'+(r==='cb')+'">Por casa de bomba</button><button type="button" data-irr="sem" aria-pressed="'+(r==='sem')+'">Semanal</button><button type="button" data-irr="lam" aria-pressed="'+(r==='lam')+'">Hidrômetro × lâmina</button></span>'+(r!=='lam'?'<span class="seg" role="group" aria-label="Ano">'+anos.map(function(y){return '<button type="button" data-iry="'+y+'" aria-pressed="'+(y===ano)+'">'+y+'</button>';}).join('')+'</span>':'')+'<div class="acts"><button class="b2" data-act="irXlsRel">Exportar Excel</button></div></div>';
+ var un=unAtual(),r=S.irR||'mes',anos=irrAnos(),ano=S.irY&&anos.indexOf(S.irY)>=0?S.irY:anos[anos.length-1]||today().slice(0,4);
+ var h='<div class="top" style="margin-top:-4px"><span class="seg" role="group" aria-label="Relatório"><button type="button" data-irr="mes" aria-pressed="'+(r==='mes')+'">Mensal</button><button type="button" data-irr="piv" aria-pressed="'+(r==='piv')+'">'+(un==='lim'?'Por pivô':un==='jag'?'Por projeto':'Por sistema')+'</button><button type="button" data-irr="cb" aria-pressed="'+(r==='cb')+'">Por casa de bomba</button><button type="button" data-irr="tal" aria-pressed="'+(r==='tal')+'">Por talhão</button><button type="button" data-irr="sem" aria-pressed="'+(r==='sem')+'">Semanal</button><button type="button" data-irr="lam" aria-pressed="'+(r==='lam')+'">'+(un==='lim'?'Hidrômetro × lâmina':un==='jag'?'Hidrômetro × previsto':'Hidrômetro × lâmina / previsto')+'</button></span>'+(r!=='lam'?'<span class="seg" role="group" aria-label="Ano">'+anos.map(function(y){return '<button type="button" data-iry="'+y+'" aria-pressed="'+(y===ano)+'">'+y+'</button>';}).join('')+'</span>':'')+'<div class="acts"><button class="b2" data-act="irXlsRel">Exportar Excel</button></div></div>';
  if(!anos.length)return h+'<div class="card empty">Ainda não há consumo registrado.</div>';
- var t=r==='mes'?relMes(ano):r==='piv'?relGrupo(ano,'piv'):r==='cb'?relGrupo(ano,'cb'):r==='sem'?relSem(ano):relLam();S.irTab=t.tab;
+ var t=r==='mes'?relMes(ano):r==='piv'?relGrupo(ano,'piv'):r==='cb'?relGrupo(ano,'cb'):r==='tal'?relTal(ano):r==='sem'?relSem(ano):un==='jag'?relPrev():un==='all'?(function(){var a=relLam(),b=relPrev();return {html:'<h2 class="h5" style="margin:4px 0 8px">Limoeiro · hidrômetro × lâmina</h2>'+a.html+'<h2 class="h5" style="margin:18px 0 8px">Jaguaruana · hidrômetro × previsto</h2>'+b.html.replace(/<div class="card"><div class="fg irf">[\s\S]*?<\/div><p class="note">/,'<div class="card"><p class="note">'),tab:a.tab};})():relLam();S.irTab=t.tab;
  return h+t.html;}
-function kpiRow(a){return '<div class="k5">'+a.map(function(x){return '<div class="card"><span class="crumb">'+x[0]+'</span><div class="bn'+vivo(x[0],x[1])+'">'+x[1]+'</div><span class="crumb">'+(x[2]||'')+'</span></div>';}).join('')+'</div>';}
+function kpiRow(a){return '<div class="k5">'+a.map(function(x){return '<div class="card"><span class="crumb">'+x[0]+'</span><div class="bn'+vivo(x[0],x[1])+bnt(x[1])+'">'+x[1]+'</div><span class="crumb">'+(x[2]||'')+'</span></div>';}).join('')+'</div>';}
 function irBarras(vals,labs,tips,opt){opt=opt||{};var W=opt.w||720,H=opt.h||220,l=56,r=8,t=12,b=26,n=vals.length,mx=0;vals.forEach(function(v){if(v>mx)mx=v;});(opt.ref||[]).forEach(function(v){if(v>mx)mx=v;});if(!mx)mx=1;
  var st=Math.pow(10,Math.floor(Math.log10(mx))),k=mx/st,step=(k<=2?0.5:k<=5?1:2)*st,top=Math.ceil(mx/step)*step,gw=(W-l-r)/n,bw=Math.max(2,Math.min(34,gw*0.62)),s='<svg viewBox="0 0 '+W+' '+H+'" class="irch" role="img" aria-label="'+esc(opt.aria||'Gráfico')+'">';
  for(var g=0;g<=top+1e-9;g+=step){var y=t+(H-t-b)*(1-g/top);s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y+'" y2="'+y+'" stroke="var(--ln)" stroke-width="1"/><text x="'+(l-6)+'" y="'+(y+4)+'" font-size="10.5" text-anchor="end" fill="var(--tx3)">'+(g>=1e6?nf(g/1e6,g%1e6?1:0)+' mi':g>=1e3?nf(g/1e3,g%1e3?1:0)+' mil':nf(g))+'</text>';}
@@ -1383,14 +1428,14 @@ function relGrupo(ano,tipo){
  var ord=tipo==='cb'?Object.keys(grupos).sort():SISORD.filter(function(k){return grupos[k];});
  var tot={},g=0;ord.forEach(function(k){var s=0;for(var m=1;m<=12;m++)s+=grupos[k][m]||0;tot[k]=s;g+=s;});
  var nome=function(k){return tipo==='cb'?k:sisNome(k)+(SIS0[k]&&SIS0[k].old?' (desativada)':'');};
- var h=kpiRow([[tipo==='cb'?'Casas de bomba':'Pivôs e sistemas',String(ord.length),'com consumo em '+ano],['Total '+ano,m3k(g),''],['Maior consumo',ord.length?nome(ord.slice().sort(function(a,b){return tot[b]-tot[a];})[0]):'—',ord.length?m3(Math.max.apply(0,ord.map(function(k){return tot[k];}))):'']]);
- h+='<div class="card"><h3>'+(tipo==='cb'?'Consumo por casa de bomba':'Consumo de cada pivô')+' · '+ano+'<small>total do ano</small></h3>'+hbarras(ord.slice().sort(function(a,b){return tot[b]-tot[a];}).map(function(k){return [nome(k),tot[k]];}))+'</div>';
+ var h=kpiRow([[tipo==='cb'?'Casas de bomba':(unAtual()==='lim'?'Pivôs e sistemas':unAtual()==='jag'?'Projetos':'Pivôs e projetos'),String(ord.length),'com consumo em '+ano],['Total '+ano,m3k(g),''],['Maior consumo',ord.length?nome(ord.slice().sort(function(a,b){return tot[b]-tot[a];})[0]):'—',ord.length?m3(Math.max.apply(0,ord.map(function(k){return tot[k];}))):'']]);
+ h+='<div class="card"><h3>'+(tipo==='cb'?'Consumo por casa de bomba':'Consumo de cada '+(unAtual()==='lim'?'pivô':unAtual()==='jag'?'projeto':'pivô e projeto'))+' · '+ano+'<small>total do ano</small></h3>'+hbarras(ord.slice().sort(function(a,b){return tot[b]-tot[a];}).map(function(k){return [nome(k),tot[k]];}))+'</div>';
  var rows=[[tipo==='cb'?'Casa de bomba':'Pivô / sistema'].concat(tipo==='cb'?['Sistemas']:['Casa de bomba']).concat(MESES).concat(['Total','% do total'])];
  var agS=tipo==='cb'?agrega(function(d){return d.slice(0,4)===ano;},function(d,q){return q;}):{};
  ord.forEach(function(k){var a=[nome(k),tipo==='cb'?SISORD.filter(function(s){return sisCb(s)===k&&agS[s];}).map(sisNome).join(', '):sisCb(k)];for(var m=1;m<=12;m++)a.push(grupos[k][m]||null);a.push(tot[k]);a.push(g?tot[k]/g:null);rows.push(a);});
  var tr=['Total',''];for(var m=1;m<=12;m++){var s=0;ord.forEach(function(k){s+=grupos[k][m]||0;});tr.push(s);}tr.push(g);tr.push(1);rows.push(tr);
  h+='<div class="card"><h3>Consumo em m³ por mês · '+ano+'</h3><div class="tw"><table class="t irt"><thead><tr>'+rows[0].map(function(c,i){return '<th'+(i>1?' class="n"':'')+'>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>'+rows.slice(1).map(function(r,ri){return '<tr'+(ri===rows.length-2?' class="irtot"':'')+'>'+r.map(function(c,i){return i<2?'<td'+(i===1?' class="crumb" style="white-space:normal;min-width:90px"':'')+'>'+esc(c)+'</td>':i===15?'<td class="n">'+(c==null?'—':nf(c*100,1)+'%')+'</td>':'<td class="n'+(i===14?' irtot':'')+'">'+(c?nf(Math.round(c)):'—')+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div></div>';
- return {html:h,tab:{nome:tipo==='cb'?'Por casa de bomba':'Por pivô',rows:rows,pct:15}};}
+ return {html:h,tab:{nome:tipo==='cb'?'Por casa de bomba':(unAtual()==='lim'?'Por pivô':unAtual()==='jag'?'Por projeto':'Por sistema'),rows:rows,pct:15}};}
 function relSem(ano){
  var ag=agrega(null,function(d,k){var w=isoSem(d);return w.y===+ano?pad(w.w)+'|'+sisCb(k):null;}),sem={},cbs={};
  Object.keys(ag).forEach(function(x){var p=x.split('|');(sem[p[0]]=sem[p[0]]||{})[p[1]]=ag[x];cbs[p[1]]=1;});
@@ -1405,7 +1450,7 @@ function relSem(ano){
  h+='<div class="card"><h3>Consumo semanal em m³ por casa de bomba · '+ano+'</h3><div class="tw"><table class="t irt"><thead><tr>'+rows[0].map(function(c,i){return '<th'+(i>1?' class="n"':'')+'>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>'+rows.slice(1).reverse().map(function(r,ri){return '<tr'+(ri===0?' class="irtot"':'')+'>'+r.map(function(c,i){return i<2?'<td>'+esc(c)+'</td>':'<td class="n'+(i===r.length-1?' irtot':'')+'">'+(c?nf(Math.round(c)):'—')+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div></div>';
  return {html:h,tab:{nome:'Semanal',rows:rows}};}
 function relLam(){
- if(!S.irL)S.irL={de:today().slice(0,8)+'01',ate:today()};var f=S.irL,it=irrItens().filter(function(x){return x.d>=f.de&&x.d<=f.ate&&!x.x&&x.c!=null&&sisHid(x.s);}),g={};
+ if(!S.irL)S.irL={de:today().slice(0,8)+'01',ate:today()};var f=S.irL,it=irrItens().filter(function(x){return sisUn(x.s)==='lim'&&x.d>=f.de&&x.d<=f.ate&&!x.x&&x.c!=null&&sisHid(x.s);}),g={};
  it.forEach(function(x){var k=x.s+'|'+x.tl,o=g[k]||(g[k]={s:x.s,tl:x.tl,n:0,lam:0,c:0,nh:0,ch:0,cc:0,ns:0});o.n++;o.lam+=+x.l||0;o.c+=+(x.cl||0);if(x.ch!=null&&x.cl){if(hidSusp(x))o.ns++;else{o.nh++;o.ch+=+x.ch;o.cc+=+x.cl;}}});
  var ks=Object.keys(g).sort(function(a,b){var A=g[a],B=g[b];return (SISORD.indexOf(A.s)-SISORD.indexOf(B.s))||(A.tl<B.tl?-1:1);}),T={n:0,c:0,nh:0,ch:0,cc:0,ns:0};ks.forEach(function(k){var o=g[k];T.n+=o.n;T.c+=o.c;T.nh+=o.nh;T.ch+=o.ch;T.cc+=o.cc;T.ns+=o.ns;});
  var h='<div class="card"><div class="fg irf"><label class="fl">De<input type="date" id="irLDe" value="'+esc(f.de)+'"></label><label class="fl">Até<input type="date" id="irLAte" value="'+esc(f.ate)+'"></label></div><p class="note">Só os pivôs com hidrômetro (01 a 04) e o RU35. Compara o consumo pelo hidrômetro (oficial) com o que a lâmina apontada daria, nos apontamentos com as duas leituras. Leitura absurda (mais de 5 vezes ou menos de 1/5 da lâmina) conta como suspeita e fica fora da comparação.</p></div>';
@@ -1418,10 +1463,188 @@ function relLam(){
 function xlsxIrrRel(){var t=S.irTab;if(!t)return;var rows=t.rows.map(function(r,i){if(!i)return {b:1,c:r};var a=r.map(function(c,j){if(c==null)return null;if(typeof c==='number'&&t.pct===j)return Math.round(c*1000)/10;return typeof c==='number'?Math.round(c*100)/100:c;});return /^Total/.test(String(r[0]))?{b:1,c:a}:a;});
  if(t.pct!=null)rows[0]={b:1,c:t.rows[0].map(function(c,j){return j===t.pct?c+' (%)':c;})};
  return buildXLSX([{name:t.nome,rows:rows,widths:t.rows[0].map(function(c,j){return j<2?22:12;})}]);}
-function xlsxIrrApo(){var f=irFiltro(),it=irrItens().filter(function(x){return x.d>=f.de&&x.d<=f.ate&&(!f.s||x.s===f.s)&&(!f.q||String(x.tl).indexOf(f.q.toUpperCase())>=0);});
+function xlsxIrrApo(){var un=unAtual(),f=irFiltro(),it=irrItens().filter(function(x){return sisUn(x.s)==='lim'&&x.d>=f.de&&x.d<=f.ate&&(!f.s||x.s===f.s)&&(!f.q||String(x.tl).indexOf(f.q.toUpperCase())>=0);});
  var rows=[{b:1,c:['Data da leitura','Turno','Semana','Sistema','Casa de bomba','Frota','Talhão','Lamina (mm)','Sentido','LEITURA HID. INICIAL','LEITURA HID. FINAL','CONSUMO ÁGUA (m3)','LÂMINA APLICADA COM BASE NO HIDROMETRO','VARIAÇÃO DE LAMINA','Base do consumo','Consumo pela lâmina (m3)','Lançado por','Observação']}];
  it.forEach(function(x){var lh=x.ch!=null&&x.ar?x.ch/(x.ar*10):null;rows.push([fd(x.d),x.t||'',isoSem(x.d).w,SIS0[x.s]&&SIS0[x.s].loc?'Localizada':'Pivo',sisCb(x.s),x.s==='RU35'?'RU35':+String(x.s).replace(/\D/g,''),x.tl||'',x.l,x.se||'-',x.hi!=null?x.hi:null,x.hf!=null?x.hf:null,x.x?null:x.c,lh!=null?Math.round(lh*100)/100:null,lh!=null&&x.l?Math.round((lh/x.l-1)*1000)/1000:null,x.x?'':baseTxt(x),x.cl!=null?x.cl:null,x.src==='arq'?'planilha':(x.resp||''),(x.x?'A CORRIGIR. ':'')+(x.nota||'')]);});
- return buildXLSX([{name:'Apontamentos',rows:rows,widths:[12,7,8,10,12,7,9,10,9,14,14,14,16,12,22,14,18,40]}]);}
+ var sh=[];if(un!=='jag')sh.push({name:un==='all'?'Limoeiro':'Apontamentos',rows:rows,widths:[12,7,8,10,12,7,9,10,9,14,14,14,16,12,22,14,18,40]});if(un!=='lim')sh=sh.concat(xlsxJagSheets());return buildXLSX(sh);}
+
+// ---------- Jaguaruana: projetos (um hidrômetro por projeto), talhões e irrigação conjugada ----------
+// Um lançamento por projeto e por dia, como a programação diária da casa de bomba: hidrômetro inicial e final do projeto e as linhas
+// (hora inicial, hora final, talhões abertos juntos). O volume do hidrômetro é dividido entre os talhões pela vazão projetada × horas
+// (ou pela área × horas, conforme Configurações). Sem leitura do hidrômetro, vale o previsto (vazão × horas) e o lançamento fica para conferir.
+var JAG0=/*JAG0*/null;
+var UNS=[['lim','Limoeiro'],['jag','Jaguaruana'],['all','Todas']];
+function JAGM(){var m=D.cfg&&D.cfg.jaguaruana;return m&&m.proj&&m.proj.length?m:(JAG0||{div:'vazao',proj:[]});}
+function jagProj(k){var ps=JAGM().proj||[];for(var i=0;i<ps.length;i++)if(ps[i].k===k)return ps[i];return null;}
+function jagTal(k,t){var p=jagProj(k);if(!p)return null;for(var i=0;i<(p.tal||[]).length;i++)if(p.tal[i].t===t)return p.tal[i];return null;}
+function jagModo(){return JAGM().div==='area'?'area':'vazao';}
+function jagRegistra(){
+ Object.keys(SIS0).forEach(function(k){if(SIS0[k].u==='jag')delete SIS0[k];});
+ (JAGM().proj||[]).forEach(function(p){SIS0[p.k]={n:p.n,cb:p.cb,u:'jag',hid:1,fh:+p.fh||1,q:(p.tal||[]).map(function(t){return t.t;}),old:p.ativo===false?1:0};if(SISORD.indexOf(p.k)<0)SISORD.push(p.k);});}
+function unAtual(){return S.un||lsGet('im-un')||'lim';}
+function unNome(u){for(var i=0;i<UNS.length;i++)if(UNS[i][0]===u)return UNS[i][1];return u;}
+function sisUn(k){return (SIS0[k]&&SIS0[k].u)||(/^J[A-Z0-9]{2}$/.test(String(k))?'jag':'lim');}
+function unOk(k){var u=unAtual();return u==='all'||sisUn(k)===u;}
+var UNSUB={lim:'pivôs RU e JD',jag:'projetos por casa de bomba',all:'soma das duas unidades'};
+function unSeg(){var u=unAtual(),o=S.pop==='un',cur=UNS.filter(function(x){return x[0]===u;})[0]||UNS[0];return '<span class="pwrap"><button type="button" class="unb'+(o?' on':'')+'" data-pop="un" aria-haspopup="menu" aria-expanded="'+o+'" aria-label="Unidade: '+cur[1]+'"><small>Unidade</small><b>'+cur[1]+'</b><i class="chv">▾</i></button>'+(o?popMenu('un','Unidade',UNS.map(function(x){return popItem('data-un',x[0],u===x[0],'',x[1],UNSUB[x[0]]);})):'')+'</span>';}
+function hm(s){var m=String(s||'').match(/^(\d{1,2}):(\d{2})/);return m?(+m[1])*60+(+m[2]):null;}
+function jagHoras(l){var a=hm(l.a),b=hm(l.b);if(a==null||b==null)return null;var h=(b-a)/60;if(h<=0)h+=24;return Math.round(h*1000)/1000;}
+function hTxt(h){if(h==null)return '—';var m=Math.round(h*60);return Math.floor(m/60)+':'+pad(m%60)+' h';}
+function jagQ(x,t){var s=x.qs&&x.qs[t];if(s!=null)return +s;var tt=jagTal(x.s,t);return tt&&tt.q?+tt.q:null;}
+function jagHa(x,t){var s=x.has&&x.has[t];if(s!=null)return +s;var tt=jagTal(x.s,t);return tt&&tt.ha?+tt.ha:null;}
+function jagPrev(x){var p=0,ok=false;(x.li||[]).forEach(function(l){var h=jagHoras(l);if(h==null)return;(l.tl||[]).forEach(function(t){var q=jagQ(x,t);if(q){p+=q*h;ok=true;}});});return ok?Math.round(p*1000)/1000:null;}
+function jagCons(x){var hi=x.hi!=null&&x.hi!==''?+x.hi:null,hf=x.hf!=null&&x.hf!==''?+x.hf:null,r={hid:true};
+ r.cl=jagPrev(x);r.ch=hi!=null&&hf!=null&&hf>=hi?Math.round((hf-hi)*fatorHid(x.s)*1000)/1000:null;
+ if(r.ch!=null&&r.cl)r.rz=r.ch/r.cl;
+ if(r.ch!=null&&(r.rz==null||(r.rz<=5&&r.rz>=0.2))){r.c=r.ch;r.b='hid';}else if(r.cl!=null){r.c=r.cl;r.b='prev';r.av=r.ch!=null?'susp':'sem';}else r.c=null;
+ return r;}
+// divide o consumo do lançamento entre os talhões: peso = vazão × horas (ou área × horas)
+function jagDist(x,modo){modo=modo||jagModo();var g={},tw={vazao:0,area:0};
+ (x.li||[]).forEach(function(l){var h=jagHoras(l);if(h==null)return;(l.tl||[]).forEach(function(t){var q=jagQ(x,t),ha=jagHa(x,t),o=g[t]||(g[t]={tl:t,h:0,q:q,ha:ha,wq:0,wa:0});o.h+=h;o.wq+=(q||0)*h;o.wa+=(ha||0)*h;tw.vazao+=(q||0)*h;tw.area+=(ha||0)*h;});});
+ var c=x.c!=null?+x.c:null;
+ return Object.keys(g).map(function(t){var o=g[t];o.vq=c!=null&&tw.vazao?c*o.wq/tw.vazao:null;o.va=c!=null&&tw.area?c*o.wa/tw.area:null;o.v=modo==='area'?o.va:o.vq;o.prev=o.wq;return o;});}
+function jagLinhasTxt(x){return (x.li||[]).map(function(l){return (l.a||'?')+'–'+(l.b||'?')+' '+(l.tl||[]).join(', ')+(l.ap&&l.ap!=='Água'?' ('+l.ap.toLowerCase()+')':'');}).join(' · ');}
+function jagHorasTot(x){return (x.li||[]).reduce(function(a,l){return a+(jagHoras(l)||0);},0);}
+
+// ----- lançar (Jaguaruana) -----
+var IRJ=null,IRJKEY='im-irj-rascunho';
+function irjLinha(o){return Object.assign({k:uid('l'),a:'',b:'',tl:[],ap:'Água'},o||{});}
+function irjNovo(o){return Object.assign({d:today(),s:'',hi:'',hf:'',li:[irjLinha()],obs:'',resp:S.userName||'',id:null},o||{});}
+function irjEstado(){if(IRJ)return IRJ;var j=null;try{j=JSON.parse(lsGet(IRJKEY)||'null');}catch(e){}IRJ=j&&j.li?j:irjNovo();return IRJ;}
+function irjSalvaRasc(){lsSet(IRJKEY,JSON.stringify(IRJ));}
+function irjUsadas(st){return st.li.filter(function(l){return l.a||l.b||(l.tl&&l.tl.length);});}
+function irjDoc(st){var qs={},has={};
+ var li=irjUsadas(st).map(function(l){(l.tl||[]).forEach(function(t){var tt=jagTal(st.s,t);if(tt){if(tt.q!=null&&tt.q!=='')qs[t]=+tt.q;if(tt.ha!=null&&tt.ha!=='')has[t]=+tt.ha;}});return {a:l.a,b:l.b,tl:(l.tl||[]).slice(),ap:l.ap||'Água'};});
+ var o={u:'jag',d:st.d,s:st.s,li:li,qs:qs,has:has};var hi=num(st.hi),hf=num(st.hf);if(hi!=null)o.hi=hi;if(hf!=null)o.hf=hf;if(String(st.obs||'').trim())o.obs=String(st.obs).trim();return o;}
+function irjCalc(st){var e=[],w=[],p=st.s?jagProj(st.s):null,o={err:e,warn:w},ate=JAGM().histAte;
+ if(!st.d)e.push('data');else if(st.d>today())e.push('data futura');else if(ate&&st.d<=ate)e.push('este dia já está no histórico da planilha (até '+fd(ate)+')');
+ if(!st.s)e.push('projeto');
+ var hi=num(st.hi),hf=num(st.hf);if(String(st.hi||'').trim()&&hi==null)e.push('hidrômetro inicial');if(String(st.hf||'').trim()&&hf==null)e.push('hidrômetro final');if(hi!=null&&hf!=null&&hf<hi)e.push('hidrômetro final menor que o inicial');
+ var lis=irjUsadas(st),temTal=p&&(p.tal||[]).length;
+ if(temTal&&!lis.length)e.push('pelo menos uma linha com horário e talhões');
+ lis.forEach(function(l,i){var n='linha '+(i+1);if(!l.a||!l.b)e.push(n+': horário');else if(jagHoras(l)>12)w.push(n+': mais de 12 h');if(temTal&&!(l.tl||[]).length)e.push(n+': talhões abertos');});
+ if(st.s&&!temTal&&(hi==null||hf==null))e.push('hidrômetro inicial e final (projeto sem talhões cadastrados)');
+ if(st.s){var doc=irjDoc(st),r=jagCons(doc);doc.c=r.c;o.c=r.c;o.cl=r.cl;o.ch=r.ch;o.b=r.b;o.av=r.av;o.doc=doc;o.dist=jagDist(doc);o.h=jagHorasTot(doc);}
+ if(st.s&&st.d&&irrItens().some(function(x){return x.u==='jag'&&x.s===st.s&&x.d===st.d&&x.id!==st.id;}))e.push('já existe lançamento deste projeto neste dia');
+ if(!e.length&&o.av==='sem')w.push('sem leitura do hidrômetro: consumo pelo previsto (vazão × horas)');
+ if(!e.length&&o.av==='susp')w.push('leitura suspeita ('+nf(o.ch/o.cl,o.ch/o.cl<1?2:0)+' vezes o previsto): consumo pelo previsto; confira');
+ return o;}
+function distTab(dist,modo,c){if(!dist||!dist.length)return '';var tq=0,ta=0,th=0;dist.forEach(function(o){tq+=o.vq||0;ta+=o.va||0;});
+ return '<div class="tw"><table class="t irt"><thead><tr><th>Talhão</th><th class="n">Horas</th><th class="n">Vazão (m³/h)</th><th class="n">Área (ha)</th><th class="n">Previsto (m³)</th><th class="n'+(modo==='vazao'?' irjon':'')+'">Pela vazão × horas</th><th class="n'+(modo==='area'?' irjon':'')+'">Pela área × horas</th><th class="n">m³/ha</th></tr></thead><tbody>'+dist.map(function(o){return '<tr><td><b>'+esc(o.tl)+'</b></td><td class="n">'+hTxt(o.h)+'</td><td class="n">'+(o.q!=null?md(Math.round(o.q*10)/10):'<span class="crit">sem vazão</span>')+'</td><td class="n">'+(o.ha!=null?md(o.ha):'<span class="crit">sem área</span>')+'</td><td class="n">'+m3(o.prev)+'</td><td class="n v-agua'+(modo==='vazao'?' irjon':'')+'">'+m3(o.vq)+'</td><td class="n v-agua'+(modo==='area'?' irjon':'')+'">'+m3(o.va)+'</td><td class="n">'+(o.v!=null&&o.ha?nf(o.v/o.ha,1):'—')+'</td></tr>';}).join('')+(dist.length>1?'<tr class="irtot"><td>Total</td><td></td><td></td><td></td><td class="n">'+m3(dist.reduce(function(a,o){return a+(o.prev||0);},0))+'</td><td class="n">'+m3(tq)+'</td><td class="n">'+m3(ta)+'</td><td></td></tr>':'')+'</tbody></table></div>';}
+function irjResHtml(st,c){var p=st.s?jagProj(st.s):null;if(!p)return '<p class="note" style="margin:0">Escolha o projeto para ver os talhões.</p>';
+ var mod=jagModo(),h=kpiRow([['Horas de irrigação',hTxt(c.h),irjUsadas(st).length+' linha'+(irjUsadas(st).length===1?'':'s')],['Previsto (vazão × horas)',c.cl!=null?m3(c.cl):'—','soma das vazões projetadas'],['Hidrômetro',c.ch!=null?m3(c.ch):'—',c.ch!=null&&c.cl?pct1(c.ch/c.cl-1)+' do previsto':'final − inicial'],['Consumo',c.c!=null?m3(c.c):'—',c.b==='hid'?'pelo hidrômetro':c.b==='prev'?'pelo previsto':'']]);
+ h+='<div class="irjst">'+irlSt(c)+'</div>';
+ if(c.dist&&c.dist.length)h+='<h4 class="h5">Volume de cada talhão<small> · divisão '+(mod==='area'?'pela área × horas':'pela vazão projetada × horas')+' (troque em Configurações)</small></h4>'+distTab(c.dist,mod,c.c);
+ return h;}
+function irrLancarJag(){var st=irjEstado(),ps=(JAGM().proj||[]).filter(function(p){return p.ativo!==false;}),p=st.s?jagProj(st.s):null,c=irjCalc(st);
+ var cbs={};ps.forEach(function(q){(cbs[q.cb]=cbs[q.cb]||[]).push(q);});if(p&&!cbs[p.cb])cbs[p.cb]=[p];
+ var u=st.s?ultHf(st.s,st.d):null,tals=p?(p.tal||[]):[],ate=JAGM().histAte;
+ var h='<div class="card"><h3>'+(st.id?'Editar lançamento':'Lançamento do dia por projeto')+'<small>Jaguaruana · programação diária da casa de bomba</small></h3>';
+ h+='<div class="fg irjf"><label class="fl">Data<input type="date" id="irjD" value="'+esc(st.d||'')+'"></label><label class="fl">Projeto<select id="irjS"><option value="">escolha…</option>'+Object.keys(cbs).sort().map(function(cb){return '<optgroup label="'+esc(cb)+'">'+cbs[cb].map(function(q){return '<option value="'+esc(q.k)+'"'+(st.s===q.k?' selected':'')+'>'+esc(q.n)+'</option>';}).join('')+'</optgroup>';}).join('')+'</select></label><label class="fl">Hidrômetro inicial<input id="irjHi" inputmode="decimal" value="'+esc(st.hi||'')+'" placeholder="'+(u&&u.hf!=null?'último final: '+esc(nf(u.hf)):'')+'"></label><label class="fl">Hidrômetro final<input id="irjHf" inputmode="decimal" value="'+esc(st.hf||'')+'"></label></div>';
+ if(p){var ha=0,q=0;tals.forEach(function(t){ha+=+t.ha||0;q+=+t.q||0;});h+='<p class="crumb" style="margin:6px 0 0">'+esc(p.cb)+' · '+tals.length+' talhõe'+(tals.length===1?'':'s')+' · '+nf(ha,2)+' ha · vazão projetada total '+nf(q,1)+' m³/h'+(p.cult?' · '+esc(p.cult):'')+(u&&u.hf!=null?' · último hidrômetro final: <b>'+esc(nf(u.hf))+'</b> em '+fd(u.d):'')+'</p>';}
+ h+='</div>';
+ if(p){h+='<div class="card"><h3>Programação do dia<small>uma linha por turno de rega; marque os talhões abertos juntos</small></h3>';
+  if(!tals.length)h+='<p class="note" style="margin:0 0 8px">Este projeto ainda não tem talhões cadastrados (Configurações → Jaguaruana). Lance só o hidrômetro; o volume fica no projeto.</p>';
+  h+='<div class="irjl">'+st.li.map(function(l,i){var hh=jagHoras(l),qq=0;(l.tl||[]).forEach(function(t){var tt=jagTal(st.s,t);qq+=tt&&tt.q?+tt.q:0;});
+   return '<div class="irjr" data-irjk="'+esc(l.k)+'"><div class="irjh"><b>Linha '+(i+1)+'</b><label class="fl">Hora inicial<input type="time" data-jl="'+esc(l.k)+'|a" value="'+esc(l.a||'')+'"></label><label class="fl">Hora final<input type="time" data-jl="'+esc(l.k)+'|b" value="'+esc(l.b||'')+'"></label><label class="fl">Aplicação<select data-jl="'+esc(l.k)+'|ap"><option'+(l.ap!=='Fertirrigação'?' selected':'')+'>Água</option><option'+(l.ap==='Fertirrigação'?' selected':'')+'>Fertirrigação</option></select></label><span class="irjk"><span class="crumb">Horas</span><b id="irjh-'+esc(l.k)+'">'+hTxt(hh)+'</b></span><span class="irjk"><span class="crumb">Vazão do conjunto</span><b>'+(qq?nf(qq,1)+' m³/h':'—')+'</b></span><span class="irjk"><span class="crumb">Previsto</span><b class="v-agua" id="irjp-'+esc(l.k)+'">'+(qq&&hh?m3(qq*hh):'—')+'</b></span>'+(st.li.length>1?'<button class="x" data-act="irjDelL" data-id="'+esc(l.k)+'" aria-label="Remover linha '+(i+1)+'">✕</button>':'')+'</div>'+(tals.length?'<div class="irjt" role="group" aria-label="Talhões abertos na linha '+(i+1)+'">'+tals.map(function(t){var on=(l.tl||[]).indexOf(t.t)>=0;return '<button type="button" class="irjc" data-act="irjTal" data-id="'+esc(l.k+'|'+t.t)+'" aria-pressed="'+on+'">'+esc(t.t)+'<small>'+(t.q?nf(t.q,1)+' m³/h':'sem vazão')+'</small></button>';}).join('')+'</div>':'')+'</div>';}).join('')+'</div>';
+  h+='<div class="acts" style="margin-top:8px"><button class="b2" data-act="irjAddL">'+ic('pl')+'Linha</button></div></div>';
+  h+='<div class="card" id="irjRes">'+irjResHtml(st,c)+'</div>';}
+ h+='<div class="card"><div class="fg" style="max-width:720px"><label class="fl">Observação<input id="irjObs" value="'+esc(st.obs||'')+'" maxlength="200" placeholder="ex.: parada por falta de energia das 17h às 20h"></label><label class="fl">Lançado por<input id="irjR" value="'+esc(st.resp||'')+'" maxlength="80" autocomplete="name"></label></div>';
+ h+='<div class="acts" style="margin-top:8px"><button class="b1" data-act="irjSalvar" id="irjOk"'+(c.err.length||S.ro?' disabled':'')+'>'+(st.id?'Salvar alteração':'Salvar lançamento')+'</button>'+(st.id?'<button class="b2" data-act="irjCancela">Cancelar edição</button>':'<button class="lk" data-act="irjLimpar">Limpar</button>')+'</div><p class="note" id="irjMsg">'+(c.err.length?'<span class="crit">Falta: '+esc(c.err.join(' · '))+'</span>':'')+'</p>';
+ h+='<p class="note">Consumo = hidrômetro final − inicial'+(p&&+p.fh!==1?' × '+nf(p.fh):'')+'. Sem leitura, ou com leitura absurda (mais de 5× ou menos de 1/5 do previsto), vale o previsto (vazão projetada × horas) e o lançamento fica para conferir. Na irrigação conjugada o volume é dividido entre os talhões '+(jagModo()==='area'?'pela área × horas':'pela vazão projetada × horas')+'. Hidrômetro inicial em branco é preenchido com o final do último lançamento do projeto.'+(ate?' Até '+fd(ate)+' o consumo vem do histórico da planilha.':'')+' O rascunho fica salvo neste aparelho.</p></div>';
+ return h;}
+function irjAtualiza(){var st=irjEstado(),c=irjCalc(st);
+ st.li.forEach(function(l){var hh=jagHoras(l),qq=0;(l.tl||[]).forEach(function(t){var tt=jagTal(st.s,t);qq+=tt&&tt.q?+tt.q:0;});var a=$('irjh-'+l.k),b=$('irjp-'+l.k);if(a)a.textContent=hTxt(hh);if(b)b.textContent=qq&&hh?m3(qq*hh):'—';});
+ var r=$('irjRes');if(r)r.innerHTML=irjResHtml(st,c);var ok=$('irjOk');if(ok)ok.disabled=!!c.err.length||S.ro;var m=$('irjMsg');if(m)m.innerHTML=c.err.length?'<span class="crit">Falta: '+esc(c.err.join(' · '))+'</span>':'';}
+function irjSalvar(){var st=irjEstado(),c=irjCalc(st);if(c.err.length){toast('Confira: '+c.err.join(', ')+'.','crit');return;}
+ var resp=String(st.resp||'').trim();if(!resp){toast('Informe quem lançou.','crit');var f=$('irjR');if(f)f.focus();return;}
+ if(!String(st.hi||'').trim()&&String(st.hf||'').trim()){var u=ultHf(st.s,st.d);if(u&&u.hf!=null&&+u.hf<=num(st.hf)){st.hi=String(u.hf);c=irjCalc(st);}}
+ var o=irjDoc(st);o.c=c.c;o.b=c.b;if(c.ch!=null)o.ch=c.ch;if(c.cl!=null)o.cl=c.cl;o.resp=resp;o.porId=S.userId||null;
+ var ant=st.id?irAcha(st.id):null,id=st.id||uid('i'),agora=new Date().toISOString();
+ if(ant){o.criado=ant.criado||agora;o.porId=ant.porId||o.porId;o.editado=agora;o.editadoPor=S.userName||resp;}else o.criado=agora;
+ var b=$('irjOk');if(b){b.disabled=true;b.textContent='Salvando…';}
+ (ant&&ant.src==='arq'?irGravaArq(ant,Object.assign({id:id},o)):put('irrigacoes',id,o)).then(function(){toast((ant?'Lançamento alterado: ':'Lançamento salvo: ')+sisNome(o.s)+', '+fd(o.d)+', '+m3(o.c)+'.');IRJ=irjNovo({d:st.d,resp:resp});irjSalvaRasc();if(ant){S.irS='apo';}schedule();}).catch(function(e){if(b){b.disabled=false;b.textContent='Salvar lançamento';}toast('Não foi possível salvar: '+errMsg(e),'crit');});}
+function irjEditar(x){IRJ=irjNovo({id:x.id,d:x.d,s:x.s,hi:x.hi!=null?String(x.hi):'',hf:x.hf!=null?String(x.hf):'',obs:x.obs||'',resp:x.resp||S.userName||'',li:(x.li&&x.li.length?x.li:[{}]).map(function(l){return irjLinha({a:l.a||'',b:l.b||'',tl:(l.tl||[]).slice(),ap:l.ap||'Água'});})});irjSalvaRasc();S.un='jag';lsSet('im-un','jag');S.irS='lan';schedule();window.scrollTo(0,0);}
+
+// ----- apontamentos (Jaguaruana) -----
+function irrApontJag(junto){var f=irFiltro(),q=String(f.q||'').toUpperCase().replace(/\s/g,''),it=irrItens().filter(function(x){return x.u==='jag'&&x.d>=f.de&&x.d<=f.ate&&(!f.s||x.s===f.s)&&(!q||(x.li||[]).some(function(l){return (l.tl||[]).some(function(t){return t.replace(/\s/g,'').indexOf(q)>=0;});}));}).slice().reverse();
+ var tot=0,toth=0,totp=0,nh=0,np=0,ns=0,ncor=0,tl={};it.forEach(function(x){if(!x.x&&x.c){tot+=+x.c;if(x.b==='hid'){toth+=+x.c;nh++;}else{totp+=+x.c;np++;}}if(x.av)ns++;if(x.x)ncor++;(x.li||[]).forEach(function(l){(l.tl||[]).forEach(function(t){tl[x.s+'|'+t]=1;});});});
+ var h=junto?'<h2 class="h5" style="margin:18px 0 8px">Jaguaruana</h2>':'';
+ var kp=function(l,v,x){return '<div class="card"><span class="crumb">'+l+'</span><div class="bn'+vivo(l,v)+'">'+v+'</div>'+(x||'')+'</div>';};
+ h+='<div class="k5">'+kp('Lançamentos',nf(it.length),'<span class="crumb">'+fd(f.de)+' a '+fd(f.ate)+'</span>')+kp('Consumo',m3k(tot),'<span class="crumb">'+m3k(toth)+' pelo hidrômetro ('+nf(nh)+') · '+m3k(totp)+' pelo previsto ('+nf(np)+')</span>')+kp('Para conferir',String(ns),'<span class="crumb">sem leitura ou leitura suspeita do hidrômetro</span>')+kp('Talhões irrigados',String(Object.keys(tl).length),'<span class="crumb">no período</span>')+'</div>';
+ if(!it.length)return h+'<div class="card empty">Nenhum lançamento de Jaguaruana neste período.</div>';
+ var mod=jagModo();
+ h+='<div class="card"><div class="tw"><table class="t ira irja"><thead><tr><th>Data</th><th class="n">Sem.</th><th>Projeto</th><th>CB</th><th>Programação</th><th class="n">Horas</th><th class="n">Hid. inicial</th><th class="n">Hid. final</th><th class="n">Consumo</th><th class="n">Previsto</th><th>Lançado</th><th></th></tr></thead><tbody>'+it.map(function(x){var ab=S.irjOpen===x.id,dif=x.ch!=null&&x.cl?x.ch/x.cl-1:null;
+  return '<tr'+(x.x?' class="irbad"':'')+'><td>'+fd(x.d)+'</td><td class="n">'+isoSem(x.d).w+'</td><td>'+esc(sisNome(x.s))+'</td><td>'+esc(sisCb(x.s))+'</td><td class="irjprog">'+esc(jagLinhasTxt(x)||'—')+(x.obs?'<div class="crumb">ⓘ '+esc(x.obs)+'</div>':'')+'</td><td class="n">'+hTxt(jagHorasTot(x)||null)+'</td><td class="n">'+(x.hi!=null?nf(x.hi):'')+'</td><td class="n">'+(x.hf!=null?nf(x.hf):'')+'</td><td class="n">'+(x.x?'<span class="pill crit np">a corrigir</span>':m3(x.c)+(x.av?'<div><span class="pill warn np">'+esc(baseTxt(x))+'</span></div>':'<div class="crumb">'+esc(baseTxt(x))+'</div>'))+'</td><td class="n">'+(x.cl!=null?m3(x.cl)+(dif!=null&&x.b==='hid'?'<div class="crumb">hidrômetro '+pct1(dif)+'</div>':''):'—')+'</td><td>'+(x.src==='arq'?'<span class="crumb">arquivado</span><div>':'')+esc(x.resp||'')+(x.src==='arq'?'</div>':'')+'</td><td style="white-space:nowrap">'+((x.li||[]).length?'<button class="lk" data-act="irjVer" data-id="'+esc(x.id)+'">'+(ab?'Fechar':'Talhões')+'</button> ':'')+(irPodeEditar(x)?'<button class="lk" data-act="irEdit" data-id="'+esc(x.id)+'">Editar</button> <button class="'+(S.cfmDel===x.id?'b3':'lk')+'" data-act="irDelApo" data-id="'+esc(x.id)+'">'+(S.cfmDel===x.id?'Confirmar':'Excluir')+'</button>':'')+'</td></tr>'+(ab?'<tr class="irjdet"><td colspan="12">'+distTab(jagDist(x,mod),mod,x.c)+'</td></tr>':'');}).join('')+'<tr class="irtot"><td colspan="8" style="font-weight:700">Total ('+nf(it.length-ncor)+' lançamentos)</td><td class="n" style="font-weight:700">'+m3(tot)+'</td><td colspan="3"></td></tr></tbody></table></div></div>';
+ return h;}
+
+// ----- relatórios novos -----
+// Hidrômetro × previsto (Jaguaruana): compara o hidrômetro com a soma das vazões projetadas × horas.
+function relPrev(){
+ if(!S.irL)S.irL={de:today().slice(0,8)+'01',ate:today()};var f=S.irL,it=irrItens().filter(function(x){return x.u==='jag'&&x.d>=f.de&&x.d<=f.ate&&!x.x&&x.c!=null;}),g={};
+ it.forEach(function(x){var o=g[x.s]||(g[x.s]={s:x.s,n:0,h:0,c:0,nh:0,ch:0,cc:0,ns:0});o.n++;o.h+=jagHorasTot(x);o.c+=+(x.cl||0);if(x.ch!=null&&x.cl){if(x.av==='susp')o.ns++;else{o.nh++;o.ch+=+x.ch;o.cc+=+x.cl;}}});
+ var ks=Object.keys(g).sort(function(a,b){return SISORD.indexOf(a)-SISORD.indexOf(b);}),T={n:0,h:0,c:0,nh:0,ch:0,cc:0,ns:0};ks.forEach(function(k){var o=g[k];['n','h','c','nh','ch','cc','ns'].forEach(function(z){T[z]+=o[z];});});
+ var h='<div class="card"><div class="fg irf"><label class="fl">De<input type="date" id="irLDe" value="'+esc(f.de)+'"></label><label class="fl">Até<input type="date" id="irLAte" value="'+esc(f.ate)+'"></label></div><p class="note">Jaguaruana. Compara o consumo pelo hidrômetro (oficial) com o previsto (vazão projetada dos talhões × horas), nos lançamentos com as duas informações. Leitura absurda (mais de 5 vezes ou menos de 1/5 do previsto) conta como suspeita e fica fora da comparação.</p></div>';
+ h+=kpiRow([['Lançamentos',nf(T.n),fd(f.de)+' a '+fd(f.ate)],['Previsto',m3k(T.c),hTxt(T.h)+' de irrigação'],['Com leitura do hidrômetro',nf(T.nh),(T.n?nf(T.nh/T.n*100,0)+'% dos lançamentos':'')+(T.ns?' · '+T.ns+' suspeita'+(T.ns>1?'s':''):'')],['Hidrômetro × previsto',T.cc?pct1(T.ch/T.cc-1):'—',T.cc?m3(T.ch)+' × '+m3(T.cc):'sem leituras']]);
+ var rows=[['Projeto','Casa de bomba','Lançamentos','Horas','Previsto (m³)','Com leitura','Hidrômetro (m³)','Previsto nos mesmos (m³)','Diferença','Leituras suspeitas']];
+ ks.forEach(function(k){var o=g[k];rows.push([sisNome(k),sisCb(k),o.n,Math.round(o.h*100)/100,o.c,o.nh,o.nh?o.ch:null,o.nh?o.cc:null,o.cc?o.ch/o.cc-1:null,o.ns]);});
+ rows.push(['Total','',T.n,Math.round(T.h*100)/100,T.c,T.nh,T.nh?T.ch:null,T.nh?T.cc:null,T.cc?T.ch/T.cc-1:null,T.ns]);
+ h+='<div class="card"><h3>Hidrômetro × previsto por projeto</h3>'+(ks.length?'<div class="tw"><table class="t irt"><thead><tr>'+rows[0].map(function(c,i){return '<th'+(i>1?' class="n"':'')+'>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>'+rows.slice(1).map(function(r,ri){var d=r[8];return '<tr'+(ri===rows.length-2?' class="irtot"':'')+'>'+r.map(function(c,i){return i<2?'<td>'+esc(c)+'</td>':i===8?'<td class="n'+(d!=null&&Math.abs(d)>0.15?' warn':'')+'">'+(c==null?'—':pct1(c))+'</td>':i===3?'<td class="n">'+hTxt(c)+'</td>':i===2||i===5||i===9?'<td class="n'+(i===9&&c?' warn':'')+'">'+nf(c)+'</td>':'<td class="n">'+(c==null?'—':nf(Math.round(c)))+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>':'<div class="note">Nenhum lançamento de Jaguaruana no período.</div>')+'</div>';
+ return {html:h,tab:{nome:'Hidrometro x previsto',rows:rows,pct:8}};}
+// Por talhão (as duas unidades): volume de cada talhão por mês e m³/ha/dia no período com apontamentos.
+function talVols(ano){var o=[];irrItens().forEach(function(x){if(x.x||x.c==null||String(x.d).slice(0,4)!==ano||!unOk(x.s))return;
+  if(x.u==='jag'){jagDist(x).forEach(function(t){if(t.v!=null)o.push({d:x.d,s:x.s,tl:t.tl,v:t.v,ha:t.ha});});}
+  else if(x.tl)o.push({d:x.d,s:x.s,tl:x.tl,v:+x.c,ha:x.ar?+x.ar:areaTal(x.s,x.tl)});});return o;}
+function talCult(s,tl){if(sisUn(s)!=='jag')return 'Cana';var t=jagTal(s,tl),p=jagProj(s);return (t&&t.cult)||(p&&p.cult)||'';}
+function relTal(ano){var vs=talVols(ano),g={},d0=null,d1=null;
+ vs.forEach(function(x){var k=x.s+'|'+x.tl,o=g[k]||(g[k]={s:x.s,tl:x.tl,ha:x.ha,m:{},t:0,n:{}});o.m[+x.d.slice(5,7)]=(o.m[+x.d.slice(5,7)]||0)+x.v;o.t+=x.v;o.n[x.d]=1;if(x.ha)o.ha=x.ha;if(!d0||x.d<d0)d0=x.d;if(!d1||x.d>d1)d1=x.d;});
+ var ks=Object.keys(g).sort(function(a,b){var A=g[a],B=g[b];return (SISORD.indexOf(A.s)-SISORD.indexOf(B.s))||(A.tl<B.tl?-1:1);}),nd=d0?dias(d0,d1)+1:0,T=0;ks.forEach(function(k){T+=g[k].t;});
+ var h=kpiRow([['Talhões irrigados',String(ks.length),'em '+ano],['Volume dos talhões',m3k(T),d0?fd(d0)+' a '+fd(d1):''],['Período com apontamentos',nd?nf(nd)+' dia'+(nd>1?'s':''):'—','base do m³/ha/dia']]);
+ if(!ks.length)return {html:h+'<div class="card empty">Sem apontamentos por talhão em '+ano+'. O histórico das planilhas não tem talhão: este relatório começa com os apontamentos do app.</div>',tab:{nome:'Por talhao',rows:[['Sem dados']]}};
+ var cu={};ks.forEach(function(k){var o=g[k],c=talCult(o.s,o.tl)||'Sem cultura',z=cu[c]||(cu[c]={v:0,ha:0,n:0});z.v+=o.t;z.ha+=o.ha||0;z.n++;});
+ h+='<div class="card"><h3>Por cultura<small>m³/ha/dia no período com apontamentos ('+nf(nd)+' dias)</small></h3><div class="tw"><table class="t irt"><thead><tr><th>Cultura</th><th class="n">Talhões</th><th class="n">Área (ha)</th><th class="n">Volume (m³)</th><th class="n">m³/ha/dia</th></tr></thead><tbody>'+Object.keys(cu).sort().map(function(c){var z=cu[c];return '<tr><td>'+esc(c)+'</td><td class="n">'+z.n+'</td><td class="n">'+nf(z.ha,2)+'</td><td class="n v-agua">'+nf(Math.round(z.v))+'</td><td class="n">'+(z.ha&&nd?nf(z.v/z.ha/nd,1):'—')+'</td></tr>';}).join('')+'</tbody></table></div></div>';
+ var rows=[['Sistema','Talhão','Cultura','Área (ha)'].concat(MESES).concat(['Total (m³)','Dias irrigados','m³/ha/dia'])];
+ ks.forEach(function(k){var o=g[k],a=[sisNome(o.s),o.tl,talCult(o.s,o.tl),o.ha||null];for(var m=1;m<=12;m++)a.push(o.m[m]||null);a.push(o.t);a.push(Object.keys(o.n).length);a.push(o.ha&&nd?o.t/o.ha/nd:null);rows.push(a);});
+ h+='<div class="card"><h3>Volume por talhão · '+ano+'<small>'+(unAtual()!=='lim'?'Jaguaruana: divisão '+(jagModo()==='area'?'pela área × horas':'pela vazão projetada × horas')+' · ':'')+'m³/ha/dia = total ÷ área ÷ '+nf(nd)+' dias</small></h3><div class="tw"><table class="t irt"><thead><tr>'+rows[0].map(function(c,i){return '<th'+(i>2?' class="n"':'')+'>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>'+rows.slice(1).map(function(r){return '<tr>'+r.map(function(c,i){return i<3?'<td>'+esc(c)+'</td>':i===3?'<td class="n">'+(c==null?'<span class="crit">sem área</span>':nf(c,2))+'</td>':i===18?'<td class="n">'+(c==null?'—':nf(c,1))+'</td>':i===17?'<td class="n">'+nf(c)+'</td>':'<td class="n'+(i===16?' irtot v-agua':'')+'">'+(c?nf(Math.round(c)):'—')+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div></div>';
+ return {html:h,tab:{nome:'Por talhao',rows:rows}};}
+
+// ----- Excel (Jaguaruana) -----
+function xlsxJagSheets(){var f=irFiltro(),mod=jagModo(),it=irrItens().filter(function(x){return x.u==='jag'&&x.d>=f.de&&x.d<=f.ate&&(!f.s||x.s===f.s);});
+ var r1=[{b:1,c:['Data','Semana','Unidade','Casa de bomba','Projeto','Programação (hora inicial–final e talhões)','Horas','Hidrômetro inicial','Hidrômetro final','Consumo (m3)','Base do consumo','Previsto vazão × horas (m3)','Diferença hidrômetro × previsto','Lançado por','Observação']}];
+ var r2=[{b:1,c:['Data','Projeto','Casa de bomba','Talhão','Cultura','Área (ha)','Vazão projetada (m3/h)','Horas','Previsto (m3)','Volume pela vazão × horas (m3)','Volume pela área × horas (m3)','Volume usado nos relatórios (m3)','m3/ha']}];
+ it.forEach(function(x){r1.push([fd(x.d),isoSem(x.d).w,'Jaguaruana',sisCb(x.s),sisNome(x.s),jagLinhasTxt(x),Math.round(jagHorasTot(x)*100)/100,x.hi!=null?x.hi:null,x.hf!=null?x.hf:null,x.x?null:x.c,x.x?'A CORRIGIR':baseTxt(x),x.cl!=null?x.cl:null,x.ch!=null&&x.cl?Math.round((x.ch/x.cl-1)*1000)/1000:null,x.resp||'',x.obs||'']);
+  jagDist(x,mod).forEach(function(t){r2.push([fd(x.d),sisNome(x.s),sisCb(x.s),t.tl,talCult(x.s,t.tl),t.ha,t.q!=null?Math.round(t.q*100)/100:null,Math.round(t.h*100)/100,Math.round(t.prev*100)/100,t.vq!=null?Math.round(t.vq*100)/100:null,t.va!=null?Math.round(t.va*100)/100:null,t.v!=null?Math.round(t.v*100)/100:null,t.v!=null&&t.ha?Math.round(t.v/t.ha*100)/100:null]);});});
+ return [{name:'Jaguaruana',rows:r1,widths:[12,8,12,12,26,48,8,14,14,13,24,16,14,18,30]},{name:'Jaguaruana talhões',rows:r2,widths:[12,26,12,10,12,10,14,8,12,16,16,16,10]}];}
+
+// ----- cadastro (Configurações) -----
+function cardJag(){var J=JAGM(),ps=J.proj||[],ed=S.canEdit&&!S.ro;
+ var avisos=0;ps.forEach(function(p){(p.tal||[]).forEach(function(t){if(!t.ha||!t.q)avisos++;});});
+ var h='<div class="card" id="cardJag"><h3>Jaguaruana · projetos e talhões<small>'+ps.length+' projetos · '+ps.reduce(function(a,p){return a+(p.tal||[]).length;},0)+' talhões'+(avisos?' · '+avisos+' sem área ou vazão':'')+'</small></h3>';
+ h+='<div class="fg" style="max-width:640px"><label class="fl">Divisão do volume na irrigação conjugada<select id="jagDiv"'+(ed?'':' disabled')+'><option value="vazao"'+(jagModo()==='vazao'?' selected':'')+'>Pela vazão projetada × horas</option><option value="area"'+(jagModo()==='area'?' selected':'')+'>Pela área × horas</option></select><small>Vale para relatórios e Excel. A tela de lançamento e os apontamentos mostram as duas contas lado a lado.</small></label></div>';
+ h+='<div class="tw" style="margin-top:10px"><table class="t"><thead><tr><th>Projeto</th><th>CB</th><th>Coluna do histórico</th><th class="n">Talhões</th><th class="n">Área (ha)</th><th class="n">Vazão (m³/h)</th><th>Cultura</th><th></th></tr></thead><tbody>'+ps.map(function(p){var ha=0,q=0,bad=0;(p.tal||[]).forEach(function(t){ha+=+t.ha||0;q+=+t.q||0;if(!t.ha||!t.q)bad++;});
+  return '<tr'+(p.ativo===false?' class="cfcan"':'')+'><td><b>'+esc(p.n)+'</b>'+(p.ativo===false?' <span class="pill mut np">Inativo</span>':'')+(p.obs?'<div class="crumb">'+esc(p.obs)+'</div>':'')+'</td><td>'+esc(p.cb)+'</td><td class="crumb">'+esc(p.col||'—')+'</td><td class="n">'+(p.tal||[]).length+(bad?' <span class="pill warn np">'+bad+' sem área/vazão</span>':'')+'</td><td class="n">'+(ha?nf(ha,2):'—')+'</td><td class="n">'+(q?nf(q,1):'—')+'</td><td>'+esc(p.cult||'')+'</td><td>'+(ed?'<button class="lk" data-act="jagEdit" data-id="'+esc(p.k)+'">Editar</button>':'')+'</td></tr>';}).join('')+'</tbody></table></div>';
+ h+=(ed?'<div class="acts" style="margin-top:10px"><button class="b2" data-act="jagNovo">'+ic('pl')+'Novo projeto</button></div>':'')+'<p class="note">Cadastro importado da planilha de manejo de 06/11/2026; corrija aqui o que não bater. Cada lançamento guarda a vazão e a área do dia, então uma correção aqui não muda o que já foi lançado. Histórico da planilha de volume até '+fd(J.histAte||'')+'.</p></div>';
+ return h;}
+function jagSalvaCad(J,msg){return put('cfg','jaguaruana',J).then(function(){toast(msg||'Cadastro de Jaguaruana salvo.');}).catch(function(e){toast(e&&e.code==='invalid_argument'?'Só o dono ou um editor pode mudar o cadastro.':errMsg(e),'crit');throw e;});}
+function jagCopia(){return JSON.parse(JSON.stringify(JAGM()));}
+function dlgJag(k){var J=jagCopia(),novo=!k,p=novo?{k:'',n:'',cb:'CBJ',col:'',fh:1,cult:'',ativo:true,tal:[],obs:''}:J.proj.filter(function(x){return x.k===k;})[0];if(!p)return;
+ var T=p.tal.map(function(t){return Object.assign({},t);});
+ function linha(t,i){return '<tr data-jti="'+i+'"><td><input data-jt="t" value="'+esc(t.t||'')+'" style="width:92px" aria-label="Talhão"></td><td><input data-jt="v" value="'+esc(t.v||'')+'" style="width:86px" aria-label="Válvulas"></td><td><input data-jt="ha" inputmode="decimal" value="'+esc(t.ha!=null?String(t.ha).replace('.',','):'')+'" style="width:70px" aria-label="Área"></td><td><input data-jt="qha" inputmode="decimal" value="'+esc(t.qha!=null?String(t.qha).replace('.',','):'')+'" style="width:64px" aria-label="Vazão por hectare"></td><td><input data-jt="q" inputmode="decimal" value="'+esc(t.q!=null?String(Math.round(t.q*1000)/1000).replace('.',','):'')+'" style="width:78px" aria-label="Vazão do talhão"></td><td><input data-jt="cult" value="'+esc(t.cult||'')+'" style="width:84px" aria-label="Cultura"></td><td><input type="date" data-jt="pl" value="'+esc(t.pl||'')+'" aria-label="Plantio"></td><td><button class="x" data-jtdel="'+i+'" aria-label="Remover talhão">✕</button></td></tr>';}
+ function corpo(){return '<div class="fg"><label class="fl">Nome do projeto<input id="jgN" value="'+esc(p.n)+'" maxlength="60"></label><label class="fl">Casa de bomba<input id="jgCb" value="'+esc(p.cb)+'" maxlength="12"></label><label class="fl">Cultura principal<input id="jgCu" value="'+esc(p.cult||'')+'" maxlength="30"></label><label class="fl">Fator do hidrômetro<input id="jgFh" inputmode="decimal" value="'+esc(String(p.fh||1).replace('.',','))+'"><small>m³ por unidade lida</small></label><label class="fl">Situação<select id="jgAt"><option value="1"'+(p.ativo!==false?' selected':'')+'>Em operação</option><option value="0"'+(p.ativo===false?' selected':'')+'>Inativo</option></select></label></div><label class="fl">Observação<input id="jgOb" value="'+esc(p.obs||'')+'" maxlength="200"></label>'+
+  '<div class="tw" style="margin-top:10px"><table class="t irl jgt"><thead><tr><th>Talhão</th><th>Válvulas</th><th>Área (ha)</th><th>m³/ha/h</th><th>Vazão (m³/h)</th><th>Cultura</th><th>Plantio</th><th></th></tr></thead><tbody id="jgTb">'+T.map(linha).join('')+'</tbody></table></div><div class="acts" style="margin-top:8px"><button class="b2" id="jgAdd" type="button">'+ic('pl')+'Talhão</button></div><p class="note">Vazão do talhão em branco = área × m³/ha/h. Os nomes dos talhões aparecem como botões na tela de lançamento.</p><p class="note" id="jgInfo"></p>';}
+ function lerTab(){var rs=document.querySelectorAll('#jgTb tr[data-jti]'),o=[];rs.forEach(function(tr){var g=function(c){var e=tr.querySelector('[data-jt="'+c+'"]');return e?e.value:'';};o.push({t:talNormJ(g('t')),v:g('v').trim(),ha:num(g('ha')),qha:num(g('qha')),q:num(g('q')),cult:g('cult').trim(),pl:g('pl')});});return o;}
+ modal(novo?'Novo projeto · Jaguaruana':'Editar projeto · '+esc(p.n),corpo(),'<button class="b2" data-close="1">Cancelar</button><button class="b1" id="jgOk">Salvar</button>');
+ function liga(){$('jgAdd').onclick=function(){T=lerTab();T.push({t:'',v:'',ha:null,qha:null,q:null,cult:$('jgCu').value||'',pl:''});$('jgTb').innerHTML=T.map(linha).join('');liga2();};liga2();}
+ function liga2(){document.querySelectorAll('#jgTb [data-jtdel]').forEach(function(b){b.onclick=function(){T=lerTab();T.splice(+b.getAttribute('data-jtdel'),1);$('jgTb').innerHTML=T.map(linha).join('');liga2();};});}
+ liga();
+ $('jgOk').onclick=function(){var inf=$('jgInfo'),tal=lerTab().filter(function(t){return t.t;}),nm=String($('jgN').value||'').trim();
+  if(!nm){inf.className='note crit';inf.textContent='Informe o nome do projeto.';return;}
+  var vis={},rep=[];tal.forEach(function(t){if(vis[t.t])rep.push(t.t);vis[t.t]=1;if(t.q==null&&t.ha!=null&&t.qha!=null)t.q=Math.round(t.ha*t.qha*1000)/1000;});
+  if(rep.length){inf.className='note crit';inf.textContent='Talhão repetido: '+rep.join(', ')+'.';return;}
+  var o=Object.assign({},p,{n:nm,cb:String($('jgCb').value||'').trim().toUpperCase()||'CBJ',cult:String($('jgCu').value||'').trim(),fh:num($('jgFh').value)||1,ativo:$('jgAt').value==='1',obs:String($('jgOb').value||'').trim(),tal:tal});
+  if(novo){var n=1;while(J.proj.some(function(x){return x.k==='JX'+n;}))n++;o.k='JX'+n;J.proj.push(o);}else J.proj=J.proj.map(function(x){return x.k===p.k?o:x;});
+  this.disabled=true;jagSalvaCad(J,novo?'Projeto criado.':'Projeto salvo.').then(closeModal,function(){$('jgOk').disabled=false;});};}
+function talNormJ(s){s=String(s||'').trim().toUpperCase().replace(/\s+/g,'');var m=s.match(/^([A-Z]{2})-?(\d{1,2})(\(\d\))?$/);return m?m[1]+'-'+(m[2].length<2?'0'+m[2]:m[2])+(m[3]||''):s;}
 
 // ---------- horímetros: atualização semanal ----------
 // Enquanto não há integração com a plataforma dos pivôs, um analista atualiza todos os horímetros uma vez por semana.
@@ -1553,6 +1776,7 @@ function stPivo(p){var k='P|'+p.id;if(STC[k])return STC[k];var n={ok:0,warn:0,cr
  CTM().forEach(function(t){var r=stTarefa(p,t);n[r.st]++;ls.push(r);if(SORD[r.st]>SORD[w])w=r.st;});
  var o={st:w,txt:w==='mut'?'Sem registro':STXT[w],n:n,lista:ls,tot:ls.length};return STC[k]=o;}
 function stPill2(st,txt){return '<span class="pill '+st+'">'+esc(txt||STXT[st])+'</span>';}
+function bnt(v){v=String(v);return /[A-Za-zÀ-ú]{3}/.test(v.replace(/m³|mi|dia|dias|h\b/g,''))&&v.length>11?' bnt':'';}
 function vivo(l,v){l=String(l);var n=parseFloat(String(v).replace(/\./g,'').replace(',','.'));if(/Consumo|Total|Média mensal|m³|Lâmina|lâmina/.test(l)||/m³/.test(String(v)))return ' v-agua';if(/Horímetro|Horas/.test(l))return ' v-hora';if(/Gasto|Custo/.test(l))return ' v-custo';if(/Vencidas|Para conferir|A trocar/.test(l)&&n>0)return ' v-alerta';if(/Próximas/.test(l)&&n>0)return ' v-hora';return '';}
 function brl(v){return v==null||!isFinite(v)?'—':'R$ '+nf(v,2);}
 function gastoDe(pid,desde){return ocsDe(pid).filter(function(o){return !desde||o.data>=desde;}).reduce(function(s,o){return s+(+o.custo||0);},0);}

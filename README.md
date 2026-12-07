@@ -2,7 +2,7 @@
 
 App para gestão de pivôs centrais: mapa das áreas com a situação da manutenção, controle de horímetro, irrigação aplicada (consumo de água), cartilha de manutenção preventiva, checklist de inspeção diária e avaliação de uniformidade de irrigação (CUC e CUD), feitos no celular, no campo.
 
-**Versão 0.7.7 · paleta Âmbar** (0.1.0 aprovada em 23/11/2026; 0.2.0 com ajustes em 24/11/2026; 0.3.0 em 25/11/2026; 0.3.1 a 0.5.1 em 26/11/2026; 0.5.2 em 27/11/2026; 0.6.0 em 30/11/2026; 0.6.1 em 01/12/2026; 0.6.2 em 01/12/2026; 0.7.0 em 01/12/2026; 0.7.2 em 01/12/2026; 0.7.3 substituída; 0.7.4 e 0.7.5 em 01/12/2026; 0.7.6 em 01/12/2026; 0.7.7 em 01/12/2026).
+**Versão 0.8.1 · seletores mais discretos** (0.1.0 aprovada em 23/11/2026; 0.2.0 com ajustes em 24/11/2026; 0.3.0 em 25/11/2026; 0.3.1 a 0.5.1 em 26/11/2026; 0.5.2 em 27/11/2026; 0.6.0 em 30/11/2026; 0.6.1 em 01/12/2026; 0.6.2 em 01/12/2026; 0.7.0 em 01/12/2026; 0.7.2 em 01/12/2026; 0.7.3 substituída; 0.7.4 e 0.7.5 em 01/12/2026; 0.7.6 em 01/12/2026; 0.7.7 em 01/12/2026; 0.8.0 em 07/12/2026, exceto o item 111; 0.8.1 em 07/12/2026).
 
 ## O que o app faz
 
@@ -26,7 +26,9 @@ App para gestão de pivôs centrais: mapa das áreas com a situação da manuten
   - também busca pela saída contando do centro ou pelo nº do aspersor na carta;
   - saídas tampadas (bujão), desenho do pivô com as torres e os bocais na cor, lista completa e quantidade de cada bocal;
   - dono e editores podem corrigir uma saída quando o campo for diferente da carta (a carta original fica guardada);
-  - dados das cartas Senninger dos pivôs 01 a 06 (`dados/aspersores.json`), conferidos com a lista de materiais e a folha de instalação de cada carta. Pivôs 09 e 10 com as cartas SB-ARS-152-26 e SB-ARS-151-26 (Hunter, 27/11/2026).
+  - dados das cartas Senninger dos pivôs 01 a 06 (`dados/aspersores.json
+dados/jaguaruana.json        cadastro de Jaguaruana (projetos, casas de bomba e talhões)
+dados/irrigacao-historico-jaguaruana.json  histórico de volume de Jaguaruana (2023 a 22/11/2026)`), conferidos com a lista de materiais e a folha de instalação de cada carta. Pivôs 09 e 10 com as cartas SB-ARS-152-26 e SB-ARS-151-26 (Hunter, 27/11/2026).
   - **Conferência de bocais**: o operador percorre o pivô vão por vão e marca OK ou Diferente (bocal que estava ou sem bocal) em cada saída; pode ser feita em partes; o resultado traz a lista "Falta trocar" (só o que ainda não foi trocado, por vão e saída do vão), a folha de troca em PDF, o texto para WhatsApp, as diferenças, PDF e Excel. O quadro "Trocas pendentes" mostra todos os pivôs, e o "Histórico de conferências" guarda todas as conferências (com filtro, gráfico de evolução por pivô e Excel). Só o dono pode excluir uma conferência; as abertas por engano são canceladas e continuam no histórico.
 - **Irrigação aplicada** (aba Irrigação):
   - **Lançar**, no escritório: cola as mensagens do grupo do WhatsApp ("Informação irrigação pivô…") e o app monta as linhas (turno, pivô, talhão, sentido, lâmina, hidrômetro, data); também dá para lançar direto na tabela. Linha com problema fica em vermelho e não é salva;
@@ -100,6 +102,8 @@ docs/aprovacao-v0.7.0.html página de aprovação das paletas e notificações
 docs/aprovacao-v0.7.1.html página de aprovação da paleta Terra e cerrado e das opções sem azul
 docs/aprovacao-v0.7.2.html página de aprovação das paletas em verde, roxo e vermelho
 docs/aprovacao-v0.7.3.html página de aprovação da paleta Oliva e cana
+docs/aprovacao-v0.8.0.html página de aprovação da unidade Jaguaruana
+docs/aprovacao-v0.8.1.html página de aprovação dos seletores mais discretos
 docs/aprovacao-v0.7.4.html página de aprovação da paleta Esmeralda
 docs/padrao-pagina-aprovacao.md  padrão das páginas de aprovação
 tools/build.py             gera index.html (ou dist/ para publicar no Claude)
@@ -111,6 +115,7 @@ tools/testes/t_cartilha.js  teste da Cartilha de manutenção (situação, regis
 tools/testes/t_horimetros.js teste da atualização semanal dos horímetros
 tools/testes/t_conferencia.js teste da conferência de bocais
 tools/testes/t_notificacoes.js teste do sino de notificações, dos ícones de tema e das paletas
+tools/testes/t_jaguaruana.js teste da unidade Jaguaruana (lançamento conjugado, divisão, relatórios e cadastro)
 tools/testes/t_irrigacao.js teste da irrigação aplicada (histórico contra a TDin, WhatsApp, relatórios)
 ```
 
