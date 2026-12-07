@@ -4,6 +4,9 @@ const path = require('path');
 const fs = require('fs');
 const { chromium } = require('playwright');
 
+// abre uma aba pelo menu; no celular, as que não estão na barra ficam em "Mais"
+async function vai(pg, v) { const b = pg.locator('.rail > [data-go="' + v + '"]'); if (await b.isVisible()) return b.click(); await pg.click('.rail .mais'); await pg.waitForTimeout(60); return pg.click('.msheet [data-go="' + v + '"]'); }
+
 const APP = 'file://' + path.resolve(__dirname, '../../index.html');
 const SAIDA = path.resolve(__dirname, 'saida');
 let falhas = 0;
@@ -23,7 +26,7 @@ function br(iso) { const p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[
   const msg = async () => (await pg.textContent('#hbMsg')) || '';
 
   // Quadro Horímetros sem leituras
-  await pg.click('.rail [data-go="pivos"]'); await pg.waitForTimeout(100);
+  await vai(pg, 'pivos'); await pg.waitForTimeout(100);
   confere('aba Pivôs tem o quadro Horímetros', !!(await pg.$('#cardHor')) && (await pg.textContent('#cardHor h3')).includes('nenhuma leitura ainda'));
   confere('pivô sem leitura aparece "sem leitura" em amarelo', (await linha('p01')).includes('sem leitura') && (await pg.getAttribute('#cardHor tr[data-hor="p01"]', 'class')) === 'hdes');
 
@@ -85,16 +88,16 @@ function br(iso) { const p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[
   await pg.click('[data-sel="p04"]'); await pg.waitForTimeout(100);
   const hist = await pg.textContent('#main');
   confere('histórico de leituras mostra "Lançado por"', hist.includes('Lançado por') && hist.includes('Carlos (analista)'));
-  await pg.click('.rail [data-go="ct"]'); await pg.click('[data-tp="p04"]'); await pg.waitForTimeout(100);
+  await vai(pg, 'ct'); await pg.click('[data-tp="p04"]'); await pg.waitForTimeout(100);
   confere('Cartilha mostra a data da atualização', (await pg.textContent('#main')).includes('atualizado em ' + br(dia(0)) + ' (hoje)'));
-  await pg.click('.rail [data-go="mapa"]'); await pg.click('[data-area="1"]');
+  await vai(pg, 'mapa'); await pg.click('[data-area="1"]');
   await pg.evaluate(() => { document.querySelector('#ovl text[data-p="p04"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); }); await pg.waitForTimeout(100);
   const dm = dia(0).slice(8, 10) + '/' + dia(0).slice(5, 7);
   confere('painel do mapa mostra a data junto do horímetro', (await pg.textContent('.side')).includes('1.120horímetro · ' + dm), (await pg.textContent('.side')).slice(0, 200));
 
   // Configuração do destaque
-  await pg.click('.rail [data-go="cfg"]'); await pg.fill('#cHor', '14'); await pg.click('[data-act="saveCfg"]'); await pg.waitForTimeout(150);
-  await pg.click('.rail [data-go="pivos"]'); await pg.waitForTimeout(100);
+  await vai(pg, 'cfg'); await pg.fill('#cHor', '14'); await pg.click('[data-act="saveCfg"]'); await pg.waitForTimeout(150);
+  await vai(pg, 'pivos'); await pg.waitForTimeout(100);
   confere('com 14 dias, a leitura de 10 dias não fica amarela', (await linha('p10')).includes('há 10 dias') && !(await pg.getAttribute('#cardHor tr[data-hor="p10"]', 'class')) && (await pg.textContent('#cardHor .note')).includes('mais de 14 dias'));
 
   confere('sem erros de script na página', erros.length === 0, erros.join(' | '));

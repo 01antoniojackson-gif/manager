@@ -4,6 +4,9 @@ const path = require('path');
 const fs = require('fs');
 const { chromium } = require('playwright');
 
+// abre uma aba pelo menu; no celular, as que não estão na barra ficam em "Mais"
+async function vai(pg, v) { const b = pg.locator('.rail > [data-go="' + v + '"]'); if (await b.isVisible()) return b.click(); await pg.click('.rail .mais'); await pg.waitForTimeout(60); return pg.click('.msheet [data-go="' + v + '"]'); }
+
 const APP = 'file://' + path.resolve(__dirname, '../../index.html');
 const SAIDA = path.resolve(__dirname, 'saida');
 const FOTO = path.resolve(__dirname, '../../assets/mapa-area-ru.jpg');
@@ -22,7 +25,7 @@ function confere(nome, ok, extra) { console.log((ok ? 'OK    ' : 'FALHOU ') + no
   const resp = async (id, v) => { await pg.click(`[data-kr="${id}|${v}"]`); await pg.waitForTimeout(30); };
 
   // Abre a inspeção pelo menu Checklist
-  await pg.click('[data-go="ck"]'); await pg.click('[data-cp="p04"]'); await pg.click('[data-act="novoCk"]');
+  await vai(pg, 'ck'); await pg.click('[data-cp="p04"]'); await pg.click('[data-act="novoCk"]');
   await pg.waitForSelector('#kP');
   confere('modelo padrão tem 14 itens em 4 seções', (await pg.textContent('.wbody')).includes('14 itens em 4 seções'));
   await pg.evaluate(() => { const D = window.__im.D; D.leituras.l1 = { pivo: 'p04', data: '2026-11-01', h: 2900, prev: true }; window.__im.derive(); });
@@ -92,12 +95,12 @@ function confere(nome, ok, extra) { console.log((ok ? 'OK    ' : 'FALHOU ') + no
   confere('pendência resolvida', (await pg.evaluate(() => Object.values(window.__im.D.pendencias).filter(p => p.status === 'resolvida').length)) === 1);
 
   // Mapa com o aviso de inapto
-  await pg.click('[data-go="mapa"]'); await pg.waitForTimeout(200);
+  await vai(pg, 'mapa'); await pg.waitForTimeout(200);
   confere('mapa marca o pivô inapto', (await pg.textContent('#ovl')).includes('INAPTO'));
   await pg.screenshot({ path: path.join(SAIDA, 'ck_mapa.png') });
 
   // Exportações
-  await pg.click('[data-go="ck"]'); await pg.waitForTimeout(150);
+  await vai(pg, 'ck'); await pg.waitForTimeout(150);
   const [d1] = await Promise.all([pg.waitForEvent('download'), pg.click('[data-act="ckPdf"]')]);
   const pdf = path.join(SAIDA, 'inspecao.pdf'); await d1.saveAs(pdf);
   confere('PDF da inspeção', fs.readFileSync(pdf).slice(0, 5).toString() === '%PDF-');
@@ -118,7 +121,7 @@ function confere(nome, ok, extra) { console.log((ok ? 'OK    ' : 'FALHOU ') + no
   await pg.click('[data-kx="1"]');
 
   // Editor do modelo
-  await pg.click('[data-go="cfg"]'); await pg.click('[data-act="ckAdd"]'); await pg.waitForTimeout(150);
+  await vai(pg, 'cfg'); await pg.click('[data-act="ckAdd"]'); await pg.waitForTimeout(150);
   const last = await pg.$$('input[data-ce$="|t"]'); await last[last.length - 1].fill('Verificar nível de água do reservatório');
   await pg.click('[data-act="ckSave"]'); await pg.waitForTimeout(200);
   confere('modelo salvo com 15 itens', (await pg.evaluate(() => window.__im.D.cfg.checklist.itens.length)) === 15);

@@ -18,15 +18,36 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 svg{display:block}
 .i{width:18px;height:18px;flex:none}
-.shell{display:grid;grid-template-columns:86px minmax(0,1fr);min-height:100vh}
-.rail{position:sticky;top:0;height:100vh;background:var(--rail);color:var(--railtx);display:flex;flex-direction:column;gap:4px;padding:14px 6px calc(14px + env(safe-area-inset-bottom,0px))}
-.rail .brand{display:grid;place-items:center;margin-bottom:10px;color:var(--ac)}
-.rail .brand svg{width:28px;height:28px}
-.rail button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;padding:8px 2px;border-radius:9px;opacity:.85;text-align:center;background:none;border:0;color:inherit;min-height:52px;justify-content:center}
-.rail button svg{width:21px;height:21px}
-.rail button.on{opacity:1;background:var(--railon);font-weight:700}
-.rail button[disabled]{opacity:.38;cursor:not-allowed}
-.rail .sp{flex:1}.rail .sh{display:none}
+.shell{display:grid;grid-template-columns:262px minmax(0,1fr);min-height:100vh}
+@media (max-width:1100px) and (min-width:761px){.shell{grid-template-columns:246px minmax(0,1fr)}.rail .fzc{grid-template-columns:minmax(0,1fr) auto;padding:6px 10px 6px 12px}.rail .fzc svg{display:none}.fzw .pmen button{padding:4px 8px;gap:8px}.fzw .pmen b{font-size:13px}.shell .rail>button{font-size:13.5px;gap:9px;padding:0 9px}}
+.rail{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--rail);color:var(--railtx);display:flex;flex-direction:column;gap:2px;padding:16px 12px calc(14px + env(safe-area-inset-bottom,0px));border-right:1px solid var(--ln)}
+.rail .brand{display:flex;align-items:center;gap:10px;padding:4px 10px 18px;color:var(--ac)}
+.rail .brand svg{width:28px;height:28px;flex:none}.rail .bnm{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--railtx)}
+.rail>button{display:flex;flex-direction:row;align-items:center;gap:12px;font-size:14px;padding:0 12px;border-radius:10px;text-align:left;background:none;border:0;color:inherit;min-height:44px;opacity:.82;width:100%}
+.rail>button svg{width:20px;height:20px;flex:none}
+.rail>button:hover:not([disabled]):not(.on){opacity:1;background:color-mix(in srgb,var(--railtx) 7%,transparent)}
+.rail>button.on{opacity:1;background:var(--ac);color:var(--onac);font-weight:600;box-shadow:0 4px 14px color-mix(in srgb,var(--ac) 30%,transparent)}
+.rail>button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.rail>button[disabled]{opacity:.38;cursor:not-allowed}
+.rail .sp{flex:1;min-height:12px}.rail .sh{display:none}.rail>button.mais,.msheet{display:none}
+.rail>button .lg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.xia .xiah{display:flex;gap:14px;align-items:center;margin-bottom:12px}.xia .xiah svg{width:40px;height:40px;color:var(--ac);flex:none}.xia h2{margin:0;font-size:20px}.xia h3{margin:8px 0 4px;font-size:15px}.xia p{margin:0;color:var(--tx2);line-height:1.5}
+.rlsis .hbr2{grid-template-columns:minmax(64px,150px) minmax(0,1fr) 110px;gap:10px}@media (max-width:760px){.rlsis .hbr2{grid-template-columns:84px minmax(0,1fr) 92px;gap:8px}}
+.xgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:1100px){.xgrid{grid-template-columns:minmax(0,1fr)}}
+.xhd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start;margin-bottom:8px}.xhd h3{margin:0}.xcnt{display:flex;gap:6px;flex-wrap:wrap}
+.xlist{display:grid;gap:2px;margin:6px 0 12px}.xit{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--ln)}.xit:last-child{border-bottom:0}
+.xit .ntx b{display:block;font-size:14px;line-height:1.3}.xit .ntx small{display:block;font-size:12.5px;color:var(--tx2);margin-top:2px;line-height:1.35}.xit .b2{min-height:36px;padding:0 12px}
+.xana{border-top:1px solid var(--ln);padding-top:12px}.xana .b1{display:inline-flex;align-items:center;gap:8px}.xana .b1 svg{width:18px;height:18px}
+.xia-txt{background:var(--sf2);border-radius:10px;padding:10px 14px;margin-bottom:8px;line-height:1.5;font-size:14.5px}.xia-txt p{margin:6px 0}.xia-txt ul{margin:6px 0;padding-left:20px}.xia-txt li{margin:3px 0}
+.xchat{display:flex;flex-direction:column;gap:10px}.xchat h3{margin:0}
+.xmsgs{display:flex;flex-direction:column;gap:8px;max-height:440px;min-height:160px;overflow-y:auto;padding:2px}
+.xm{max-width:92%;border-radius:12px;padding:9px 13px;font-size:14.5px;line-height:1.5}.xm p{margin:4px 0}.xm ul{margin:4px 0;padding-left:20px}
+.xm.xu{align-self:flex-end;background:var(--ac);color:var(--onac);white-space:pre-wrap}.xm.xa{align-self:flex-start;background:var(--sf2)}
+.xvazio{display:grid;place-items:center;text-align:center;gap:6px;color:var(--tx2);padding:18px 10px}.xvazio svg{width:30px;height:30px;color:var(--ac)}.xvazio p{margin:0;max-width:34ch}
+.xsug{display:flex;flex-wrap:wrap;gap:6px}.xsug .chip{border:1px solid var(--ln);background:none;color:var(--tx);border-radius:99px;padding:7px 12px;min-height:36px;font:inherit;font-size:13px;text-align:left}.xsug .chip:hover:not([disabled]){border-color:var(--ac)}.xsug .chip[disabled]{opacity:.5}
+.xform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.xform textarea{width:100%;resize:vertical;min-height:48px;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--sf2);color:var(--tx)}.xform .b1{min-height:48px}
+.rlat{list-style:none;margin:0;padding:0;display:grid;gap:8px}.rlat li{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .main{min-width:0;padding:16px max(16px,env(safe-area-inset-right,0px)) 40px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start}
 .top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 .top h1{margin:0;font-size:22px;line-height:1.2}
@@ -94,6 +115,7 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}
 .pv button{border:1px solid var(--ln);border-radius:999px;padding:0 13px;min-height:36px;font-weight:600;font-size:12.5px;background:var(--sf);color:var(--tx2)}
 .pv button.on{background:var(--ac);color:var(--onac);border-color:var(--ac)}
 .k5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.k5>.card{container-type:inline-size}.k5>.card .bn{font-size:min(36px,15.5cqi)}.k5>.card .bn.bnt{font-size:min(19px,10cqi)}
 .bn{font:600 36px/1.05 var(--n);margin:2px 0 6px;font-variant-numeric:tabular-nums}
 .k8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px}
 .bn2{font:600 23px/1.1 var(--n)}
@@ -198,12 +220,16 @@ details.card[open] summary{margin-bottom:10px}
 @media (max-width:1100px){.mapg{grid-template-columns:minmax(0,1fr)}.side{position:static}.k5{grid-template-columns:repeat(3,minmax(0,1fr))}.g2,.g21{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){
  .shell{grid-template-columns:minmax(0,1fr)}
- .rail{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;z-index:10;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));overflow-x:auto}
- .rail .brand,.rail .sp,.rail button[disabled]{display:none}
+ .rail{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;z-index:10;gap:2px;padding:5px 5px calc(5px + env(safe-area-inset-bottom,0px));overflow-x:auto;border-right:0;border-top:1px solid var(--ln)}
+ .rail .brand,.rail .sp,.rail .fzr,.rail>button[disabled],.rail>button.mx{display:none}
+ .rail>button.mais{display:flex}.rail>[data-go=irr]{order:1}.rail>[data-go=mapa]{order:2}.rail>[data-go=pivos]{order:3}.rail>[data-go=xia]{order:4}.rail>[data-go=rel]{order:5}.rail>.mais{order:6}
+ .msheet{position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--sf);color:var(--tx);border:1px solid var(--ln);border-radius:14px;box-shadow:0 -10px 32px var(--sh);padding:6px;display:grid;gap:2px}
+ .msheet button{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--tx);font:600 15px/1.2 inherit;text-align:left}.msheet button svg{width:20px;height:20px;color:var(--tx2)}.msheet button.on{background:var(--ac);color:var(--onac)}.msheet button.on svg{color:var(--onac)}
+
  .irf{grid-template-columns:1fr 1fr!important}.hbr2{grid-template-columns:96px 1fr 92px;font-size:12.5px}
  #main .seg{max-width:100%;min-width:0;flex:0 1 auto;overflow-x:auto;scrollbar-width:none}#main .seg button{white-space:nowrap;flex:0 0 auto}
  #cardHor .hp{display:none}#cardHor .hq .pill{margin-left:4px}
- .rail button{flex:1 1 0;min-width:44px;font-size:10px;padding:8px 0}.rail button[disabled]{display:none}.rail .lg{display:none}.rail .sh{display:inline}
+ .rail>button{flex:1 1 0;min-width:44px;font-size:10px;padding:7px 0;flex-direction:column;gap:3px;justify-content:center;text-align:center;min-height:52px;border-radius:9px}.rail>button svg{width:20px;height:20px}.rail>button.on{box-shadow:none}.rail>button[disabled]{display:none}.rail .lg{display:none}.rail .sh{display:inline}
  .main{padding-bottom:96px}
  .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
  .k5{grid-template-columns:repeat(2,minmax(0,1fr))}.k8{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -244,13 +270,24 @@ tr.cfcan td{color:var(--tx3)}.hcf{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tops{display:flex;gap:8px;align-items:center;position:relative}
 .top{position:relative}
 .pwrap{position:relative;display:inline-flex}
+.fzr{margin:0 0 14px}.fzw{display:flex;width:100%}
+.fzc{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:48px;padding:6px 10px 6px 9px;border:1px solid color-mix(in srgb,var(--railtx) 18%,transparent);border-radius:12px;background:color-mix(in srgb,var(--railtx) 5%,transparent);color:var(--railtx);text-align:left;font:inherit}
+.fzc svg{width:18px;height:18px;color:#f5a524}.fzc b{display:block;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fzc small{display:block;font-size:11.5px;opacity:.7;line-height:1.25}.fzc .chv{font-style:normal;opacity:.7;font-size:12px}
+.fzc:hover,.fzc.on{border-color:var(--ac)}.fzc:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.fzw .pmen{left:0;right:auto;width:100%;min-width:0}
+.fzm{display:none}
+@media (max-width:760px){.fzm{display:inline-flex}.fzm .unb{min-height:40px;padding:0 10px 0 12px}.fzm .unb small{display:none}.top .fzt{display:none}.fzm .pmen{position:fixed;left:16px;right:16px;top:64px;width:auto}}
+.utabs{display:flex;gap:4px;border-bottom:1px solid var(--ln);margin:0 0 16px;overflow-x:auto;scrollbar-width:none}
+.utabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 14px;min-height:44px;color:var(--tx2);font:600 15px/1.2 var(--f,inherit)}
+.utabs button:hover{color:var(--tx)}.utabs button[aria-pressed=true]{color:var(--tx);border-bottom-color:var(--ac)}.utabs button:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+.jmap{display:grid;place-items:center;text-align:center;gap:10px;min-height:280px;border:1px dashed var(--ln);border-radius:12px;padding:24px;color:var(--tx2)}.jmap svg{width:40px;height:40px;color:var(--tx3)}
 .pmen{position:absolute;right:0;top:calc(100% + 6px);z-index:45;min-width:230px;padding:6px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;box-shadow:0 14px 32px var(--sh);display:grid;gap:2px}
 .pmen button{display:grid;grid-template-columns:20px 1fr 16px;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 10px;border:0;border-radius:8px;background:none;color:var(--tx);text-align:left;font:inherit}
 .pmen button.sem{grid-template-columns:1fr 16px}.pmen svg{width:18px;height:18px;color:var(--tx2)}
-.pmen button:hover,.pmen button:focus-visible{background:var(--sf2)}.pmen b{display:block;font-size:14px;font-weight:600}.pmen small{display:block;font-size:12px;color:var(--tx3)}
+.pmen button:hover,.pmen button:focus-visible{background:var(--sf2)}.pmen b{display:block;font-size:14px;font-weight:600;white-space:nowrap}.pmen small{display:block;font-size:12px;color:var(--tx3)}
 .pmen button[aria-checked=true] b,.pmen .pck{color:var(--ac)}.pmen .pck{font-style:normal;font-weight:700}
 .unb{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 14px;border:1px solid var(--ln);border-radius:99px;background:transparent;color:var(--tx);font:inherit}
-.unb small{font-size:12px;color:var(--tx3)}.unb b{font-size:14px;font-weight:600}.unb .chv{font-style:normal;color:var(--tx2);font-size:12px}.unb:hover,.unb.on{border-color:var(--ac)}
+.unb small{font-size:12px;color:var(--tx3)}.unb b{font-size:14px;font-weight:600;white-space:nowrap}.unb .chv{font-style:normal;color:var(--tx2);font-size:12px}.unb:hover,.unb.on{border-color:var(--ac)}
 .tbt svg{width:19px;height:19px}
 .bell{position:relative;display:inline-grid;place-items:center;width:42px;height:40px;border:1px solid var(--ln);border-radius:10px;background:var(--sf);color:var(--tx2)}.bell svg{width:20px;height:20px}.bell.on,.bell:hover{color:var(--tx);border-color:var(--ac)}
 .bdg{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--crit);color:#fff;font:700 11px/19px var(--f);text-align:center;box-shadow:0 0 0 2px var(--bg)}
@@ -293,7 +330,7 @@ tr.cfcan td{color:var(--tx3)}.hcf{grid-template-columns:repeat(3,minmax(0,1fr))}
 // ---------- constantes ----------
 var NMAX=50;
 var CFG0={diam:72,horAviso:7,fatorHid:10,avisoH:100,avisoDias:30,ventoMax:4.5,faixa:15,laminaRec:10,margem:5};
-var AREA=['','RU','JD'];
+var AREA=['','RU','JD','Jaguaruana'];
 // Só usados no modo local (fora do Claude), para a página funcionar sozinha.
 var DEF_PIVOS=[
  {id:'p01',nome:'Pivô 01',area:1,x:105,y:538,r:103,o:60,q:['RU39','RU37','RU36','RU38']},
@@ -303,7 +340,10 @@ var DEF_PIVOS=[
  {id:'p05',nome:'Pivô 05',area:2,x:825,y:283,r:82,o:45,q:['JD04','JD02','JD01','JD03']},
  {id:'p06',nome:'Pivô 06',area:2,x:857,y:138,r:63,o:45,q:['JD08','JD06','JD05','JD07']},
  {id:'p09',nome:'Pivô 09',area:1,x:773,y:203,r:115,o:35,q:['RU56','RU54','RU55','RU57']},
- {id:'p10',nome:'Pivô 10',area:1,x:610,y:96,r:80,o:123,q:['RU58','RU59']}];
+ {id:'p10',nome:'Pivô 10',area:1,x:610,y:96,r:80,o:123,q:['RU58','RU59']},
+ {id:'p07',nome:'Pivô 07',area:3,x:0,y:0,r:0,o:0,q:['PC07'],areas:{PC07:42.4},comp:367.74}];
+// Pivô 07 (Jaguaruana): entra também em quem já usava o app antes dele existir
+var PIVO07=DEF_PIVOS[DEF_PIVOS.length-1];
 
 // ---------- utilidades ----------
 function $(id){return document.getElementById(id);}
@@ -338,11 +378,12 @@ var COLS=['pivos','avaliacoes','leituras','cfg','checklists','pendencias','asper
 var D={pivos:{},avaliacoes:{},leituras:{},cfg:{},checklists:{},pendencias:{},aspersores:{},manutencoes:{},ocorrencias:{},irrigacoes:{},irr_hist:{},irr_arq:{},conferencias:{}};
 var S={mode:'loading',stale:false,ro:false,view:'mapa',sel:null,selT:0,area:1,ed:false,uP:null,uA:null,pend:[],userName:'',userId:null,cfmDel:null,cP:null,cA:null,ckEdit:null,canEdit:false,aP:null,aspS:null,aspTamp:false,aspOff:false,aspM:'v',aspIn:'',aspVao:1,tP:null,tMode:'p',ctEdit:null};
 var DB=null,ASSETS=null,DL=null,USER=null;
-var P=[],A=[],L=[],C=[],PD=[],MT=[],OC=[],CFG=Object.assign({},CFG0),FOTO={tipo:'aval'};
+var PALL=[],P=[],A=[],L=[],C=[],PD=[],MT=[],OC=[],CFG=Object.assign({},CFG0),FOTO={tipo:'aval'};
 
 var nPv=-1;
 function derive(){setTimeout(function(){if(P.length!==nPv){nPv=P.length;refreshDraftBanner();}},0);
- P=Object.keys(D.pivos).map(function(id){return Object.assign({id:id},D.pivos[id]);}).sort(function(a,b){return String(a.nome).localeCompare(String(b.nome),'pt-BR',{numeric:true});});
+ PALL=Object.keys(D.pivos).map(function(id){return Object.assign({id:id},D.pivos[id]);}).sort(function(a,b){return String(a.nome).localeCompare(String(b.nome),'pt-BR',{numeric:true});});
+ var fz=unAtual();P=fz==='all'?PALL.slice():PALL.filter(function(q){return pivUn(q)===fz;});
  A=Object.keys(D.avaliacoes).map(function(id){return Object.assign({id:id},D.avaliacoes[id]);}).sort(function(a,b){return (a.data+a.hora)<(b.data+b.hora)?-1:1;});
  L=Object.keys(D.leituras).map(function(id){return Object.assign({id:id},D.leituras[id]);}).sort(function(a,b){return a.data<b.data?-1:a.data>b.data?1:(a.h-b.h);});
  C=Object.keys(D.checklists).map(function(id){return Object.assign({id:id},D.checklists[id]);}).sort(function(a,b){return (a.data+a.hora)<(b.data+b.hora)?-1:1;});
@@ -350,10 +391,15 @@ function derive(){setTimeout(function(){if(P.length!==nPv){nPv=P.length;refreshD
  MT=Object.keys(D.manutencoes||{}).map(function(id){return Object.assign({id:id},D.manutencoes[id]);}).sort(function(a,b){return a.data<b.data?-1:a.data>b.data?1:((a.horim||0)-(b.horim||0))||(a.criado<b.criado?-1:1);});
  OC=Object.keys(D.ocorrencias||{}).map(function(id){return Object.assign({id:id},D.ocorrencias[id]);}).sort(function(a,b){return a.data<b.data?-1:a.data>b.data?1:(a.criado<b.criado?-1:1);});
  CFG=Object.assign({},CFG0,D.cfg.geral||{});STC={};IRC=null;jagRegistra();
- if(!S.sel||!pv(S.sel))S.sel=P[0]?P[0].id:null;
- if(S.uP&&!pv(S.uP))S.uP=null;
+ var noP=function(id){return !P.some(function(q){return q.id===id;});};
+ if(!S.sel||noP(S.sel))S.sel=P[0]?P[0].id:null;
+ ['uP','cP','aP','tP'].forEach(function(k){if(S[k]&&noP(S[k]))S[k]=null;});
 }
-function pv(id){for(var i=0;i<P.length;i++)if(P[i].id===id)return P[i];return null;}
+function pv(id){for(var i=0;i<PALL.length;i++)if(PALL[i].id===id)return PALL[i];return null;}
+// fazenda do pivô: área 3 (ou un='jag') é Jaguaruana; o resto é Limoeiro
+function pnm(q){return q.nome+(pivUn(q)==='jag'&&unAtual()!=='jag'?' (Jaguaruana)':'');}
+function pivUn(p){return p&&(p.un==='jag'||+p.area===3)?'jag':'lim';}
+function pivFz(p){return pivUn(p)==='jag'?'Jaguaruana':'Limoeiro';}
 function avalsDe(pid){return A.filter(function(a){return a.pivo===pid;});}
 function leitDe(pid){return L.filter(function(l){return l.pivo===pid;});}
 
@@ -361,6 +407,8 @@ var LKEY='irrigamanager-local-v1';
 function localLoad(){var j=null;try{j=JSON.parse(lsGet(LKEY)||'null');}catch(e){}
  if(j){COLS.forEach(function(c){if(j[c])D[c]=j[c];});}
  if(!Object.keys(D.pivos).length){DEF_PIVOS.forEach(function(p){var o=Object.assign({},p);delete o.id;o.fazenda=AREA[o.area];o.laminaRec=10;o.ativo=true;D.pivos[p.id]=o;});localSave();}
+ else if(!D.pivos.p07&&!lsGet('im-p07')){var o7=Object.assign({},PIVO07);delete o7.id;o7.fazenda='Jaguaruana';o7.laminaRec=10;o7.ativo=true;D.pivos.p07=o7;localSave();}
+ lsSet('im-p07','1');
  if(ASP_EST){var na=0;Object.keys(ASP_EST).forEach(function(k){var cur=(D.aspersores||{})[k];if(!cur||(ASP_EST[k].meta.obs&&!cur.meta.obs)){D.aspersores[k]=JSON.parse(JSON.stringify(ASP_EST[k]));na++;}});if(na)localSave();}
  if(!Object.keys(D.irr_hist||{}).length&&IRR_HIST){D.irr_hist=JSON.parse(JSON.stringify(IRR_HIST.hist));D.irr_arq=JSON.parse(JSON.stringify(IRR_HIST.arq));localSave();}}
 function localSave(){if(!lsSet(LKEY,JSON.stringify(D)))toast('Não foi possível salvar neste navegador','crit');}
@@ -401,6 +449,7 @@ function boot(){
  window.claude.use('db').then(function(db){if(db)startDb(db);else startLocal();},function(){startLocal();});
  window.claude.use('assets').then(function(a){ASSETS=a;},function(){});
  window.claude.use('downloads').then(function(d){DL=d;},function(){});
+ window.claude.use('sample').then(function(f){SAMPLE=f||null;schedule();},function(){});
  window.claude.use('user').then(function(u){USER=u;if(!u)return;u.id().then(function(i){S.userId=i;});u.name().then(function(n){S.userName=n||'';});u.canEdit().then(function(v){S.canEdit=!!v;schedule();});if(u.isOwner)u.isOwner().then(function(v){S.isOwner=!!v;schedule();});},function(){});
 }
 
@@ -492,6 +541,7 @@ function overlay(){
 function miniBars(a,r){return barras(a,r,320,120).replace('class="chart"','class="chart" style="max-height:130px"');}
 function urgentes(sp){return sp.lista.filter(function(x){return x.st==='crit'||x.st==='warn';}).sort(function(a,b){return SORD[b.st]-SORD[a.st]||((a.faltaH==null?1e9:a.faltaH)-(b.faltaH==null?1e9:b.faltaH));});}
 function vMapa(){
+ if(unAtual()==='jag')return vMapaJag();
  var cnt={ok:0,warn:0,crit:0,mut:0};P.forEach(function(p){cnt[stPivo(p).st]++;});
  var p=pv(S.sel),h='<div class="mapg"><div class="card mapcard"><div class="maptop"><span class="seg" role="group" aria-label="Área do mapa">'+[1,2].map(function(a){return '<button type="button" data-area="'+a+'" aria-pressed="'+(S.area===a)+'">Área '+AREA[a]+'</button>';}).join('')+'</span>'+
  '<span class="chip ok"><span class="pill">Em dia · '+cnt.ok+'</span></span><span class="chip warn"><span class="pill">Próxima · '+cnt.warn+'</span></span><span class="chip crit"><span class="pill">Vencida · '+cnt.crit+'</span></span>'+(cnt.mut?'<span class="chip mut"><span class="pill">Sem dados · '+cnt.mut+'</span></span>':'')+(function(){var n=P.filter(function(q){var u=ultCk(q.id);return u&&!u.apto;}).length;return n?'<span class="chip crit"><span class="pill np">⚠ Inapto · '+n+'</span></span>':'';})()+
@@ -502,6 +552,11 @@ function vMapa(){
  h+='<aside class="card side">'+(p?painel(p):'<div class="empty">Nenhum pivô cadastrado.<button class="b1" data-act="novoPivo">Cadastrar pivô</button></div>')+'</aside></div>';
  return h;
 }
+function vMapaJag(){var p=pv(S.sel)||P[0];
+ var h='<div class="mapg"><div class="card mapcard"><div class="maptop"><div class="pv" role="group" aria-label="Pivô">'+P.map(function(q){return '<button type="button" data-p="'+esc(q.id)+'" class="'+(p&&p.id===q.id?'on':'')+'">'+esc(q.nome)+'</button>';}).join('')+'</div></div>';
+ h+='<div class="jmap">'+ic('map','')+'<b>Mapa de Jaguaruana ainda sem imagem</b><span>Quando chegar o print da área do pivô 07, ele entra aqui com os talhões, como nos mapas RU e JD.</span></div></div>';
+ h+='<aside class="card side">'+(p?painel(p):'<div class="empty">Nenhum pivô cadastrado em Jaguaruana.<button class="b1" data-act="novoPivo">Cadastrar pivô</button></div>')+'</aside></div>';
+ return h;}
 function painel(p){
  var r=stPivo(p),cur=horAtual(p.id),av=avalsDe(p.id),ua=av[av.length-1],ru=ua?calc(ua):null;
  var h='<div><span class="crumb">Fazenda '+esc(p.fazenda||AREA[p.area||1])+(S.selT?' · talhão selecionado':'')+'</span><h2 class="ptitle">'+esc(p.nome)+(S.selT?' · '+esc(qn(p,S.selT-1)):'')+'</h2></div>';
@@ -569,7 +624,157 @@ function vUnif(){
 function saveCkModel(){var it=(S.ckEdit||[]).map(function(i){var o={id:i.id||uid('i'),sec:String(i.sec||'').trim(),t:String(i.t||'').trim(),crit:!!i.crit};if(String(i.un||'').trim()){o.un=String(i.un).trim();if(String(i.unl||'').trim())o.unl=String(i.unl).trim();}return o;});
  if(!it.length)return toast('O checklist precisa de pelo menos um item.','crit');var bad=it.filter(function(i){return !i.t||!i.sec;})[0];if(bad)return toast('Preencha a seção e o texto de todos os itens.','crit');
  put('cfg','checklist',{itens:it}).then(function(){S.ckEdit=null;toast('Itens do checklist salvos.');}).catch(function(e){toast(e&&e.code==='invalid_argument'?'Só o dono ou um editor da página pode alterar os itens.':errMsg(e),'crit');});}
-function vCfg(){return vCfg0()+cardJag();}
+
+// ---------- menu "Mais" do celular ----------
+function maisSheet(){return '<div class="msheet" role="menu" aria-label="Mais">'+Object.keys(VIEWS).filter(function(k){return MFIX.indexOf(k)<0;}).map(function(k){var v=VIEWS[k];return '<button type="button" role="menuitem" data-go="'+k+'" class="'+(S.view===k?'on':'')+'">'+ic(v[0],'')+'<span>'+v[1]+'</span></button>';}).join('')+'</div>';}
+
+// ---------- X-IA · Irrigação inteligente ----------
+// Painel: regras do próprio app (funciona em qualquer lugar). Análise e assistente: pedem ao Claude pelo recurso "sample" do artefato.
+var SAMPLE=null;
+function xiaSt(){return S.xia||(S.xia={msgs:[],q:'',ana:null,busy:false,stream:''});}
+function xiaNorm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();}
+function xiaPivo(x){if(!x)return null;var n=xiaNorm(x),m=n.match(/(\d+)/);return PALL.filter(function(q){if(q.id===x)return true;var nn=xiaNorm(q.nome);if(nn===n)return true;var mq=nn.match(/(\d+)/);return m&&mq&&+m[1]===+mq[1];})[0]||null;}
+function xiaFz(k){return sisUn(k)==='jag'?'Jaguaruana':'Limoeiro do Norte';}
+// consumo fora do normal: última semana com dados × média das 4 semanas anteriores, por sistema (as duas fazendas)
+function xiaConsumoAnom(){var dd=irrDia(),hj=today(),ds=Object.keys(dd).filter(function(d){return d<=hj;}).sort(),ult=ds[ds.length-1];if(!ult)return {ult:null,it:[]};
+ var w0=addDias(ult,-6),b0=addDias(ult,-34),b1=addDias(ult,-7),W={},B={};
+ ds.forEach(function(d){if(d<b0)return;var v=dd[d];Object.keys(v).forEach(function(k){if(d>=w0)W[k]=(W[k]||0)+v[k];else if(d<=b1)B[k]=(B[k]||0)+v[k];});});
+ var it=[];Object.keys(B).forEach(function(k){var base=B[k]/4,w=W[k]||0;if(base<300)return;var r=w/base-1;if(Math.abs(r)>=0.4)it.push({k:k,w:w,base:base,r:r});});
+ it.sort(function(a,b){return Math.abs(b.r)-Math.abs(a.r);});return {ult:ult,ini:w0,it:it};}
+function xiaItens(){var N=notifs(),o=[],hj=today();
+ N.pend.forEach(function(x){o.push({st:x.st,ic:x.ic,t:x.t,x:x.x,btn:'<button class="b2" data-act="'+x.go+'" data-id="'+esc(x.gid)+'">Ver</button>'});});
+ var ca=xiaConsumoAnom();
+ var bxo=[];ca.it.forEach(function(a){if(a.r<0){bxo.push(sisNome(a.k)+' ('+(a.r<=-0.995?'parado':'−'+nf(-a.r*100,0)+'%')+')');return;}o.push({st:'warn',ic:'irr',t:sisNome(a.k)+': consumo '+nf(a.r*100,0)+'% acima do normal',x:xiaFz(a.k)+' · '+fd(ca.ini)+' a '+fd(ca.ult)+': '+m3(a.w)+' · média das 4 semanas anteriores: '+m3(a.base),btn:'<button class="b2" data-act="xiaGo" data-id="irr:sem">Ver</button>'});});
+ if(bxo.length)o.push({st:'mut',ic:'irr',t:bxo.length+' sistema'+(bxo.length>1?'s':'')+' com consumo bem abaixo do normal',x:fd(ca.ini)+' a '+fd(ca.ult)+' × média das 4 semanas anteriores: '+bxo.join(' · '),btn:'<button class="b2" data-act="xiaGo" data-id="irr:sem">Ver</button>'});
+ if(ca.ult&&dias(ca.ult,hj)>3)o.push({st:'mut',ic:'irr',t:'Último consumo lançado em '+fd(ca.ult),x:'há '+dias(ca.ult,hj)+' dias sem apontamento de irrigação',btn:'<button class="b2" data-act="xiaGo" data-id="irr:lan">Lançar</button>'});
+ var sem=[];PALL.filter(function(q){return q.ativo!==false;}).forEach(function(q){var av=avalsDe(q.id).filter(function(a){return !a.teste;}),u=av[av.length-1];if(!u){sem.push(pnm(q));return;}var r=calc(u),c=cls(r.cuh);
+  var bt='<button class="b2" data-go="unif" data-id="'+esc(q.id)+'">Ver</button>';
+  if(r.cuh!=null&&c[0]!=='ok')o.push({st:c[0],ic:'drop',t:pnm(q)+': CUC '+f1(r.cuh)+'% ('+c[1]+')',x:'última avaliação de uniformidade em '+fd(u.data),btn:bt});
+  if(r.mean!=null&&r.rec&&Math.abs(r.mean/r.rec-1)>0.15){var dv=(r.mean/r.rec-1)*100;o.push({st:'warn',ic:'drop',t:pnm(q)+': lâmina média '+f1(r.mean)+' mm, recomendada '+f1(r.rec)+' mm',x:(dv>0?'+':'−')+nf(Math.abs(dv),0)+'% · fora da faixa de ±15% · avaliação de '+fd(u.data),btn:bt});}});
+ if(sem.length)o.push({st:'mut',ic:'drop',t:sem.length+' pivô'+(sem.length>1?'s':'')+' sem avaliação de uniformidade',x:sem.join(' · '),btn:'<button class="b2" data-go="unif">Ver</button>'});
+ var ord={crit:0,warn:1,mut:2,ok:3};o.sort(function(a,b){return ord[a.st]-ord[b.st];});return o;}
+function xiaTxt(t){// texto da IA: escapado; só **negrito** e listas com "- "
+ return esc(t).split(/\n/).map(function(l){var b=l.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');if(/^\s*[-•]\s+/.test(l))return '<li>'+b.replace(/^\s*[-•]\s+/,'')+'</li>';if(/^\s*#+\s*/.test(l))return '<p><b>'+b.replace(/^\s*#+\s*/,'')+'</b></p>';return b.trim()?'<p>'+b+'</p>':'';}).join('').replace(/(<li>[\s\S]*?<\/li>)(?!<li>)/g,'$1</ul>').replace(/(^|<\/p>|<\/ul>)(<li>)/g,'$1<ul>$2');}
+var XSUG=['Qual pivô gastou mais água em novembro?','Quais bocais estão errados no pivô 03?','Como está a uniformidade dos pivôs?','Quais tarefas de manutenção estão vencidas?','Compare o consumo de Limoeiro do Norte e Jaguaruana em 2025.'];
+function vXia(){var X=xiaSt(),it=xiaItens(),n={crit:0,warn:0,mut:0};it.forEach(function(x){n[x.st]=(n[x.st]||0)+1;});var ia=!!SAMPLE;
+ var h='<div class="xgrid"><div class="card"><div class="xhd"><h3>Painel de recomendações<small>Limoeiro do Norte e Jaguaruana · '+fd(today())+'</small></h3><div class="xcnt"><span class="pill '+(n.crit?'crit':'mut')+' np">'+n.crit+' urgente'+(n.crit===1?'':'s')+'</span><span class="pill '+(n.warn?'warn':'mut')+' np">'+n.warn+' atenção</span><span class="pill mut np">'+n.mut+' informativo'+(n.mut===1?'':'s')+'</span></div></div>';
+ h+=it.length?'<div class="xlist">'+it.map(function(x){return '<div class="xit"><span class="nic '+x.st+'">'+ic(x.ic,'')+'</span><div class="ntx"><b>'+esc(x.t)+'</b><small>'+esc(x.x)+'</small></div><div class="xbt">'+x.btn+'</div></div>';}).join('')+'</div>':'<p class="note">Nada pedindo atenção hoje.</p>';
+ h+='<div class="xana">'+(X.ana&&X.ana.text?'<div class="xia-txt" id="xiaAna">'+xiaTxt(X.ana.text)+'</div><p class="crumb">Análise gerada pela IA em '+esc(X.ana.em||'')+' · confira os números antes de agir.</p>':X.ana&&X.ana.loading?'<div class="xia-txt" id="xiaAna"><p class="crumb">Pensando…</p></div>':'')+(X.ana&&X.ana.err?'<p class="note warn">'+esc(X.ana.err)+'</p>':'')+
+  '<button class="b1" data-act="xiaAna"'+(ia&&!(X.ana&&X.ana.loading)?'':' disabled')+'>'+ic('ia','')+(X.ana&&X.ana.text?' Gerar de novo':' Gerar análise da IA')+'</button>'+(ia?'':'<p class="crumb" style="margin-top:6px">A análise e o assistente funcionam no app publicado no Claude.</p>')+'</div></div>';
+ h+='<div class="card xchat"><h3>Assistente<small>pergunte sobre os dados do app</small></h3><div class="xmsgs" id="xiaMsgs">'+(X.msgs.length?X.msgs.map(function(m){return '<div class="xm '+(m.role==='user'?'xu':'xa')+'">'+(m.role==='user'?esc(m.content):xiaTxt(m.content))+'</div>';}).join(''):'<div class="xvazio">'+ic('ia','')+'<p>Pergunte em português sobre consumo, pivôs, uniformidade, bocais, checklist ou manutenção, das duas fazendas.</p></div>')+(X.busy?'<div class="xm xa" id="xiaStream">'+(X.stream?xiaTxt(X.stream):'<p class="crumb">Consultando os dados…</p>')+'</div>':'')+'</div>';
+ if(!X.msgs.length)h+='<div class="xsug">'+XSUG.map(function(q){return '<button type="button" class="chip" data-act="xiaSug" data-q="'+esc(q)+'"'+(ia?'':' disabled')+'>'+esc(q)+'</button>';}).join('')+'</div>';
+ h+='<form class="xform" id="xiaForm"><textarea id="xiaQ" rows="2" placeholder="'+(ia?'Ex.: qual pivô gastou mais água em novembro?':'Disponível no app publicado no Claude')+'"'+(ia&&!X.busy?'':' disabled')+'>'+esc(X.q||'')+'</textarea><button class="b1" type="submit"'+(ia&&!X.busy?'':' disabled')+'>Enviar</button></form>'+(X.msgs.length&&!X.busy?'<button class="lk" data-act="xiaLimpar">Nova conversa</button>':'')+'</div></div>';
+ return h;}
+// ferramentas que a IA pode chamar: devolvem dados pequenos, já em texto simples
+function xiaConsumo(a){a=a||{};var de=a.de||'2023-01-01',ate=a.ate||today(),g=a.agrupar||'sistema',fz=xiaNorm(a.fazenda||'todas'),ss=a.sistema?xiaNorm(a.sistema):null,dd=irrDia(),o={},tot=0;
+ Object.keys(dd).forEach(function(d){if(d<de||d>ate)return;var v=dd[d];Object.keys(v).forEach(function(k){var u=sisUn(k);if(fz.indexOf('jag')===0&&u!=='jag')return;if(fz.indexOf('lim')===0&&u!=='lim')return;if(ss){var nm=xiaNorm(sisNome(k)),mm=ss.match(/(\d+)/),mk=nm.match(/(\d+)/);if(!(nm===ss||xiaNorm(k)===ss||(nm.indexOf(ss)>=0)||(mm&&mk&&/piv/.test(ss)&&/piv/.test(nm)&&+mm[1]===+mk[1])))return;}
+  var key=g==='mes'?d.slice(0,7):g==='dia'?d:g==='fazenda'?xiaFz(k):sisNome(k)+' ('+xiaFz(k)+')';o[key]=(o[key]||0)+v[k];tot+=v[k];});});
+ var it=Object.keys(o).map(function(k){return {nome:k,m3:Math.round(o[k])};});it.sort(g==='sistema'||g==='fazenda'?function(a,b){return b.m3-a.m3;}:function(a,b){return a.nome<b.nome?-1:1;});
+ return {periodo:de+' a '+ate,unidade:'m³',total_m3:Math.round(tot),agrupado_por:g,itens:it.slice(0,80),obs:it.length>80?'lista cortada em 80 itens':undefined};}
+function xiaPivos(){return PALL.map(function(q){var h=horAtual(q.id),av=avalsDe(q.id).filter(function(a){return !a.teste;}),u=av[av.length-1],r=u?calc(u):null,ck=ultCk(q.id),ab=0;confDe(q.id).filter(cfAtiva).forEach(function(c){ab+=cfResumo(c).ab;});var sp=stPivo(q);
+ return {pivo:q.nome,fazenda:pivFz(q),ativo:q.ativo!==false,talhoes:q.q||[],horimetro:h?{horas:h.h,data:h.data}:null,ultima_uniformidade:u?{data:u.data,CUC:r.cuh!=null?+r.cuh.toFixed(1):null,CUD:r.cud!=null?+r.cud.toFixed(1):null}:null,ultima_inspecao:ck?{data:ck.data,apto:!!ck.apto}:null,bocais_a_trocar:ab,tarefas_vencidas:sp.n.crit,tarefas_proximas:sp.n.warn};});}
+function xiaUnif(a){var q=xiaPivo(a&&a.pivo),ps=q?[q]:PALL;return ps.map(function(p){var av=avalsDe(p.id).filter(function(x){return !x.teste;});return {pivo:p.nome,fazenda:pivFz(p),avaliacoes:av.slice(-10).map(function(x){var r=calc(x);return {data:x.data,CUC:r.cuh!=null?+r.cuh.toFixed(1):null,CUD:r.cud!=null?+r.cud.toFixed(1):null,lamina_media_mm:r.mean!=null?+r.mean.toFixed(2):null,lamina_recomendada_mm:r.rec,classificacao:cls(r.cuh)[1]};})};});}
+function xiaBocais(a){var q=xiaPivo(a&&a.pivo),ps=q?[q]:PALL.filter(function(p){return aspDe(p.id);});return ps.map(function(p){var d=aspDe(p.id);if(!d)return {pivo:p.nome,obs:'sem mapa de aspersores cadastrado'};var cs=confDe(p.id).filter(cfAtiva),u=cs[0],r=u?cfResumo(u):null;
+ return {pivo:p.nome,fazenda:pivFz(p),saidas:cfSaidas(d).length,conferencias:cs.slice(0,6).map(function(c){var x=cfResumo(c);return {data:c.ini,situacao:c.status,conferidas:x.n,ok:x.ok,errados:x.dif,a_trocar:x.ab};}),a_trocar_na_ultima:u&&r.ab?txtTroca(u.id).replace(/\*/g,''):null};});}
+function xiaCk(a){var q=xiaPivo(a&&a.pivo),ps=q?[q]:PALL;return ps.map(function(p){var u=ultCk(p.id),r=u?ckRes(u):null;return {pivo:p.nome,fazenda:pivFz(p),ultima_inspecao:u?{data:u.data,apto:!!u.apto,conformes:r.c,nao_conformes:r.nc.map(function(i){return i.t;})}:null,pendencias_abertas:pendDe(p.id,true).map(function(x){return {item:x.item,acao:x.acao,prazo:x.prazo||null,vencida:atrasada(x)};})};});}
+function xiaMan(a){var q=xiaPivo(a&&a.pivo),ps=q?[q]:PALL.filter(function(p){return p.ativo!==false;});return ps.map(function(p){var sp=stPivo(p),h=horAtual(p.id);return {pivo:p.nome,fazenda:pivFz(p),horimetro:h?{horas:h.h,data:h.data}:null,uso_medio_h_dia:taxaUso(p.id),vencidas:sp.lista.filter(function(r){return r.st==='crit';}).map(function(r){return r.t.sec+': '+r.t.t;}),proximas:sp.lista.filter(function(r){return r.st==='warn';}).map(function(r){return r.t.sec+': '+r.t.t;}),sem_registro:sp.n.mut};});}
+function xiaTools(){var piv={type:'object',properties:{pivo:{type:'string',description:'nome do pivô, ex.: Pivô 03; vazio = todos'}}};
+ return [{name:'consumo',description:'Volume de água da irrigação (m³), somado por sistema (pivô ou projeto), mês, dia ou fazenda, num período. Datas AAAA-MM-DD; o histórico começa em 01/01/2023. Fazendas: limoeiro (Limoeiro do Norte), jaguaruana ou todas.',inputSchema:{type:'object',properties:{de:{type:'string'},ate:{type:'string'},agrupar:{type:'string',enum:['sistema','mes','dia','fazenda']},fazenda:{type:'string',enum:['limoeiro','jaguaruana','todas']},sistema:{type:'string',description:'opcional: nome do sistema, ex.: Pivô 03, Netafim 1'}},required:['de','ate']},execute:xiaConsumo},
+ {name:'pivos',description:'Lista dos pivôs das duas fazendas com horímetro, última uniformidade, última inspeção, bocais a trocar e tarefas de manutenção.',inputSchema:{type:'object',properties:{}},execute:xiaPivos},
+ {name:'uniformidade',description:'Avaliações de uniformidade (CUC, CUD, lâmina média e recomendada) de um pivô ou de todos.',inputSchema:piv,execute:xiaUnif},
+ {name:'bocais',description:'Conferências de bocais de um pivô ou de todos, com a lista de saídas a trocar da última conferência.',inputSchema:piv,execute:xiaBocais},
+ {name:'checklist',description:'Última inspeção (checklist) e pendências abertas de um pivô ou de todos.',inputSchema:piv,execute:xiaCk},
+ {name:'manutencao',description:'Horímetro e tarefas da cartilha de manutenção vencidas e próximas de um pivô ou de todos.',inputSchema:piv,execute:xiaMan},
+ {name:'alertas',description:'Itens do painel de recomendações de hoje.',inputSchema:{type:'object',properties:{}},execute:function(){return xiaItens().map(function(x){return {nivel:x.st==='crit'?'urgente':x.st==='warn'?'atenção':'informativo',titulo:x.t,detalhe:x.x};});}}];}
+var XINSTR='Você é a X-IA do IrrigaManager, app de gestão de irrigação de duas fazendas no Ceará: Limoeiro do Norte (pivôs centrais 01 a 06, 09 e 10, áreas RU e JD) e Jaguaruana (pivô 07 e projetos de gotejo por casa de bomba). Hoje é '+'%HOJE%'+'. Responda em português do Brasil, curto e direto, para um gestor de irrigação. Use as ferramentas para buscar os números; nunca invente dados. Se a ferramenta não trouxer o dado, diga que o app não tem essa informação. Números no padrão brasileiro (1.234,5 m³). Use listas curtas com "- " quando ajudar e **negrito** só no essencial.';
+function xiaErro(e){var c=e&&e.code;return c==='not_granted'?'O uso da IA não foi autorizado neste app. Você pode autorizar em Permissões, no menu do artefato.':c==='rate_limited'?'Muitos pedidos à IA agora. Tente de novo em alguns minutos.':'A IA não respondeu ('+(c||'erro')+'). Tente de novo.';}
+function xiaAnalise(){var X=xiaSt();if(!SAMPLE||(X.ana&&X.ana.loading))return;X.ana={loading:true};schedule();
+ var it=xiaItens().map(function(x){return '- ['+(x.st==='crit'?'urgente':x.st==='warn'?'atenção':'info')+'] '+x.t+' — '+x.x;}).join('\n'),m=today().slice(0,7),mp=addMeses(m+'-01',-1).slice(0,7),cm=xiaConsumo({de:mp+'-01',ate:today(),agrupar:'fazenda'});
+ var q=XINSTR.replace('%HOJE%',fd(today()))+'\n\nItens do painel de hoje:\n'+(it||'(nenhum)')+'\n\nConsumo desde '+nomeMes(mp)+' por fazenda: '+JSON.stringify(cm.itens)+'\n\nEscreva uma análise do dia em até 8 linhas: primeiro o que fazer hoje, em ordem de prioridade (com o pivô ou sistema), depois o que acompanhar na semana. Não repita a lista inteira.';
+ SAMPLE(q,{modelTier:'default',onText:function(o){X.ana.text=o.text;var el=document.getElementById('xiaAna');if(el)el.innerHTML=xiaTxt(o.text);}}).then(function(r){X.ana={text:r.text,em:fd(today())+' '+new Date().toTimeString().slice(0,5)};schedule();},function(e){X.ana={err:xiaErro(e),text:e&&e.text||''};schedule();});}
+function xiaPergunta(q){var X=xiaSt();q=String(q||'').trim();if(!q||!SAMPLE||X.busy)return;X.msgs.push({role:'user',content:q});X.q='';X.busy=true;X.stream='';schedule();
+ var msgs=X.msgs.map(function(m,i){return {role:m.role,content:i===0?XINSTR.replace('%HOJE%',fd(today()))+'\n\nPergunta: '+m.content:m.content};});
+ SAMPLE(msgs,{tools:xiaTools(),cache:false,modelTier:'default',onText:function(o){X.stream=o.text;var el=document.getElementById('xiaStream');if(el)el.innerHTML=xiaTxt(o.text);var b=document.getElementById('xiaMsgs');if(b)b.scrollTop=b.scrollHeight;}}).then(function(r){X.msgs.push({role:'assistant',content:r.text||'(sem resposta)'});X.busy=false;X.stream='';schedule();setTimeout(function(){var b=document.getElementById('xiaMsgs');if(b)b.scrollTop=b.scrollHeight;},60);},function(e){X.msgs.push({role:'assistant',content:(e&&e.text?e.text+'\n\n':'')+xiaErro(e)});X.busy=false;X.stream='';schedule();});}
+
+// ---------- Relatórios (central) ----------
+var RLS=[['res','Resumo do mês'],['irr','Irrigação'],['unif','Uniformidade'],['boc','Bocais'],['ck','Checklist'],['man','Horímetros e manutenção']];
+function rlPids(){var o={};P.forEach(function(q){o[q.id]=1;});return o;}
+function rlAbrir(v,id,txt){return '<button type="button" class="lk" data-go="'+v+'" data-id="'+esc(id)+'">'+(txt||'Abrir')+'</button>';}
+function vRel(){var sub=S.rlS||'res';
+ var h='<div class="utabs" role="group" aria-label="Relatório">'+RLS.map(function(x){return '<button type="button" data-rls="'+x[0]+'" aria-pressed="'+(sub===x[0])+'">'+x[1]+'</button>';}).join('')+'</div>';
+ if(sub==='irr')return h+'<p class="crumb" style="margin:-4px 0 12px">Os mesmos relatórios de Gestão de irrigação → Relatórios.</p>'+irrRel();
+ if(!P.length&&sub!=='res')return h+'<div class="card empty">Nenhum pivô nesta fazenda.</div>';
+ return h+(sub==='unif'?rlUnif():sub==='boc'?rlBoc():sub==='ck'?rlCk():sub==='man'?rlMan():rlRes());}
+function rlTab(cab,linhas,cls){return '<div class="tw"><table class="t'+(cls?' '+cls:'')+'"><thead><tr>'+cab.map(function(c){return '<th'+(c.charAt(0)==='#'?' class="n">'+c.slice(1):'>'+c)+'</th>';}).join('')+'</tr></thead><tbody>'+linhas.join('')+'</tbody></table></div>';}
+function haDias(iso){if(!iso)return '';var n=dias(iso,today());return n<=0?'hoje':n===1?'há 1 dia':'há '+n+' dias';}
+function rlUnif(){var rows=[],bars=[];
+ P.forEach(function(q){var av=avalsDe(q.id).filter(function(a){return !a.teste;}),u=av[av.length-1],r=u?calc(u):null;
+  if(r&&r.cuh!=null)bars.push([q.nome,r.cuh]);
+  rows.push('<tr><td>'+esc(q.nome)+'</td><td>'+esc(pivFz(q))+'</td><td>'+(u?fd(u.data)+' <span class="crumb">'+haDias(u.data)+'</span>':'<span class="pill mut np">sem avaliação</span>')+'</td><td class="n">'+(r&&r.cuh!=null?'<span class="pill '+cls(r.cuh)[0]+' np">'+f1(r.cuh)+'%</span>':'—')+'</td><td class="n">'+(r&&r.cud!=null?f1(r.cud)+'%':'—')+'</td><td class="n">'+(r&&r.mean!=null?f1(r.mean)+' / '+f1(r.rec)+' mm':'—')+'</td><td class="n">'+av.length+'</td><td>'+(u?rlAbrir('unif',q.id):'')+'</td></tr>');});
+ var h='<div class="card"><h3>Uniformidade por pivô<small>última avaliação de cada pivô (sem as de teste)</small></h3>'+rlTab(['Pivô','Fazenda','Última avaliação','#CUC','#CUD','#Lâmina média / recomendada','#Avaliações',''],rows)+'</div>';
+ if(bars.length)h+='<div class="card"><h3>CUC da última avaliação<small>%</small></h3><div class="hb">'+bars.map(function(b){return '<div class="hbr2"><span class="hbl">'+esc(b[0])+'</span><span class="hbt"><i style="width:'+Math.max(0.5,Math.min(100,b[1]))+'%"></i></span><span class="hbv">'+f1(b[1])+'%</span></div>';}).join('')+'</div></div>';
+ return h;}
+function rlBoc(){var rows=[];
+ P.forEach(function(q){var d=aspDe(q.id);if(!d)return;var cs=confDe(q.id).filter(cfAtiva),u=cs[0],fin=cs.filter(function(c){return c.status==='finalizada';})[0],ab=0;
+  cs.forEach(function(c){ab+=cfResumo(c).ab;});
+  rows.push('<tr><td>'+esc(q.nome)+'</td><td>'+(u?fd(u.ini)+' '+stPillCf(u):'<span class="pill mut np">nenhuma</span>')+'</td><td class="n">'+(fin&&pctOk(fin)!=null?f1(pctOk(fin))+'%':'—')+'</td><td class="n">'+(ab?'<span class="pill crit np">'+ab+'</span>':'0')+'</td><td class="n">'+cs.length+'</td><td>'+rlAbrir('asp',q.id)+'</td></tr>');});
+ if(!rows.length)return '<div class="card empty">Nenhum pivô desta fazenda tem mapa de aspersores.</div>';
+ return '<div class="card"><h3>Conferência de bocais por pivô<small>% OK da última conferência finalizada</small></h3>'+rlTab(['Pivô','Última conferência','#% OK','#A trocar','#Conferências',''],rows)+'</div>'+cardHist();}
+function rlCk(){var rows=[],hj=today(),pa=[];
+ P.forEach(function(q){var u=ultCk(q.id),r=u?ckRes(u):null,pe=pendDe(q.id,true),venc=pe.filter(atrasada).length;pa=pa.concat(pe.map(function(x){return [q,x];}));
+  rows.push('<tr><td>'+esc(q.nome)+'</td><td>'+(u?fd(u.data)+' <span class="crumb">'+haDias(u.data)+'</span>':'<span class="pill mut np">sem inspeção</span>')+'</td><td class="n">'+(r&&r.pct!=null?f1(r.pct)+'%':'—')+'</td><td>'+(u?(u.apto?'<span class="pill ok np">Apto</span>':'<span class="pill crit np">Inapto</span>'):'—')+'</td><td class="n">'+(pe.length?'<span class="pill '+(venc?'crit':'warn')+' np">'+pe.length+'</span>':'0')+'</td><td class="n">'+(venc||0)+'</td><td class="n">'+cksDe(q.id).length+'</td><td>'+(u?rlAbrir('ck',q.id):'')+'</td></tr>');});
+ var h='<div class="card"><h3>Inspeções por pivô<small>última inspeção de cada pivô</small></h3>'+rlTab(['Pivô','Última inspeção','#Resultado','Operação','#Pendências abertas','#Prazo vencido','#Inspeções',''],rows)+'</div>';
+ if(pa.length)h+='<div class="card"><h3>Pendências abertas<small>'+pa.length+'</small></h3>'+rlTab(['Pivô','Aberta em','Item','Ação corretiva','Prazo'],pa.map(function(z){var x=z[1];return '<tr><td>'+esc(z[0].nome)+'</td><td>'+fd(x.data)+'</td><td style="white-space:normal">'+esc(x.item||x.t||'')+'</td><td style="white-space:normal">'+esc(x.acao||'')+'</td><td>'+(x.prazo?'<span class="pill '+(atrasada(x)?'crit':'ok')+' np">'+fd(x.prazo)+'</span>':'—')+'</td></tr>';}))+'</div>';
+ return h;}
+function rlMan(){var rows=[],hd=CFG.horAviso||7;
+ P.forEach(function(q){var cur=horAtual(q.id),tx=taxaUso(q.id),sp=stPivo(q),atr=horDesat(cur);
+  rows.push('<tr><td>'+esc(q.nome)+(q.ativo===false?' <span class="pill mut np">Inativo</span>':'')+'</td><td class="n v-hora">'+(cur?md(cur.h)+' h':'—')+'</td><td>'+(cur?fd(cur.data)+' <span class="pill '+(atr?'warn':'ok')+' np">'+haTxt(dias(cur.data,today()))+'</span>':'<span class="pill warn np">sem leitura</span>')+'</td><td class="n">'+(tx!=null?nf(tx,1)+' h/dia':'—')+'</td><td class="n">'+(sp.n.crit?'<span class="pill crit np">'+sp.n.crit+'</span>':'0')+'</td><td class="n">'+(sp.n.warn?'<span class="pill warn np">'+sp.n.warn+'</span>':'0')+'</td><td class="n">'+sp.n.mut+'</td><td>'+rlAbrir('ct',q.id)+'</td></tr>');});
+ return '<div class="card"><h3>Horímetros e cartilha de manutenção<small>horímetro em amarelo: sem atualização há mais de '+hd+' dias</small></h3>'+rlTab(['Pivô','#Horímetro','Atualizado em','#Uso médio','#Tarefas vencidas','#Próximas','#Sem registro',''],rows)+'</div>';}
+// Resumo do mês: o principal de todas as áreas da fazenda escolhida
+function rlDados(M){var ids=rlPids(),prev=addMeses(M+'-01',-1).slice(0,7),o={M:M};
+ var ag=agrega(function(d){return d.slice(0,7)===M;},function(d,k){return k;});o.sis=Object.keys(ag).map(function(k){return [sisNome(k),ag[k]];}).sort(function(a,b){return b[1]-a[1];});o.cons=o.sis.reduce(function(a,x){return a+x[1];},0);
+ var agp=agrega(function(d){return d.slice(0,7)===prev;},function(){return 't';});o.prev=agp.t||0;
+ o.av=A.filter(function(a){return ids[a.pivo]&&!a.teste&&(a.data||'').slice(0,7)===M;}).map(function(a){return {a:a,r:calc(a)};}).filter(function(x){return x.r.cuh!=null;});
+ o.cuc=o.av.length?o.av.reduce(function(a,x){return a+x.r.cuh;},0)/o.av.length:null;
+ o.cf=Object.keys(D.conferencias||{}).map(function(id){return Object.assign({id:id},D.conferencias[id]);}).filter(function(c){return ids[c.pivo]&&cfAtiva(c)&&(c.ini||'').slice(0,7)===M;});
+ var fin=o.cf.filter(function(c){return c.status==='finalizada'&&pctOk(c)!=null;});o.ok=fin.length?fin.reduce(function(a,c){return a+pctOk(c);},0)/fin.length:null;
+ o.trocar=0;P.forEach(function(q){confDe(q.id).filter(cfAtiva).forEach(function(c){o.trocar+=cfResumo(c).ab;});});
+ o.ck=C.filter(function(c){return ids[c.pivo]&&(c.data||'').slice(0,7)===M;});o.nc=o.ck.reduce(function(a,c){return a+ckRes(c).n;},0);
+ o.pend=PD.filter(function(x){return ids[x.pivo]&&x.status!=='resolvida';});o.pendV=o.pend.filter(atrasada).length;
+ o.mt=MT.filter(function(x){return ids[x.pivo]&&(x.data||'').slice(0,7)===M;});
+ o.venc=0;o.prox=0;P.forEach(function(q){if(q.ativo===false)return;var sp=stPivo(q);o.venc+=sp.n.crit;o.prox+=sp.n.warn;});
+ o.horAtr=P.filter(function(q){return q.ativo!==false&&horDesat(horAtual(q.id));});
+ return o;}
+function rlRes(){var M=S.rlM||today().slice(0,7),o=rlDados(M),var1=o.prev&&o.cons?(o.cons/o.prev-1)*100:null;
+ var h='<div class="top" style="margin-top:-4px"><span class="seg" role="group" aria-label="Mês"><button type="button" data-act="rlMes" data-d="-1" aria-label="Mês anterior">‹</button><button type="button" aria-pressed="true" tabindex="-1">'+nomeMes(M)+'</button><button type="button" data-act="rlMes" data-d="1" aria-label="Próximo mês"'+(M>=today().slice(0,7)?' disabled':'')+'>›</button></span><div class="acts"><button class="b2" data-act="rlPdf">PDF do resumo</button></div></div>';
+ h+=kpiRow([['Consumo do mês',o.cons?m3(o.cons):'—',var1!=null?(var1>=0?'+':'−')+nf(Math.abs(var1),1)+'% sobre '+nomeMes(addMeses(M+'-01',-1).slice(0,7)):o.cons?'sem consumo no mês anterior':'sem consumo lançado no mês'],
+  ['CUC médio',o.cuc!=null?f1(o.cuc)+'%':'—',o.av.length+' avaliaç'+(o.av.length===1?'ão':'ões')+' de uniformidade'],
+  ['Bocais OK',o.ok!=null?f1(o.ok)+'%':'—',o.cf.length+' conferência'+(o.cf.length===1?'':'s')+' · '+o.trocar+' a trocar hoje'],
+  ['Inspeções',String(o.ck.length),o.nc+' não conforme'+(o.nc===1?'':'s')+' · '+o.pend.length+' pendência'+(o.pend.length===1?'':'s')+' aberta'+(o.pend.length===1?'':'s')],
+  ['Vencidas',String(o.venc),'tarefas da cartilha hoje · '+o.prox+' próxima'+(o.prox===1?'':'s')]]);
+ var at=[];if(o.trocar)at.push(['crit',o.trocar+' bocal'+(o.trocar>1?'is':'')+' a trocar','asp']);if(o.venc)at.push(['crit',o.venc+' tarefa'+(o.venc>1?'s':'')+' da cartilha vencida'+(o.venc>1?'s':''),'ct']);if(o.pendV)at.push(['crit',o.pendV+' pendência'+(o.pendV>1?'s':'')+' de checklist com prazo vencido','ck']);if(o.horAtr.length)at.push(['warn',o.horAtr.length+' horímetro'+(o.horAtr.length>1?'s':'')+' sem atualização: '+o.horAtr.map(function(q){return q.nome;}).join(', '),'pivos']);
+ h+='<div class="card"><h3>Atenção hoje<small>'+FZN[unAtual()]+'</small></h3>'+(at.length?'<ul class="rlat">'+at.map(function(x){return '<li><span class="pill '+x[0]+' np">'+(x[0]==='crit'?'Urgente':'Atenção')+'</span> '+esc(x[1])+' <button type="button" class="lk" data-go="'+x[2]+'">Ver</button></li>';}).join('')+'</ul>':'<p class="note" style="margin:0">Nada atrasado.</p>')+'</div>';
+ h+='<div class="card"><h3>Consumo por sistema<small>'+nomeMes(M)+'</small></h3>'+(o.sis.length?'<div class="rlsis">'+hbarras(o.sis.slice(0,12))+'</div>'+(o.sis.length>12?'<p class="crumb">e mais '+(o.sis.length-12)+' sistemas</p>':''):'<p class="note" style="margin:0">Sem consumo no mês.</p>')+'</div>';
+ h+='<div class="g2"><div class="card"><h3>Uniformidade no mês<small>'+o.av.length+'</small></h3>'+(o.av.length?rlTab(['Pivô','Data','#CUC','#CUD'],o.av.map(function(x){var q=pv(x.a.pivo);return '<tr><td>'+esc(q?q.nome:x.a.pivo)+'</td><td>'+fd(x.a.data)+'</td><td class="n"><span class="pill '+cls(x.r.cuh)[0]+' np">'+f1(x.r.cuh)+'%</span></td><td class="n">'+f1(x.r.cud)+'%</td></tr>';})):'<p class="note" style="margin:0">Nenhuma avaliação no mês.</p>')+'</div>';
+ h+='<div class="card"><h3>Conferências de bocais no mês<small>'+o.cf.length+'</small></h3>'+(o.cf.length?rlTab(['Pivô','Data','Situação','#OK','#A trocar'],o.cf.map(function(c){var q=pv(c.pivo),r=cfResumo(c);return '<tr><td>'+esc(q?q.nome:c.pivo)+'</td><td>'+fd(c.ini)+'</td><td>'+stPillCf(c)+'</td><td class="n">'+(r.n?f1(r.ok/r.n*100)+'%':'—')+'</td><td class="n">'+r.ab+'</td></tr>';})):'<p class="note" style="margin:0">Nenhuma conferência no mês.</p>')+'</div></div>';
+ h+='<div class="g2"><div class="card"><h3>Inspeções (checklist) no mês<small>'+o.ck.length+'</small></h3>'+(o.ck.length?rlTab(['Pivô','Data','#Resultado','#Não conformes','Operação'],o.ck.map(function(c){var q=pv(c.pivo),r=ckRes(c);return '<tr><td>'+esc(q?q.nome:c.pivo)+'</td><td>'+fd(c.data)+'</td><td class="n">'+(r.pct!=null?f1(r.pct)+'%':'—')+'</td><td class="n">'+r.n+'</td><td>'+(c.apto?'<span class="pill ok np">Apto</span>':'<span class="pill crit np">Inapto</span>')+'</td></tr>';})):'<p class="note" style="margin:0">Nenhuma inspeção no mês.</p>')+'</div>';
+ h+='<div class="card"><h3>Manutenções registradas no mês<small>'+o.mt.length+'</small></h3>'+(o.mt.length?rlTab(['Pivô','Data','#Tarefas','Responsável'],o.mt.map(function(x){var q=pv(x.pivo);return '<tr><td>'+esc(q?q.nome:x.pivo)+'</td><td>'+fd(x.data)+'</td><td class="n">'+((x.tarefas||[]).length)+'</td><td>'+esc(x.resp||'')+'</td></tr>';})):'<p class="note" style="margin:0">Nenhuma manutenção registrada no mês.</p>')+'</div></div>';
+ return h;}
+function buildPDFres(){var M=S.rlM||today().slice(0,7),o=rlDados(M),pdf=PDF().page(),y=50,G='0.29 0.36 0.32';
+ pdf.text(40,y,'IrrigaManager · Resumo do mês',10,{color:G});y+=22;pdf.text(40,y,FZN[unAtual()]+' · '+nomeMes(M),18,{bold:true});y+=16;pdf.text(40,y,'Gerado em '+fd(today()),9,{color:G});y+=26;
+ var k=[['Consumo do mês',o.cons?m3(o.cons):'-'],['CUC médio',o.cuc!=null?f1(o.cuc)+'%':'-'],['Bocais OK',o.ok!=null?f1(o.ok)+'%':'-'],['Inspeções',String(o.ck.length)],['Tarefas vencidas',String(o.venc)]];
+ k.forEach(function(x,i){pdf.text(40+i*104,y,x[0],8.5,{color:G});pdf.text(40+i*104,y+16,x[1],12,{bold:true});});y+=42;
+ function sec(t){if(y>740){pdf.page();y=50;}pdf.text(40,y,t,11,{bold:true});y+=6;pdf.line(40,y,555,y);y+=14;}
+ function lin(cols,xs){if(y>800){pdf.page();y=50;}cols.forEach(function(c,i){pdf.text(xs[i],y,String(c),9.5);});y+=14;}
+ sec('Atenção hoje');var at=0;if(o.trocar){lin([o.trocar+' bocal(is) a trocar'],[46]);at++;}if(o.venc){lin([o.venc+' tarefa(s) da cartilha vencida(s)'],[46]);at++;}if(o.pendV){lin([o.pendV+' pendência(s) de checklist com prazo vencido'],[46]);at++;}if(o.horAtr.length){lin([o.horAtr.length+' horímetro(s) sem atualização: '+o.horAtr.map(function(q){return q.nome;}).join(', ')],[46]);at++;}if(!at)lin(['Nada atrasado.'],[46]);y+=8;
+ sec('Consumo por sistema');if(!o.sis.length)lin(['Sem consumo no mês.'],[46]);o.sis.forEach(function(x){lin([x[0],m3(x[1])],[46,300]);});y+=8;
+ sec('Uniformidade');if(!o.av.length)lin(['Nenhuma avaliação no mês.'],[46]);o.av.forEach(function(x){var q=pv(x.a.pivo);lin([q?q.nome:x.a.pivo,fd(x.a.data),'CUC '+f1(x.r.cuh)+'%','CUD '+f1(x.r.cud)+'%'],[46,200,300,400]);});y+=8;
+ sec('Conferências de bocais');if(!o.cf.length)lin(['Nenhuma conferência no mês.'],[46]);o.cf.forEach(function(c){var q=pv(c.pivo),r=cfResumo(c);lin([q?q.nome:c.pivo,fd(c.ini),c.status==='finalizada'?'finalizada':'aberta',(r.n?f1(r.ok/r.n*100)+'% OK':'-'),r.ab+' a trocar'],[46,200,300,400,480]);});y+=8;
+ sec('Inspeções (checklist)');if(!o.ck.length)lin(['Nenhuma inspeção no mês.'],[46]);o.ck.forEach(function(c){var q=pv(c.pivo),r=ckRes(c);lin([q?q.nome:c.pivo,fd(c.data),(r.pct!=null?f1(r.pct)+'%':'-'),r.n+' NC',c.apto?'Apto':'Inapto'],[46,200,300,400,480]);});y+=8;
+ sec('Manutenções registradas');if(!o.mt.length)lin(['Nenhuma manutenção registrada no mês.'],[46]);o.mt.forEach(function(x){var q=pv(x.pivo);lin([q?q.nome:x.pivo,fd(x.data),(x.tarefas||[]).length+' tarefa(s)',x.resp||''],[46,200,300,400]);});
+ return pdf.build();}
+
+function vCfg(){return vCfg0()+(unAtual()==='lim'?'':cardJag());}
 function vCfg0(){
  var c=CFG;function f(id,l,v,u,h){return '<label class="fl"><span>'+l+(u?' ('+u+')':'')+'</span><input id="'+id+'" inputmode="decimal" value="'+esc(nf(v,v%1?1:0))+'">'+(h?'<small>'+h+'</small>':'')+'</label>';}
  return '<div class="card" style="max-width:720px"><h3>Parâmetros<small>valem para toda a equipe</small></h3><div class="form"><div class="fg">'+
@@ -581,20 +786,24 @@ function vCfg0(){
 }
 
 // ---------- render ----------
-var VIEWS={mapa:['map','Mapa'],pivos:['list','Pivôs'],unif:['drop','Uniformidade','Uniform.'],irr:['irr','Irrigação','Irrig.'],ck:['ck','Checklist'],asp:['spr','Aspersores','Aspers.'],ct:['wr','Cartilha'],cfg:['gear','Configurações','Config.']};
+var VIEWS={xia:['ia','X-IA · Irrigação inteligente','X-IA'],mapa:['map','Mapa'],pivos:['list','Pivôs'],unif:['drop','Uniformidade de irrigação','Uniform.'],irr:['irr','Gestão de irrigação','Gestão'],ck:['ck','Checklist'],asp:['spr','Aspersores','Aspers.'],ct:['wr','Cartilha de manutenção','Cartilha'],rel:['rep','Relatórios'],cfg:['gear','Configurações','Config.']};
+// no celular a barra de baixo mostra estes; os outros ficam em "Mais"
+var MFIX=['irr','mapa','pivos','xia','rel'];
 var rq=false;
 function schedule(){if(rq)return;rq=true;requestAnimationFrame(function(){rq=false;render();});}
 function render(){
  var ae=document.activeElement,fid=ae&&ae.id&&$('main').contains(ae)?ae.id:null,sel=fid&&ae.selectionStart!=null?[ae.selectionStart,ae.selectionEnd]:null;
- $('rail').innerHTML='<div class="brand" title="IrrigaManager">'+ic('logo')+'</div>'+Object.keys(VIEWS).map(function(k){return '<button type="button" data-go="'+k+'" class="'+(S.view===k?'on':'')+'"'+(S.view===k?' aria-current="page"':'')+'>'+ic(VIEWS[k][0],'')+(VIEWS[k][2]?'<span class="lg">'+VIEWS[k][1]+'</span><span class="sh">'+VIEWS[k][2]+'</span>':VIEWS[k][1])+'</button>';}).join('')+'<button type="button" disabled title="Próxima etapa">'+ic('fl','')+'Ações</button><span class="sp"></span>';
- var top='<div class="top"><div><span class="crumb">IrrigaManager</span><h1>'+VIEWS[S.view][1]+'</h1></div><div class="tops">'+sinoBtn()+temaBtn()+'</div>'+(S.nOpen?sinoPainel():'')+'</div>';
+ var rb=function(k){var v=VIEWS[k];return '<button type="button" data-go="'+k+'" class="'+(S.view===k?'on':'')+(MFIX.indexOf(k)<0?' mx':'')+'"'+(S.view===k?' aria-current="page"':'')+' title="'+v[1]+'">'+ic(v[0],'')+'<span class="lg">'+v[1]+'</span><span class="sh">'+(v[2]||v[1])+'</span></button>';};
+ var extra=MFIX.indexOf(S.view)<0;
+ $('rail').innerHTML='<div class="brand" title="IrrigaManager">'+ic('logo')+'<span class="bnm">IrrigaManager</span></div><div class="fzr">'+fzCard()+'</div>'+Object.keys(VIEWS).filter(function(k){return k!=='cfg';}).map(rb).join('')+'<span class="sp"></span>'+rb('cfg')+'<button type="button" class="mais'+(S.mais||extra?' on':'')+'" data-act="mais" aria-expanded="'+!!S.mais+'">'+ic('mais','')+'<span class="sh">'+(extra?(VIEWS[S.view][2]||VIEWS[S.view][1]):'Mais')+'</span></button>'+(S.mais?maisSheet():'');
+ var top='<div class="top"><div><span class="crumb fzt">'+(unAtual()==='all'?'Limoeiro do Norte e Jaguaruana':FZN[unAtual()])+'</span><h1>'+VIEWS[S.view][1]+'</h1></div><div class="tops"><span class="fzm">'+unSeg('unm')+'</span>'+sinoBtn()+temaBtn()+'</div>'+(S.nOpen?sinoPainel():'')+'</div>';
  var bn='';
  if(S.mode==='loading')bn+='<div class="banner">Carregando os dados…</div>';
  if(S.mode==='local')bn+='<div class="banner warn"><b>Modo local.</b> Os dados ficam só neste navegador. Abra a página pelo Claude para compartilhar com a equipe.</div>';
  if(S.stale)bn+='<div class="banner warn">Os dados ainda não chegaram do servidor ou podem estar desatualizados.</div>';
  if(S.ro)bn+='<div class="banner warn">Seu acesso a esta página é só de leitura: você vê tudo, mas não salva.</div>';
  if(S.pend.length)bn+='<div class="banner warn"><b>'+S.pend.length+' registro(s) guardado(s) no aparelho</b> aguardando conexão.<button class="b2" data-act="enviarPend">Enviar agora</button></div>';
- var body=S.view==='mapa'?vMapa():S.view==='pivos'?vPivos():S.view==='unif'?vUnif():S.view==='ck'?vCk():S.view==='asp'?vAsp():S.view==='ct'?vCt():S.view==='irr'?vIrr():vCfg();
+ var body=(S.view==='xia'?vXia():S.view==='rel'?vRel():S.view==='mapa'?vMapa():S.view==='pivos'?vPivos():S.view==='unif'?vUnif():S.view==='ck'?vCk():S.view==='asp'?vAsp():S.view==='ct'?vCt():S.view==='irr'?vIrr():vCfg());
  $('main').innerHTML=top+bn+body;
  if(S.view==='mapa'){var mb=$('mapbox');if(mb){mb.insertBefore(mapImg(S.area),mb.firstChild);overlay();}}
  if(fid&&$(fid)){var e=$(fid);e.focus();if(sel)try{e.setSelectionRange(sel[0],sel[1]);}catch(x){}}
@@ -611,14 +820,14 @@ function nomeMes(m){var M=['janeiro','fevereiro','março','abril','maio','junho'
 function notifs(){var a=[],p=[],hj=today(),dis=nDis();
  if(S.drAval){var pa=pv(S.drAval.pivo);a.push({k:'aval',ic:'drop',t:'Avaliação de uniformidade em andamento',x:(pa?pa.nome:'pivô')+' · coletor '+(S.drAval.k||1)+' de '+S.drAval.n,go:'continuar',can:'descAval'});}
  if(S.drCk){var pk=pv(S.drCk.pivo);a.push({k:'ck',ic:'ck',t:'Inspeção (checklist) em andamento',x:(pk?pk.nome:'pivô')+' · '+S.drCk.itens.filter(function(i){return i.r;}).length+' de '+S.drCk.itens.length+' itens',go:'continuarCk',can:'descCk'});}
- var vistos={};P.forEach(function(q){var ab=confAberta(q.id);if(ab){vistos[q.id]=1;var d=aspDe(q.id),loc=(S.drConf||[]).filter(function(c){return c.id===ab.id;})[0],n=loc?Object.keys(loc.itens).length:cfResumo(ab).n;a.push({k:'cf'+ab.id,ic:'spr',t:'Conferência de bocais aberta',x:q.nome+' · '+n+' de '+(ab.total||(d?cfSaidas(d).length:''))+' saídas · desde '+fd(ab.ini)+(ab.ini<hj?' (o ideal é terminar no dia)':''),go:'confNova',gid:q.id,can:'confCan',cid:ab.id,warn:ab.ini<hj});}});
- (S.drConf||[]).forEach(function(c){if(vistos[c.pivo]||(D.conferencias[c.id]&&D.conferencias[c.id].status!=='aberta'))return;var q=pv(c.pivo),d=aspDe(c.pivo);a.push({k:'cfl'+c.pivo,ic:'spr',t:'Conferência de bocais não salva',x:(q?q.nome:c.pivo)+' · '+Object.keys(c.itens).length+' de '+(d?cfSaidas(d).length:'')+' saídas, só neste aparelho',go:'confNova',gid:c.pivo,can:'descConf',cid:c.pivo,warn:true});});
+ var vistos={};PALL.forEach(function(q){var ab=confAberta(q.id);if(ab){vistos[q.id]=1;var d=aspDe(q.id),loc=(S.drConf||[]).filter(function(c){return c.id===ab.id;})[0],n=loc?Object.keys(loc.itens).length:cfResumo(ab).n;a.push({k:'cf'+ab.id,ic:'spr',t:'Conferência de bocais aberta',x:pnm(q)+' · '+n+' de '+(ab.total||(d?cfSaidas(d).length:''))+' saídas · desde '+fd(ab.ini)+(ab.ini<hj?' (o ideal é terminar no dia)':''),go:'confNova',gid:q.id,can:'confCan',cid:ab.id,warn:ab.ini<hj});}});
+ (S.drConf||[]).forEach(function(c){if(vistos[c.pivo]||(D.conferencias[c.id]&&D.conferencias[c.id].status!=='aberta'))return;var q=pv(c.pivo),d=aspDe(c.pivo);a.push({k:'cfl'+c.pivo,ic:'spr',t:'Conferência de bocais não salva',x:(q?pnm(q):c.pivo)+' · '+Object.keys(c.itens).length+' de '+(d?cfSaidas(d).length:'')+' saídas, só neste aparelho',go:'confNova',gid:c.pivo,can:'descConf',cid:c.pivo,warn:true});});
  var pt=pendTotal();if(pt.length){var tot=pt.reduce(function(s,x){return s+x.n;},0);p.push({k:'troca|'+tot,ic:'spr',st:'crit',t:tot+(tot>1?' bocais':' bocal')+' a trocar',x:pt.map(function(x){return x.p.nome+' ('+x.n+')';}).join(' · '),go:'pendVer',gid:pt[0].c.id});}
- var cv=[],cp=[],nv=0,np=0;P.filter(function(q){return q.ativo!==false;}).forEach(function(q){var st=stPivo(q);if(st.n.crit){cv.push(q.nome+' ('+st.n.crit+')');nv+=st.n.crit;}if(st.n.warn){cp.push(q.nome+' ('+st.n.warn+')');np+=st.n.warn;}});
+ var cv=[],cp=[],nv=0,np=0;PALL.filter(function(q){return q.ativo!==false;}).forEach(function(q){var st=stPivo(q);if(st.n.crit){cv.push(pnm(q)+' ('+st.n.crit+')');nv+=st.n.crit;}if(st.n.warn){cp.push(pnm(q)+' ('+st.n.warn+')');np+=st.n.warn;}});
  if(nv)p.push({k:'ctv|'+nv,ic:'wr',st:'crit',t:nv+' tarefa'+(nv>1?'s':'')+' da cartilha vencida'+(nv>1?'s':''),x:cv.join(' · '),go:'nIr',gid:'ct'});
  if(np)p.push({k:'ctp|'+np,ic:'wr',st:'warn',t:np+' tarefa'+(np>1?'s':'')+' da cartilha próxima'+(np>1?'s':''),x:cp.join(' · '),go:'nIr',gid:'ct'});
- var hd=CFG.horAviso||7,hv=P.filter(function(q){if(q.ativo===false)return false;var h=horAtual(q.id);return !h||diasEntre(h.data,hj)>hd;});
- if(hv.length)p.push({k:'hor|'+hj,ic:'list',st:'warn',t:hv.length+' horímetro'+(hv.length>1?'s':'')+' sem atualização há mais de '+hd+' dias',x:hv.map(function(q){return q.nome;}).join(' · '),go:'nIr',gid:'hor'});
+ var hd=CFG.horAviso||7,hv=PALL.filter(function(q){if(q.ativo===false)return false;var h=horAtual(q.id);return !h||diasEntre(h.data,hj)>hd;});
+ if(hv.length)p.push({k:'hor|'+hj,ic:'list',st:'warn',t:hv.length+' horímetro'+(hv.length>1?'s':'')+' sem atualização há mais de '+hd+' dias',x:hv.map(function(q){return pnm(q);}).join(' · '),go:'nIr',gid:'hor'});
  var de30=addDias(hj,-30),ic=irrItens().filter(function(x){return x.d>=de30&&(x.av==='susp'||x.av==='sem')&&!x.x;});
  if(ic.length)p.push({k:'irr|'+ic.length,ic:'irr',st:'warn',t:ic.length+' apontamento'+(ic.length>1?'s':'')+' de irrigação para conferir',x:'últimos 30 dias · leitura suspeita ou sem leitura do hidrômetro',go:'nIr',gid:'irrc'});
  if(S.canEdit){var am=irArqPend(),ms=Object.keys(am).sort();if(ms.length)p.push({k:'arq|'+ms.join(','),ic:'irr',st:'mut',t:'Mês fechado sem arquivar',x:ms.map(function(m){return nomeMes(m)+' ('+am[m]+' apontamentos)';}).join(' · '),go:'nIr',gid:'irra'});}
@@ -657,6 +866,7 @@ applyTheme();
 document.addEventListener('click',function(e){
  if(S.nOpen&&!e.target.closest('.npan,.bell')){S.nOpen=false;S.cfmDesc=null;schedule();}
  if(S.pop&&!e.target.closest('.pwrap')){S.pop=null;schedule();}
+ if(S.mais&&!e.target.closest('.msheet,.mais')){S.mais=false;schedule();}
  var t=e.target.closest('button,[data-go],[data-p],tr[data-go],tr[data-gock],tr[data-asps],#aspSvg');if(!t)return;
  if(t.closest('#wiz'))return;
  if(t.getAttribute('data-nf')){S.nOpen=false;schedule();}
@@ -669,9 +879,10 @@ document.addEventListener('click',function(e){
  if(t.tagName==='TR'&&t.hasAttribute('data-gock')){S.cA=t.getAttribute('data-gock');S.cfmDel=null;schedule();return;}
  if(t.hasAttribute('data-cm')){var q2=t.getAttribute('data-cm').split('|'),k2=+q2[0],d2=+q2[1],L2=S.ckEdit,x2=L2[k2];L2[k2]=L2[k2+d2];L2[k2+d2]=x2;schedule();return;}
  if(t.hasAttribute('data-cdel')){S.ckEdit.splice(+t.getAttribute('data-cdel'),1);schedule();return;}
- if(t.hasAttribute('data-un')){S.pop=null;S.un=t.getAttribute('data-un');lsSet('im-un',S.un);S.irjOpen=null;if(S.irF)S.irF.s='';schedule();return;}
+ if(t.hasAttribute('data-un')){S.pop=null;S.un=t.getAttribute('data-un');S.irjOpen=null;if(S.irF)S.irF.s='';derive();schedule();return;}
  if(t.hasAttribute('data-irs')){S.irS=t.getAttribute('data-irs');S.cfmDel=null;schedule();return;}
  if(t.hasAttribute('data-irr')){S.irR=t.getAttribute('data-irr');schedule();return;}
+ if(t.hasAttribute('data-rls')){S.rlS=t.getAttribute('data-rls');schedule();return;}
  if(t.hasAttribute('data-iry')){S.irY=t.getAttribute('data-iry');if(S.irR==='lam')S.irR='mes';schedule();return;}
  if(t.hasAttribute('data-irp')){var ip=t.getAttribute('data-irp'),F=irFiltro(),hj=today();if(ip==='7'){F.de=addDias(hj,-6);F.ate=hj;}else if(ip==='mes'){F.de=hj.slice(0,8)+'01';F.ate=hj;}else if(ip==='ant'){var pm=addDias(hj.slice(0,8)+'01',-1);F.de=pm.slice(0,8)+'01';F.ate=pm;}else{F.de='2023-01-01';F.ate=hj;}S.irLim=300;schedule();return;}
  if(t.hasAttribute('data-tp')){S.tP=t.getAttribute('data-tp');S.sel=S.tP;S.tMode='p';S.cfmDel=null;schedule();return;}
@@ -687,7 +898,7 @@ document.addEventListener('click',function(e){
  if(t.hasAttribute('data-ev')){S.uA=t.getAttribute('data-ev');S.cfmDel=null;schedule();return;}
  if(t.tagName==='TR'&&t.hasAttribute('data-go')&&S.view==='unif'){S.uA=t.getAttribute('data-go');S.cfmDel=null;schedule();return;}
  if(t.hasAttribute('data-sel')){S.sel=t.getAttribute('data-sel');schedule();return;}
- if(t.hasAttribute('data-go')&&t.tagName==='BUTTON'){S.view=t.getAttribute('data-go');if(t.getAttribute('data-id')){S.sel=S.uP=S.cP=S.aP=S.tP=t.getAttribute('data-id');if(S.view==='ct')S.tMode='p';S.uA=null;S.cA=null;S.aspS=null;S.aspIn='';}if(S.view==='mapa'){var q=pv(S.sel);if(q)S.area=q.area||1;}S.cfmDel=null;schedule();window.scrollTo(0,0);return;}
+ if(t.hasAttribute('data-go')&&t.tagName==='BUTTON'){S.mais=false;S.view=t.getAttribute('data-go');if(t.getAttribute('data-id')){S.sel=S.uP=S.cP=S.aP=S.tP=t.getAttribute('data-id');if(S.view==='ct')S.tMode='p';S.uA=null;S.cA=null;S.aspS=null;S.aspIn='';}if(S.view==='mapa'){var q=pv(S.sel);if(q)S.area=q.area||1;}S.cfmDel=null;schedule();window.scrollTo(0,0);return;}
  if(t.hasAttribute('data-p')&&!S.ed){var pid=t.getAttribute('data-p'),tt=+t.getAttribute('data-t')||0;S.selT=(pid===S.sel&&tt&&S.selT===tt)?0:tt;S.sel=pid;schedule();return;}
  var act=t.getAttribute('data-act');if(!act)return;var id=t.getAttribute('data-id');
  if(act==='horimetro')dlgHorimetro(id||S.sel);
@@ -695,6 +906,13 @@ document.addEventListener('click',function(e){
  else if(act==='novoPivo')dlgPivo(null);
  else if(act==='editPivo')dlgPivo(id);
  else if(act==='novaAval')abrirWizard(id||S.sel);
+ else if(act==='xiaAna'){xiaAnalise();}
+ else if(act==='xiaSug'){xiaPergunta(t.getAttribute('data-q'));}
+ else if(act==='xiaLimpar'){var X0=xiaSt();X0.msgs=[];X0.q='';schedule();}
+ else if(act==='xiaGo'){var g2=String(t.getAttribute('data-id')).split(':');S.view=g2[0];if(g2[0]==='irr'){S.irS=g2[1]==='lan'?'lan':'rel';if(g2[1]==='sem')S.irR='sem';}schedule();window.scrollTo(0,0);}
+ else if(act==='mais'){S.mais=!S.mais;S.pop=null;S.nOpen=false;schedule();}
+ else if(act==='rlMes'){S.rlM=addMeses((S.rlM||today().slice(0,7))+'-01',+t.getAttribute('data-d')).slice(0,7);schedule();}
+ else if(act==='rlPdf'){try{salvarArquivo('Resumo do mes '+(S.rlM||today().slice(0,7))+' '+FZN[unAtual()]+'.pdf',new Blob([buildPDFres()],{type:'application/pdf'}));}catch(e){toast('Erro ao gerar o PDF.','crit');}}
  else if(act==='sino'){S.pop=null;S.nOpen=!S.nOpen;S.cfmDesc=null;schedule();}
  else if(act==='nIr')nIr(id);
  else if(act==='nDis'){var dd=nDis();dd[id]=today();Object.keys(dd).forEach(function(k){if(dd[k]<today())delete dd[k];});lsSet('im-ndis',JSON.stringify(dd));schedule();}
@@ -763,7 +981,8 @@ document.addEventListener('click',function(e){
   else del('leituras',id).then(function(){toast('Leitura excluída.');}).catch(function(e){toast(errMsg(e),'crit');});
  }
 });
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&S.pop){var popv=S.pop;S.pop=null;schedule();setTimeout(function(){var b=document.querySelector('[data-pop="'+popv+'"]');if(b)b.focus();},30);return;}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&S.mais){S.mais=false;schedule();return;}
+ if(e.key==='Escape'&&S.pop){var popv=S.pop;S.pop=null;schedule();setTimeout(function(){var b=document.querySelector('[data-pop="'+popv+'"]');if(b)b.focus();},30);return;}
  if(S.pop&&(e.key==='ArrowDown'||e.key==='ArrowUp')&&e.target.closest&&e.target.closest('.pmen')){e.preventDefault();var its=[].slice.call(e.target.closest('.pmen').querySelectorAll('button')),ix=its.indexOf(e.target.closest('button'));var nx=its[(ix+(e.key==='ArrowDown'?1:its.length-1))%its.length];if(nx)nx.focus();return;}
  if(e.key==='Escape'&&S.nOpen){S.nOpen=false;schedule();var b=document.querySelector('.bell');if(b)b.focus();return;}var t=e.target;if((e.key==='Enter'||e.key===' ')&&t.getAttribute&&t.getAttribute('data-p')&&!S.ed){e.preventDefault();t.click();}
  if(e.key==='Escape'&&$('modal').innerHTML){closeModal();}});
@@ -780,6 +999,9 @@ document.addEventListener('change',function(e){var t=e.target;
  var ce=t.getAttribute&&t.getAttribute('data-ce');if(ce){var q=ce.split('|');if(t.type==='checkbox')S.ckEdit[+q[0]].crit=t.checked;schedule();}
  if(t.id==='eO'||t.id==='eR'){var p=pv(S.sel);if(!p)return;saveGeom(p.id,t.id==='eO'?{o:Math.round(num(t.value)||0)%360}:{r:+t.value});}
 });
+document.addEventListener('submit',function(e){if(e.target&&e.target.id==='xiaForm'){e.preventDefault();var ta=document.getElementById('xiaQ');xiaPergunta(ta?ta.value:'');}});
+document.addEventListener('keydown',function(e){if(e.target&&e.target.id==='xiaQ'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();xiaPergunta(e.target.value);}});
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='xiaQ'){xiaSt().q=e.target.value;}});
 document.addEventListener('input',function(e){var t=e.target;if(t&&(t.id==='irjHi'||t.id==='irjHf'||t.id==='irjObs'||t.id==='irjR')){var sj=irjEstado();sj[{irjHi:'hi',irjHf:'hf',irjObs:'obs',irjR:'resp'}[t.id]]=t.value;irjSalvaRasc();if(t.id==='irjHi'||t.id==='irjHf')irjAtualiza();return;}var jl=t&&t.getAttribute&&t.getAttribute('data-jl');if(jl){var qj=jl.split('|'),sj4=irjEstado();sj4.li.forEach(function(l){if(l.k===qj[0])l[qj[1]]=t.value;});irjSalvaRasc();irjAtualiza();return;}var irk=t.getAttribute&&t.getAttribute('data-ir');if(irk&&t.tagName==='INPUT'&&t.type!=='date'){var q6=irk.split('|'),r6=irlEstado().rows.filter(function(r){return r.k===q6[0];})[0];if(r6){r6[q6[1]]=t.value;irlSalvaRasc();irlAtualiza();}return;}if(t.id==='irZap'){irlEstado().txt=t.value;irlSalvaRasc();return;}if(t.id==='irResp'){irlEstado().resp=t.value;irlSalvaRasc();return;}if(t.id==='irQ'){irFiltro().q=t.value.trim();clearTimeout(S.irQt);S.irQt=setTimeout(function(){schedule();setTimeout(function(){var e2=$('irQ');if(e2){e2.focus();e2.setSelectionRange(e2.value.length,e2.value.length);}},30);},350);return;}var te=t.getAttribute&&t.getAttribute('data-te');if(te&&t.type!=='checkbox'){var q5=te.split('|');S.ctEdit[+q5[0]][q5[1]]=t.value;var sv5=document.querySelector('[data-act="ctSave"]');if(sv5&&!S.ro)sv5.disabled=false;return;}if(t.id==='aspQ'){S.aspIn=String(t.value).replace(/\D/g,'');aspResolve();schedule();return;}var ce=t.getAttribute&&t.getAttribute('data-ce');if(ce&&t.type!=='checkbox'){var q=ce.split('|');S.ckEdit[+q[0]][q[1]]=t.value;var sv=document.querySelector('[data-act="ckSave"]');if(sv&&!S.ro)sv.disabled=false;return;}if(t.id==='eR'){var p=pv(S.sel);if(!p)return;D.pivos[p.id]=Object.assign({},D.pivos[p.id],{r:+t.value});derive();overlay();}});
 var drag=null;
 document.addEventListener('pointerdown',function(e){if(!S.ed)return;var el=e.target.closest&&e.target.closest('#ovl [data-p]');if(!el)return;e.preventDefault();S.sel=el.getAttribute('data-p');S.selT=0;drag=S.sel;schedule();});
@@ -809,14 +1031,14 @@ function dlgHorimetro(pid){
   this.disabled=true;put('leituras',id,o).then(function(){closeModal();toast('Leitura salva.');}).catch(function(e){$('hOk').disabled=false;$('hInfo').className='note crit';$('hInfo').textContent=errMsg(e);});};
 }
 function dlgPivo(id){
- var p=id?pv(id):null,o=p||{nome:'',fazenda:AREA[S.area],area:S.area,q:['','','',''],laminaRec:CFG.laminaRec,ativo:true};
- modal(p?'Editar '+esc(p.nome):'Novo pivô','<div class="fg"><label class="fl">Nome<input id="pN" value="'+esc(o.nome)+'" maxlength="40"></label><label class="fl">Área do mapa<select id="pA"><option value="1"'+((o.area||1)===1?' selected':'')+'>Área RU</option><option value="2"'+(o.area===2?' selected':'')+'>Área JD</option></select></label><label class="fl">Fazenda<input id="pF" value="'+esc(o.fazenda||'')+'" maxlength="40"></label><label class="fl">Lâmina recomendada (mm)<input id="pL" inputmode="decimal" value="'+esc(nf(o.laminaRec||CFG.laminaRec,1))+'"></label><label class="fl">Comprimento do pivô (m)<input id="pC" inputmode="decimal" value="'+esc(o.comp?nf(o.comp,2):'')+'" placeholder="'+esc(p&&aspDe(p.id)?nf(aspDe(p.id).meta.comprimento,2)+' (carta)':'')+'"><small>'+(p&&aspDe(p.id)?'Em branco, usa o da carta Senninger.':'Usado para calcular os coletores da uniformidade.')+'</small></label><label class="fl">Casa de bomba<input id="pCb" value="'+esc(o.cb||(SIS0[sisKeyDe(id||'')]||{}).cb||'')+'" maxlength="20" placeholder="ex.: CBR03"></label><label class="fl full">Talhões, na ordem do mapa (separados por vírgula)<input id="pQ" value="'+esc((o.q||[]).join(', '))+'"><small>Ex.: RU36, RU37, RU38, RU39 · use dois nomes para um pivô de dois talhões de 180°.</small></label><label class="fl full">Área de cada talhão (ha), na mesma ordem, separadas por ponto e vírgula<input id="pAr" value="'+esc((o.q||[]).map(function(t){var v=(o.areas&&o.areas[t])||AREAS0[t];return v==null?'':md(v);}).join('; '))+'"><small>Usada na irrigação aplicada: consumo = lâmina × área × 10.</small></label><label class="fl full" style="grid-template-columns:auto 1fr;align-items:center;font-weight:600"><input id="pHid" type="checkbox"'+((o.hid!=null?o.hid:(SIS0[sisKeyDe(id||'')]||{}).hid)?' checked':'')+' style="width:20px;height:20px;accent-color:var(--ac)"> Tem hidrômetro de irrigação (consumo pela leitura; sem ele, lâmina × área)</label><label class="fl full" style="grid-template-columns:auto 1fr;align-items:center;font-weight:600"><input id="pAt" type="checkbox"'+(o.ativo!==false?' checked':'')+' style="width:20px;height:20px;accent-color:var(--ac)"> Pivô em operação</label></div><p class="note" id="pInfo">'+(p?'A posição e o raio se ajustam no Mapa, em “Ajustar pivôs”.':'O pivô novo aparece no centro do mapa; depois arraste até o lugar certo em “Ajustar pivôs”.')+'</p>',
+ var p=id?pv(id):null,o=p||{nome:'',fazenda:unAtual()==='jag'?'Jaguaruana':AREA[S.area],area:unAtual()==='jag'?3:S.area,q:['','','',''],laminaRec:CFG.laminaRec,ativo:true};
+ modal(p?'Editar '+esc(p.nome):'Novo pivô','<div class="fg"><label class="fl">Nome<input id="pN" value="'+esc(o.nome)+'" maxlength="40"></label><label class="fl">Área do mapa<select id="pA"><option value="1"'+((o.area||1)===1?' selected':'')+'>Área RU</option><option value="2"'+(o.area===2?' selected':'')+'>Área JD</option><option value="3"'+(+o.area===3?' selected':'')+'>Jaguaruana (sem mapa)</option></select></label><label class="fl">Fazenda<input id="pF" value="'+esc(o.fazenda||'')+'" maxlength="40"></label><label class="fl">Lâmina recomendada (mm)<input id="pL" inputmode="decimal" value="'+esc(nf(o.laminaRec||CFG.laminaRec,1))+'"></label><label class="fl">Comprimento do pivô (m)<input id="pC" inputmode="decimal" value="'+esc(o.comp?nf(o.comp,2):'')+'" placeholder="'+esc(p&&aspDe(p.id)?nf(aspDe(p.id).meta.comprimento,2)+' (carta)':'')+'"><small>'+(p&&aspDe(p.id)?'Em branco, usa o da carta Senninger.':'Usado para calcular os coletores da uniformidade.')+'</small></label><label class="fl">Casa de bomba<input id="pCb" value="'+esc(o.cb||(SIS0[sisKeyDe(id||'')]||{}).cb||'')+'" maxlength="20" placeholder="ex.: CBR03"></label><label class="fl full">Talhões, na ordem do mapa (separados por vírgula)<input id="pQ" value="'+esc((o.q||[]).join(', '))+'"><small>Ex.: RU36, RU37, RU38, RU39 · use dois nomes para um pivô de dois talhões de 180°.</small></label><label class="fl full">Área de cada talhão (ha), na mesma ordem, separadas por ponto e vírgula<input id="pAr" value="'+esc((o.q||[]).map(function(t){var v=(o.areas&&o.areas[t])||AREAS0[t];return v==null?'':md(v);}).join('; '))+'"><small>Usada na irrigação aplicada: consumo = lâmina × área × 10.</small></label><label class="fl full" style="grid-template-columns:auto 1fr;align-items:center;font-weight:600"><input id="pHid" type="checkbox"'+((o.hid!=null?o.hid:(SIS0[sisKeyDe(id||'')]||{}).hid)?' checked':'')+' style="width:20px;height:20px;accent-color:var(--ac)"> Tem hidrômetro de irrigação (consumo pela leitura; sem ele, lâmina × área)</label><label class="fl full" style="grid-template-columns:auto 1fr;align-items:center;font-weight:600"><input id="pAt" type="checkbox"'+(o.ativo!==false?' checked':'')+' style="width:20px;height:20px;accent-color:var(--ac)"> Pivô em operação</label></div><p class="note" id="pInfo">'+(p?'A posição e o raio se ajustam no Mapa, em “Ajustar pivôs”.':'O pivô novo aparece no centro do mapa; depois arraste até o lugar certo em “Ajustar pivôs”.')+'</p>',
  '<button class="b2" data-close="1">Cancelar</button><button class="b1" id="pOk">Salvar</button>');
  $('pOk').onclick=function(){var nome=$('pN').value.trim(),q=$('pQ').value.split(',').map(function(s){return s.trim();}).filter(Boolean),lr=num($('pL').value),a=+$('pA').value;
   if(!nome||!q.length||!lr){$('pInfo').className='note crit';$('pInfo').textContent='Preencha nome, talhões e lâmina recomendada.';return;}
   var nid=id||('p'+nome.replace(/\D/g,'').slice(-3))||uid('p');if(!id&&(D.pivos[nid]||nid==='p'))nid=uid('p');
-  var base=id?D.pivos[id]:{x:Math.round(DIM[a-1][0]/2),y:Math.round(DIM[a-1][1]/2),r:70,o:45};
-  if(id&&(base.area||1)!==a)base=Object.assign({},base,{x:Math.round(DIM[a-1][0]/2),y:Math.round(DIM[a-1][1]/2)});
+  var dm=DIM[a-1]||[0,0],base=id?D.pivos[id]:{x:Math.round(dm[0]/2),y:Math.round(dm[1]/2),r:70,o:45};
+  if(id&&a!==3&&(base.area||1)!==a)base=Object.assign({},base,{x:Math.round(DIM[a-1][0]/2),y:Math.round(DIM[a-1][1]/2)});
   var ars=$('pAr').value.split(';').map(function(x){return x.trim();}),areas={},arOk=true;if(ars.join('')){if(ars.length!==q.length)arOk=false;else ars.forEach(function(x,i){var v=num(x);if(v==null||v<=0)arOk=false;else areas[q[i]]=v;});}
   if(!arOk){$('pInfo').className='note crit';$('pInfo').textContent='Informe uma área para cada talhão, na mesma ordem.';return;}
   var cc=num($('pC').value);var obj=Object.assign({},base,{nome:nome,area:a,fazenda:$('pF').value.trim()||AREA[a],q:q,n:q.length,laminaRec:lr,ativo:$('pAt').checked});if(cc&&cc>0)obj.comp=cc;else delete obj.comp;var cbv=$('pCb').value.trim().toUpperCase();if(cbv)obj.cb=cbv;else delete obj.cb;if(Object.keys(areas).length)obj.areas=areas;else delete obj.areas;obj.hid=$('pHid').checked;
@@ -1234,7 +1456,7 @@ function sisKeyDe(pid){var n=parseInt(String(pid).replace(/\D/g,''),10);return n
 function sisNome(k){var p=SIS0[k]&&SIS0[k].p?pv(SIS0[k].p):null;return p?p.nome:sisDe(k).n;}
 function sisCb(k){var p=SIS0[k]&&SIS0[k].p?pv(SIS0[k].p):null;return (p&&p.cb)||sisDe(k).cb;}
 function sisTal(k){var p=SIS0[k]&&SIS0[k].p?pv(SIS0[k].p):null;return p?(p.q||[]):(SIS0[k]&&SIS0[k].q)||[];}
-function sisLanc(){var a=[];P.forEach(function(p){var k=sisKeyDe(p.id);if(k&&p.ativo!==false)a.push(k);});a.sort(function(x,y){return SISORD.indexOf(x)-SISORD.indexOf(y);});a.push('RU35');return a;}
+function sisLanc(){var a=[];PALL.forEach(function(p){if(pivUn(p)!=='lim')return;var k=sisKeyDe(p.id);if(k&&p.ativo!==false)a.push(k);});a.sort(function(x,y){return SISORD.indexOf(x)-SISORD.indexOf(y);});a.push('RU35');return a;}
 function sisDoTal(tl){var ks=sisLanc();for(var i=0;i<ks.length;i++)if(sisTal(ks[i]).indexOf(tl)>=0)return ks[i];return null;}
 function areaTal(k,tl){if(SIS0[k]&&SIS0[k].u==='jag'){var jt=jagTal(k,tl);return jt&&jt.ha?+jt.ha:null;}var p=SIS0[k]&&SIS0[k].p?pv(SIS0[k].p):null;if(p&&p.areas&&p.areas[tl])return +p.areas[tl];return AREAS0[tl]||null;}
 function fatorHid(k){return (k&&SIS0[k]&&SIS0[k].fh)||CFG.fatorHid||10;}
@@ -1277,7 +1499,7 @@ function irrResumoPivo(p){var k=sisKeyDe(p.id),it=irrItens(),u=null;for(var i=it
 
 // ----- tela -----
 function vIrr(){
- var sub=S.irS||'rel',h='<div class="top" style="align-items:flex-end"><span class="seg" role="group" aria-label="Seção"><button type="button" data-irs="lan" aria-pressed="'+(sub==='lan')+'">Lançar</button><button type="button" data-irs="apo" aria-pressed="'+(sub==='apo')+'">Apontamentos</button><button type="button" data-irs="rel" aria-pressed="'+(sub==='rel')+'">Relatórios</button></span>'+unSeg()+'</div>';
+ var sub=S.irS||'rel',h='<div class="utabs" role="group" aria-label="Seção"><button type="button" data-irs="lan" aria-pressed="'+(sub==='lan')+'">Lançar</button><button type="button" data-irs="apo" aria-pressed="'+(sub==='apo')+'">Apontamentos</button><button type="button" data-irs="rel" aria-pressed="'+(sub==='rel')+'">Relatórios</button></div>';
  return h+(sub==='lan'?irrLancar():sub==='apo'?irrApont():irrRel());}
 
 // lançar (escritório)
@@ -1481,12 +1703,15 @@ function jagModo(){return JAGM().div==='area'?'area':'vazao';}
 function jagRegistra(){
  Object.keys(SIS0).forEach(function(k){if(SIS0[k].u==='jag')delete SIS0[k];});
  (JAGM().proj||[]).forEach(function(p){SIS0[p.k]={n:p.n,cb:p.cb,u:'jag',hid:1,fh:+p.fh||1,q:(p.tal||[]).map(function(t){return t.t;}),old:p.ativo===false?1:0};if(SISORD.indexOf(p.k)<0)SISORD.push(p.k);});}
-function unAtual(){return S.un||lsGet('im-un')||'lim';}
+function unAtual(){return S.un||'lim';}
 function unNome(u){for(var i=0;i<UNS.length;i++)if(UNS[i][0]===u)return UNS[i][1];return u;}
 function sisUn(k){return (SIS0[k]&&SIS0[k].u)||(/^J[A-Z0-9]{2}$/.test(String(k))?'jag':'lim');}
 function unOk(k){var u=unAtual();return u==='all'||sisUn(k)===u;}
-var UNSUB={lim:'pivôs RU e JD',jag:'projetos por casa de bomba',all:'soma das duas unidades'};
-function unSeg(){var u=unAtual(),o=S.pop==='un',cur=UNS.filter(function(x){return x[0]===u;})[0]||UNS[0];return '<span class="pwrap"><button type="button" class="unb'+(o?' on':'')+'" data-pop="un" aria-haspopup="menu" aria-expanded="'+o+'" aria-label="Unidade: '+cur[1]+'"><small>Unidade</small><b>'+cur[1]+'</b><i class="chv">▾</i></button>'+(o?popMenu('un','Unidade',UNS.map(function(x){return popItem('data-un',x[0],u===x[0],'',x[1],UNSUB[x[0]]);})):'')+'</span>';}
+var UNSUB={lim:'',jag:'',all:''};
+// nome da fazenda no seletor e acima do título
+var FZN={lim:'Limoeiro do Norte',jag:'Jaguaruana',all:'Todas'};
+function unSeg(key){key=key||'un';var u=unAtual(),o=S.pop===key,cur=UNS.filter(function(x){return x[0]===u;})[0]||UNS[0];return '<span class="pwrap"><button type="button" class="unb'+(o?' on':'')+'" data-pop="'+key+'" aria-haspopup="menu" aria-expanded="'+o+'" aria-label="Fazenda: '+FZN[u]+'"><small>Fazenda</small><b>'+FZN[u]+'</b><i class="chv">▾</i></button>'+(o?popMenu(key,'Fazenda',UNS.map(function(x){return popItem('data-un',x[0],u===x[0],'',FZN[x[0]],'');})):'')+'</span>';}
+function fzCard(){var u=unAtual(),o=S.pop==='un',cur=UNS.filter(function(x){return x[0]===u;})[0]||UNS[0];return '<span class="pwrap fzw"><button type="button" class="fzc'+(o?' on':'')+'" data-pop="un" aria-haspopup="menu" aria-expanded="'+o+'" aria-label="Fazenda: '+FZN[u]+'" title="'+FZN[u]+'">'+ic('pin','')+'<span><b>'+FZN[u]+'</b></span><i class="chv">▾</i></button>'+(o?popMenu('un','Fazenda',UNS.map(function(x){return popItem('data-un',x[0],u===x[0],'',FZN[x[0]],'');})):'')+'</span>';}
 function hm(s){var m=String(s||'').match(/^(\d{1,2}):(\d{2})/);return m?(+m[1])*60+(+m[2]):null;}
 function jagHoras(l){var a=hm(l.a),b=hm(l.b);if(a==null||b==null)return null;var h=(b-a)/60;if(h<=0)h+=24;return Math.round(h*1000)/1000;}
 function hTxt(h){if(h==null)return '—';var m=Math.round(h*60);return Math.floor(m/60)+':'+pad(m%60)+' h';}
@@ -2309,7 +2534,7 @@ function nomeArq(a,ext){var p=pv(a.pivo);return 'Uniformidade '+(p?p.nome:'pivo'
 function exportPDF(id){var a=D.avaliacoes[id];if(!a)return;var o=Object.assign({id:id},a);try{salvarArquivo(nomeArq(o,'pdf'),new Blob([buildPDF(o)],{type:'application/pdf'}));}catch(e){toast('Erro ao gerar o PDF.','crit');}}
 function exportXLSX(id){var a=D.avaliacoes[id];if(!a)return;var o=Object.assign({id:id},a);try{salvarArquivo(nomeArq(o,'xlsx'),xlsxAval(o));}catch(e){toast('Erro ao gerar o Excel.','crit');}}
 
-window.__im={kvSet:kvSet,kvGet:kvGet,refreshDraftBanner:refreshDraftBanner,notifs:notifs,anot:anot,aspDe:aspDe,saidaDe:saidaDe,mm64:mm64,ckRes:ckRes,buildPDFck:buildPDFck,xlsxCk:xlsxCk,CK0:CK0,calc:calc,buildPDF:buildPDF,xlsxAval:xlsxAval,D:D,S:S,derive:derive,parseZap:parseZap,irrCons:irrCons,irrDia:irrDia,irrItens:irrItens,agrega:agrega,isoSem:isoSem,sisCb:sisCb,areaTal:areaTal,stPivo:stPivo,stTarefa:stTarefa,CTM:CTM,CT0:CT0,horAtual:horAtual,addMeses:addMeses,buildPDFct:buildPDFct,xlsxCt:xlsxCt,put:put};
+window.__im={sisLanc:function(){return sisLanc();},kvSet:kvSet,kvGet:kvGet,refreshDraftBanner:refreshDraftBanner,notifs:notifs,anot:anot,aspDe:aspDe,saidaDe:saidaDe,mm64:mm64,ckRes:ckRes,buildPDFck:buildPDFck,xlsxCk:xlsxCk,CK0:CK0,calc:calc,buildPDF:buildPDF,xlsxAval:xlsxAval,D:D,S:S,derive:derive,parseZap:parseZap,irrCons:irrCons,irrDia:irrDia,irrItens:irrItens,agrega:agrega,isoSem:isoSem,sisCb:sisCb,areaTal:areaTal,stPivo:stPivo,stTarefa:stTarefa,CTM:CTM,CT0:CT0,horAtual:horAtual,addMeses:addMeses,buildPDFct:buildPDFct,xlsxCt:xlsxCt,put:put};
 boot();refreshDraftBanner();schedule();
 })();
 </script>

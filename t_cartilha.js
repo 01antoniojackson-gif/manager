@@ -4,6 +4,9 @@ const path = require('path');
 const fs = require('fs');
 const { chromium } = require('playwright');
 
+// abre uma aba pelo menu; no celular, as que não estão na barra ficam em "Mais"
+async function vai(pg, v) { const b = pg.locator('.rail > [data-go="' + v + '"]'); if (await b.isVisible()) return b.click(); await pg.click('.rail .mais'); await pg.waitForTimeout(60); return pg.click('.msheet [data-go="' + v + '"]'); }
+
 const APP = 'file://' + path.resolve(__dirname, '../../index.html');
 const SAIDA = path.resolve(__dirname, 'saida');
 const FOTO = path.resolve(__dirname, '../../assets/mapa-area-ru.jpg');
@@ -22,7 +25,7 @@ function dia(n) { const d = new Date(Date.now() + n * 864e5); return d.getFullYe
   const st = (pid, tid) => pg.evaluate(([pid, tid]) => { const im = window.__im; im.derive(); const p = Object.assign({ id: pid }, im.D.pivos[pid]); if (!tid) { const s = im.stPivo(p); return { st: s.st, n: s.n, tot: s.tot }; } const t = im.CTM().find(x => x.id === tid); const r = im.stTarefa(p, t); return { st: r.st, faltaH: r.faltaH, venc: r.venc, txt: r.txt }; }, [pid, tid]);
   const msg = async () => (await pg.textContent('#mMsg')) || '';
   async function horimetro(pid, data, h) {
-    await pg.click('[data-go="pivos"]'); await pg.click('.acts [data-act="horimetro"]'); await pg.waitForSelector('#hP');
+    await vai(pg, 'pivos'); await pg.click('.acts [data-act="horimetro"]'); await pg.waitForSelector('#hP');
     await pg.selectOption('#hP', pid); await pg.fill('#hD', data); await pg.fill('#hH', String(h));
     await pg.click('#hOk'); await pg.waitForTimeout(150);
   }
@@ -38,7 +41,7 @@ function dia(n) { const d = new Date(Date.now() + n * 864e5); return d.getFullYe
 
   // Aba no menu e situação inicial
   confere('menu tem a aba Cartilha habilitada', !!(await pg.$('.rail [data-go="ct"]')));
-  await pg.click('.rail [data-go="ct"]'); await pg.click('[data-tp="p04"]'); await pg.waitForTimeout(100);
+  await vai(pg, 'ct'); await pg.click('[data-tp="p04"]'); await pg.waitForTimeout(100);
   let s4 = await st('p04');
   confere('sem registro: Pivô 04 fica "Sem registro" com 40 tarefas', s4.st === 'mut' && s4.n.mut === 40, JSON.stringify(s4.n));
   confere('aviso para começar os registros', (await pg.textContent('#main')).includes('ainda não tem manutenção registrada'));
@@ -46,7 +49,7 @@ function dia(n) { const d = new Date(Date.now() + n * 864e5); return d.getFullYe
   // Leitura antiga e primeiro registro (revisão completa)
   const d0 = dia(-200);
   await horimetro('p04', d0, 1000);
-  await pg.click('.rail [data-go="ct"]'); await pg.click('[data-tp="p04"]');
+  await vai(pg, 'ct'); await pg.click('[data-tp="p04"]');
   await pg.click('.top .acts [data-act="mtNovo"]'); await pg.waitForSelector('#mP');
   await pg.fill('#mD', d0); await pg.dispatchEvent('#mD', 'change'); await pg.waitForTimeout(80);
   confere('horímetro vem preenchido com a leitura da data', (await pg.inputValue('#mH')) === '1000', await pg.inputValue('#mH'));
@@ -86,7 +89,7 @@ function dia(n) { const d = new Date(Date.now() + n * 864e5); return d.getFullYe
   confere('situação do pivô é a pior das tarefas (Vencida)', s4.st === 'crit' && s4.n.crit === 36 && s4.n.ok === 4, JSON.stringify(s4.n));
 
   // Mapa e painel
-  await pg.click('.rail [data-go="mapa"]'); await pg.click('[data-area="1"]');
+  await vai(pg, 'mapa'); await pg.click('[data-area="1"]');
   await pg.evaluate(() => { document.querySelector('#ovl text[data-p="p04"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); });
   await pg.waitForTimeout(100);
   const cor = await pg.evaluate(() => document.querySelector('#ovl path[data-p="p04"]').getAttribute('fill'));
@@ -161,7 +164,7 @@ function dia(n) { const d = new Date(Date.now() + n * 864e5); return d.getFullYe
   confere('excluir o último registro volta o Pivô 04 para Vencida', (await st('p04')).st === 'crit');
 
   // Editor em Configurações
-  await pg.click('.rail [data-go="cfg"]'); await pg.waitForTimeout(100);
+  await vai(pg, 'cfg'); await pg.waitForTimeout(100);
   const k = await pg.evaluate(() => window.__im.CTM().findIndex(t => t.id === 'rt1'));
   await pg.fill(`#te${k}m`, ''); await pg.click('[data-act="ctSave"]'); await pg.waitForTimeout(100);
   confere('editor recusa tarefa sem horas e sem meses', (await pg.textContent('#toast')).includes('Informe as horas ou os meses'));
@@ -171,7 +174,7 @@ function dia(n) { const d = new Date(Date.now() + n * 864e5); return d.getFullYe
   confere('Configurações não tem mais o intervalo único da preventiva', !(await pg.$('#cInt')));
 
   // Pivôs: colunas novas
-  await pg.click('.rail [data-go="pivos"]'); await pg.waitForTimeout(100);
+  await vai(pg, 'pivos'); await pg.waitForTimeout(100);
   const th = await pg.$$eval('.t thead th', x => x.map(e => e.textContent).join('|'));
   confere('tabela de pivôs mostra Manutenção, Vencidas e Próximas', th.includes('Manutenção|Vencidas|Próximas') && !th.includes('Desde a prev.'), th);
   confere('diálogo do horímetro sem "Preventiva realizada"', await (async () => { await pg.click('.acts [data-act="horimetro"]'); const ok = !(await pg.$('#hPrev')); await pg.keyboard.press('Escape'); return ok; })());

@@ -4,6 +4,9 @@ const path = require('path');
 const fs = require('fs');
 const { chromium } = require('playwright');
 
+// abre uma aba pelo menu; no celular, as que não estão na barra ficam em "Mais"
+async function vai(pg, v) { const b = pg.locator('.rail > [data-go="' + v + '"]'); if (await b.isVisible()) return b.click(); await pg.click('.rail .mais'); await pg.waitForTimeout(60); return pg.click('.msheet [data-go="' + v + '"]'); }
+
 const APP = 'file://' + path.resolve(__dirname, '../../index.html');
 const SAIDA = path.resolve(__dirname, 'saida');
 let falhas = 0;
@@ -33,7 +36,7 @@ const zap = (t, f, tl, s, l, hi, hf, d) => `[${br(d).slice(0, 5)} 08:15] Operado
   confere('semana igual à coluna Semana do controle (01/09 = 36, 07/09 = 37; 29/12/2025 = semana 1 de 2026)', sem[0].w === 36 && sem[1].w === 37 && sem[2].w === 1 && sem[2].y === 2026, JSON.stringify(sem));
 
   // Relatórios
-  await pg.click('.rail [data-go="irr"]'); await pg.waitForTimeout(200);
+  await vai(pg, 'irr'); await pg.waitForTimeout(200);
   confere('aba Irrigação abre em Relatórios · Mensal', (await pg.getAttribute('[data-irs="rel"]', 'aria-pressed')) === 'true' && (await pg.getAttribute('[data-irr="mes"]', 'aria-pressed')) === 'true');
   const lin2023 = await pg.textContent('.irt tbody tr:first-child');
   confere('tabela mensal como a TDin (2023 jan 667.136 · total 7.540.358)', lin2023.includes('667.136') && lin2023.includes('7.540.358'), lin2023.slice(0, 120));
@@ -82,7 +85,7 @@ const zap = (t, f, tl, s, l, hi, hf, d) => `[${br(d).slice(0, 5)} 08:15] Operado
   confere('pivô 05 sem hidrômetro: 9,5 × 13,73 × 10 = 1.304 m³ pela lâmina', cons[0].startsWith('1.304 m³lâmina'), cons[0]);
   confere('pivô 02 com hidrômetro: (55.740 − 55.563) × 10 = 1.770 m³; pela lâmina daria 1.595 m³ (+11%)', cons[1].startsWith('1.770 m³hidrômetro') && cons[1].includes('1.595 m³') && cons[1].includes('+11,0%'), cons[1]);
   confere('botão salva só as linhas boas', (await pg.textContent('#irOk')) === 'Salvar 2 apontamentos');
-  await pg.reload(); await pg.waitForTimeout(800); await pg.click('.rail [data-go="irr"]'); await pg.click('[data-irs="lan"]'); await pg.waitForTimeout(150);
+  await pg.reload(); await pg.waitForTimeout(800); await vai(pg, 'irr'); await pg.click('[data-irs="lan"]'); await pg.waitForTimeout(150);
   confere('a lista continua depois de recarregar a página', (await pg.$$('table.irl tbody tr')).length === 3);
   await pg.fill('#irResp', '');
   await pg.click('#irOk'); await pg.waitForTimeout(150);
@@ -132,7 +135,7 @@ const zap = (t, f, tl, s, l, hi, hf, d) => `[${br(d).slice(0, 5)} 08:15] Operado
   const mesAnt = await ev(() => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); });
   const antes = await ev(m => { const im = window.__im; im.derive(); return { n: (im.D.irr_arq[m] || { itens: [] }).itens.length, t: im.agrega(null, d => d.slice(0, 7))[m] || 0 }; }, mesAnt);
   await ev(m => Promise.all([window.__im.put('irrigacoes', 'iarq1', { d: m + '-15', t: 'A', s: 'P5', tl: 'JD03', l: 9.5, se: 'Avanço', ar: 14.4, resp: 'Teste', criado: 'x' }), window.__im.put('irrigacoes', 'iarq2', { d: m + '-16', t: 'B', s: 'P2', tl: 'RU41', l: 10, se: 'Inverso', ar: 15.98, hi: 1000, hf: 1160, resp: 'Teste', criado: 'y' }), window.__im.put('irrigacoes', 'iatual', { d: new Date().toISOString().slice(0, 10), t: 'A', s: 'P6', tl: 'JD05', l: 9, se: 'Avanço', ar: 8.27, resp: 'Teste', criado: 'z' })]), mesAnt);
-  await pg.click('.rail [data-go="irr"]'); await pg.click('[data-irs="apo"]'); await pg.waitForTimeout(200);
+  await vai(pg, 'irr'); await pg.click('[data-irs="apo"]'); await pg.waitForTimeout(200);
   const btn = `[data-act="irArq"][data-id="${mesAnt}"]`;
   confere('editor vê o mês fechado para arquivar (2 apontamentos)', (await pg.textContent(btn)).includes('(2)'), await pg.textContent(btn));
   const meio = await ev(m => window.__im.agrega(null, d => d.slice(0, 7))[m], mesAnt);
@@ -146,11 +149,11 @@ const zap = (t, f, tl, s, l, hi, hf, d) => `[${br(d).slice(0, 5)} 08:15] Operado
   confere('apontamento já arquivado não conta duas vezes', await ev(() => window.__im.irrItens().filter(x => x.id === 'iarq2').length === 1));
 
   // Painel do mapa e cadastro do pivô
-  await pg.click('.rail [data-go="mapa"]'); await pg.waitForTimeout(200); await pg.click('[data-area="2"]'); await pg.waitForSelector('#ovl text[data-p="p05"]');
+  await vai(pg, 'mapa'); await pg.waitForTimeout(200); await pg.click('[data-area="2"]'); await pg.waitForSelector('#ovl text[data-p="p05"]');
   await pg.evaluate(() => { document.querySelector('#ovl text[data-p="p05"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); }); await pg.waitForTimeout(150);
   const side = await pg.textContent('.side');
   confere('painel do pivô mostra a irrigação', side.includes('Irrigação') && side.includes('Último apontamento'), side.slice(side.indexOf('Irrigação'), side.indexOf('Irrigação') + 90));
-  await pg.click('.rail [data-go="pivos"]'); await pg.click('[data-act="editPivo"][data-id="p10"]'); await pg.waitForSelector('#pAr');
+  await vai(pg, 'pivos'); await pg.click('[data-act="editPivo"][data-id="p10"]'); await pg.waitForSelector('#pAr');
   confere('Pivô 10: RU58 e RU59 com 12 ha, casa de bomba CBR09 e sem hidrômetro', (await pg.inputValue('#pAr')) === '12; 12' && (await pg.inputValue('#pCb')) === 'CBR09' && !(await pg.isChecked('#pHid')), (await pg.inputValue('#pAr')));
   await pg.fill('#pAr', '12'); await pg.click('#pOk'); await pg.waitForTimeout(100);
   confere('recusa número de áreas diferente dos talhões', (await pg.textContent('#pInfo')).includes('uma área para cada talhão'));

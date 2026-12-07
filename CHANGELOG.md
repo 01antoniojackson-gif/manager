@@ -1,5 +1,80 @@
 # Histórico de versões
 
+## 0.9.1 · 07/12/2026 · X-IA · Irrigação inteligente (aprovada, item 121)
+
+Segunda parte do plano aprovado em 07/12 (painel de recomendações e assistente de perguntas).
+
+- Painel de recomendações (regras do próprio app, funciona em qualquer lugar), com os dados das duas fazendas: bocais a trocar, tarefas da cartilha vencidas e próximas, horímetros atrasados, apontamentos para conferir, pendências de checklist, consumo acima do normal por sistema (última semana × média das 4 anteriores, a partir de 300 m³/semana e ±40%), sistemas com consumo bem abaixo do normal (numa linha só), último consumo lançado há mais de 3 dias, CUC razoável ou ruim, lâmina média fora de ±15% da recomendada e pivôs sem avaliação. Cada item tem "Ver", que leva à tela certa.
+- "Gerar análise da IA": a IA escreve o que fazer hoje e o que acompanhar na semana a partir do painel. Só roda quando alguém clica.
+- Assistente de perguntas: a IA consulta os dados do app por 7 ferramentas (consumo, pivôs, uniformidade, bocais, checklist, manutenção e alertas) e responde em português; sugestões de perguntas, Enter para enviar, "Nova conversa".
+- A IA usa o recurso "sample" do artefato: funciona no app publicado no Claude e cada pessoa autoriza na primeira vez. No modo local, o painel funciona e a IA fica desligada com aviso.
+- Texto da IA mostrado com segurança (sem HTML; só negrito e listas).
+- Pivô 07 nas listas: "Pivô 07 (Jaguaruana)".
+- Menu com 262 px (246 px em telas médias), para a aba ativa em negrito não cortar.
+- Teste tools/testes/t_xia.js (com uma IA simulada).
+
+## 0.9.0 · 07/12/2026 · menu novo e central de Relatórios (aprovada, itens 119 e 120)
+
+Feita a partir do menu proposto em 07/12 (X-IA, nomes completos, Relatórios novo) e das respostas: relatórios centralizados sem sair das abas; no celular, 5 fixos e "Mais". A X-IA completa vem na 0.9.1.
+
+- Menu na ordem: X-IA · Irrigação inteligente, Mapa, Pivôs, Uniformidade de irrigação, Gestão de irrigação, Checklist, Aspersores, Cartilha de manutenção, Relatórios e Configurações. "Ações" saiu.
+- Menu mais largo (256 px; 240 px em telas médias) para nenhum nome quebrar a linha.
+- Celular: barra com Gestão, Mapa, Pivôs, X-IA, Relatórios e "Mais" (Uniformidade, Checklist, Aspersores, Cartilha e Configurações). Fecha com Esc ou tocando fora.
+- X-IA: tela "em breve" com o que vem na 0.9.1 (painel de recomendações e assistente de perguntas).
+- Relatórios: central com abas Resumo do mês, Irrigação, Uniformidade, Bocais, Checklist e Horímetros e manutenção, todas pela fazenda escolhida.
+  - Irrigação: os mesmos relatórios de Gestão de irrigação → Relatórios.
+  - Uniformidade: última avaliação de cada pivô (CUC, CUD, lâmina média × recomendada) e gráfico do CUC.
+  - Bocais: última conferência, % OK, a trocar e o histórico de conferências.
+  - Checklist: última inspeção, resultado, operação, pendências abertas e com prazo vencido.
+  - Horímetros e manutenção: horímetro, atualização, uso médio por dia e tarefas da cartilha vencidas, próximas e sem registro.
+  - Cada linha tem "Abrir", que leva à aba do pivô.
+- Resumo do mês: consumo do mês (e variação sobre o mês anterior), CUC médio, % de bocais OK, inspeções e tarefas vencidas; "Atenção hoje"; consumo por sistema; avaliações, conferências, inspeções e manutenções do mês. Botão "PDF do resumo".
+- Teste tools/testes/t_relatorios.js; os outros testes abrem as abas pelo "Mais" no celular.
+
+## 0.8.5 · 07/12/2026 · nomes das fazendas
+
+Feita a partir do pedido de 07/12: tirar "pivôs RU e JD" do seletor e deixar só os nomes das fazendas, sem quebra de texto.
+
+- Seletor da fazenda mostra só Limoeiro do Norte, Jaguaruana e Todas, sem as linhas de descrição.
+- "Limoeiro do Norte" também acima do título de cada aba e no botão do topo no celular.
+- O nome nunca quebra a linha: no menu, na lista e no celular. Em telas médias, o ícone de local some para o nome caber inteiro.
+
+## 0.8.4 · 07/12/2026 · fazenda no menu e abas da Irrigação
+
+Feita a partir do comentário de 07/12: o seletor da fazenda vai para o menu, acima de Mapa; o "IrrigaManager" repetido acima do título sai; Lançar · Apontamentos · Relatórios ganham um lugar que não se mistura com os filtros.
+
+- Seletor da fazenda num cartão no menu lateral, entre o logo e Mapa (ícone de local, nome da fazenda e o que ela tem). Abre Limoeiro · Jaguaruana · Todas.
+- Sai a linha do seletor de dentro das abas. Acima do título de cada aba, no lugar de "IrrigaManager", aparece a fazenda escolhida.
+- No celular (menu embaixo), o botão da fazenda fica no topo, ao lado do sininho.
+- Irrigação: Lançar · Apontamentos · Relatórios viram abas sublinhadas logo abaixo do título (linha âmbar na aba ativa); os filtros (Mensal…, anos) continuam como botões.
+- Estilo dos itens do menu restrito aos itens (o cartão da fazenda e o menu dele não herdam o bloco preenchido).
+- Pivô 07 e o mapa de aspersores dele gravados na base compartilhada (0.8.3).
+
+## 0.8.3 · 07/12/2026 · fazenda como primeiro filtro e pivô 07 em Jaguaruana
+
+Feita a partir do pedido de 07/12: o seletor Limoeiro · Jaguaruana · Todas vale para todas as abas e fica no lugar de "Lançar · Apontamentos · Relatórios"; o pivô 07 fica em Jaguaruana (só ele); o app abre sempre em Limoeiro.
+
+- Seletor "Fazenda" é o primeiro controle de todas as abas (Mapa, Pivôs, Uniformidade, Irrigação, Checklist, Aspersores, Cartilha, Configurações). Na Irrigação, Lançar · Apontamentos · Relatórios vêm logo depois dele.
+- A fazenda escolhida vale ao trocar de aba; ao abrir o app, volta para Limoeiro.
+- Pivôs, Uniformidade, Checklist, Aspersores, Cartilha e o Mapa mostram só os pivôs da fazenda; "Todas" mostra os dois, com a coluna Fazenda.
+- Mapa de Jaguaruana sem imagem por enquanto (aguarda o print da área do pivô 07), com o painel do pivô.
+- Configurações: o cadastro dos projetos de Jaguaruana aparece em Jaguaruana e em Todas.
+- Sininho continua com os avisos das duas fazendas; os do pivô 07 levam "· Jaguaruana" quando a fazenda escolhida é outra.
+- Pivô 07 cadastrado em Jaguaruana: Zimmatic 9500P nº 6943 (Distar Lote 35E, Russas/CE), 367,74 m, 6 torres (61,65 / 61,0 / 54,5 ×4 m), balanço de 26,4 m, 42,4 ha, 160,26 m³/h, 3,06 bar no pivô e 1,30 bar na ponta, sem canhão. Mapa de aspersores da carta Senninger LAS_MPOBO-07 de 14/01/2022: 163 saídas, 135 I-Wob UP3 com PSR 10 psi e 28 tampões (dados/aspersores.json). Talhão provisório "PC07" com a área toda, até chegarem os talhões.
+- Novo pivô pode ser cadastrado em "Jaguaruana (sem mapa)".
+- O lançamento de irrigação de Limoeiro não oferece o pivô 07.
+- Teste tools/testes/t_fazendas.js.
+
+## 0.8.2 · 07/12/2026 · menu lateral no estilo LiDarX
+
+Feita a partir do modelo de menu da plataforma LiDarX enviado em 07/12.
+
+- Menu lateral mais largo (212 px; 188 px em telas médias): cada aba numa linha, com o ícone à esquerda e o nome por extenso ao lado. Saem as abreviações (Uniform., Irrig.).
+- Aba ativa num bloco preenchido com a cor de destaque (âmbar); as outras em texto claro, com fundo leve ao passar o mouse.
+- Logo e nome IrrigaManager no topo do menu; Configurações separada, no fim.
+- No celular continua a barra de baixo, com a aba ativa preenchida e Configurações por último.
+- Os números das caixas de indicadores se ajustam à largura da caixa e não quebram mais a linha (ex.: "4,43 mi m³").
+
 ## 0.8.1 · 07/12/2026 · seletores mais discretos (aprovada, item 114)
 
 Feita a partir do comentário do item 109: muitos seletores próximos causavam confusão; o tema devia ficar menos evidente.

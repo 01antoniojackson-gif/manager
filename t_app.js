@@ -4,6 +4,9 @@ const path = require('path');
 const fs = require('fs');
 const { chromium } = require('playwright');
 
+// abre uma aba pelo menu; no celular, as que não estão na barra ficam em "Mais"
+async function vai(pg, v) { const b = pg.locator('.rail > [data-go="' + v + '"]'); if (await b.isVisible()) return b.click(); await pg.click('.rail .mais'); await pg.waitForTimeout(60); return pg.click('.msheet [data-go="' + v + '"]'); }
+
 const APP = 'file://' + path.resolve(__dirname, '../../index.html');
 const SAIDA = path.resolve(__dirname, 'saida');
 let falhas = 0;
@@ -30,7 +33,7 @@ function calculoIndependente(a) {
   const erros = [];
   pg.on('pageerror', e => erros.push(e.message));
   await pg.goto(APP); await pg.waitForTimeout(600);
-  confere('abre no modo local com 8 pivôs', (await pg.evaluate(() => Object.keys(window.__im.D.pivos).length)) === 8);
+  confere('abre no modo local com 9 pivôs (8 de Limoeiro e o 07 de Jaguaruana)', (await pg.evaluate(() => Object.keys(window.__im.D.pivos).length)) === 9);
 
   // Horímetro e preventiva
   async function horimetro(pid, data, h, prev) {
@@ -38,7 +41,7 @@ function calculoIndependente(a) {
     await pg.selectOption('#hP', pid); await pg.fill('#hD', data); await pg.fill('#hH', String(h));
     await pg.click('#hOk'); await pg.waitForTimeout(120);
   }
-  await pg.click('[data-go="pivos"]');
+  await vai(pg, 'pivos');
   await horimetro('p04', '2026-03-01', 1000, true);
   await horimetro('p04', '2026-10-01', 2700);
   await horimetro('p04', '2026-11-20', 2912);
@@ -54,7 +57,7 @@ function calculoIndependente(a) {
   await pg.keyboard.press('Escape');
 
   // Avaliação de uniformidade completa
-  await pg.click('[data-go="unif"]'); await pg.click('[data-up="p04"]'); await pg.click('.top [data-act="novaAval"]');
+  await vai(pg, 'unif'); await pg.click('[data-up="p04"]'); await pg.click('.top [data-act="novaAval"]');
   await pg.waitForSelector('#wPr');
   await pg.fill('#wPr', '1,8'); await pg.fill('#wVt', '2,4'); await pg.fill('#wTw', '3,2');
   await pg.click('[data-w="next"]');

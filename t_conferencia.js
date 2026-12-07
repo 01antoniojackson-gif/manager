@@ -4,6 +4,9 @@ const path = require('path');
 const fs = require('fs');
 const { chromium } = require('playwright');
 
+// abre uma aba pelo menu; no celular, as que não estão na barra ficam em "Mais"
+async function vai(pg, v) { const b = pg.locator('.rail > [data-go="' + v + '"]'); if (await b.isVisible()) return b.click(); await pg.click('.rail .mais'); await pg.waitForTimeout(60); return pg.click('.msheet [data-go="' + v + '"]'); }
+
 const APP = 'file://' + path.resolve(__dirname, '../../index.html');
 const SAIDA = path.resolve(__dirname, 'saida');
 let falhas = 0;
@@ -21,7 +24,7 @@ function confere(nome, ok, extra) { console.log((ok ? 'OK    ' : 'FALHOU ') + no
   const topo = async () => (await pg.textContent('#wiz .wbar b')) || '';
 
   // Mapas novos dos pivôs 09 e 10
-  await pg.click('.rail [data-go="asp"]'); await pg.waitForTimeout(100);
+  await vai(pg, 'asp'); await pg.waitForTimeout(100);
   const botoes = await pg.$$eval('[data-ap]', x => x.map(e => e.textContent));
   confere('pivôs 09 e 10 agora têm mapa', botoes.some(t => t === 'Pivô 09') && botoes.some(t => t === 'Pivô 10'), botoes.join(' | '));
   await pg.click('[data-ap="p10"]'); await pg.waitForTimeout(100);

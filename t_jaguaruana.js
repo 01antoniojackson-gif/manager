@@ -4,6 +4,9 @@ const path = require('path');
 const fs = require('fs');
 const { chromium } = require('playwright');
 
+// abre uma aba pelo menu; no celular, as que não estão na barra ficam em "Mais"
+async function vai(pg, v) { const b = pg.locator('.rail > [data-go="' + v + '"]'); if (await b.isVisible()) return b.click(); await pg.click('.rail .mais'); await pg.waitForTimeout(60); return pg.click('.msheet [data-go="' + v + '"]'); }
+
 const APP = 'file://' + path.resolve(__dirname, '../../index.html');
 const SAIDA = path.resolve(__dirname, 'saida');
 let falhas = 0;
@@ -22,8 +25,8 @@ const num = t => +String(t).replace(/[^\d,]/g, '').replace(',', '.');
   const main = async () => (await pg.textContent('#main')) || '';
 
   // Limoeiro continua igual
-  await pg.click('.rail [data-go="irr"]'); await pg.waitForTimeout(150);
-  confere('Irrigação abre em Limoeiro (botão Unidade)', (await pg.getAttribute('[data-pop="un"]', 'aria-label')) === 'Unidade: Limoeiro');
+  await vai(pg, 'irr'); await pg.waitForTimeout(150);
+  confere('Irrigação abre em Limoeiro (botão Fazenda)', (await pg.getAttribute('[data-pop="un"]', 'aria-label')) === 'Fazenda: Limoeiro do Norte');
   const unid = async u => { await pg.click('[data-pop="un"]'); await pg.waitForTimeout(80); await pg.click('.pmen [data-un="' + u + '"]'); await pg.waitForTimeout(150); };
   await pg.click('[data-irs="rel"]'); await pg.click('[data-iry="2025"]'); await pg.waitForTimeout(150);
   confere('Limoeiro 2025 continua 6.675.098 m³', (await main()).includes('6.675.098'), (await main()).match(/Total 2025[\s\S]{0,40}/)?.[0]);
@@ -32,7 +35,7 @@ const num = t => +String(t).replace(/[^\d,]/g, '').replace(',', '.');
   await pg.click('[data-pop="un"]'); await pg.waitForTimeout(80);
   confere('menu de unidade com as 3 opções e Limoeiro marcada', JSON.stringify(await pg.$$eval('.pmen [data-un]', x => x.map(b => [b.getAttribute('data-un'), b.getAttribute('aria-checked')]))) === '[["lim","true"],["jag","false"],["all","false"]]');
   await pg.click('.pmen [data-un="jag"]'); await pg.waitForTimeout(200);
-  confere('menu fecha e botão mostra Jaguaruana', !(await pg.$('.pmen')) && (await pg.getAttribute('[data-pop="un"]', 'aria-label')) === 'Unidade: Jaguaruana');
+  confere('menu fecha e botão mostra Jaguaruana', !(await pg.$('.pmen')) && (await pg.getAttribute('[data-pop="un"]', 'aria-label')) === 'Fazenda: Jaguaruana');
   await pg.click('[data-iry="2026"]'); await pg.waitForTimeout(150);
   const tdin = await pg.$$eval('.irt tbody tr', trs => trs.map(t => t.textContent));
   confere('Jaguaruana 2026 = 3.535.179 m³ (TDin da planilha)', tdin.some(t => t.startsWith('2026') && t.includes('3.535.179')), tdin.find(t => t.startsWith('2026')));
@@ -127,7 +130,7 @@ const num = t => +String(t).replace(/[^\d,]/g, '').replace(',', '.');
   confere('Todas: apontamentos de Limoeiro e de Jaguaruana', (await main()).includes('Limoeiro') && (await main()).includes('Jaguaruana'));
 
   // Cadastro
-  await pg.click('.rail [data-go="cfg"]'); await pg.waitForTimeout(150);
+  await vai(pg, 'cfg'); await pg.waitForTimeout(150);
   t = await pg.textContent('#cardJag');
   confere('Configurações: cadastro com 19 projetos', t.includes('19 projetos') && t.includes('Netafim 2 · CV2019 S.2'));
   await pg.selectOption('#jagDiv', 'area'); await pg.waitForTimeout(200);

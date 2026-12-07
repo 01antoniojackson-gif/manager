@@ -2,7 +2,7 @@
 
 App para gestão de pivôs centrais: mapa das áreas com a situação da manutenção, controle de horímetro, irrigação aplicada (consumo de água), cartilha de manutenção preventiva, checklist de inspeção diária e avaliação de uniformidade de irrigação (CUC e CUD), feitos no celular, no campo.
 
-**Versão 0.8.1 · seletores mais discretos** (0.1.0 aprovada em 23/11/2026; 0.2.0 com ajustes em 24/11/2026; 0.3.0 em 25/11/2026; 0.3.1 a 0.5.1 em 26/11/2026; 0.5.2 em 27/11/2026; 0.6.0 em 30/11/2026; 0.6.1 em 01/12/2026; 0.6.2 em 01/12/2026; 0.7.0 em 01/12/2026; 0.7.2 em 01/12/2026; 0.7.3 substituída; 0.7.4 e 0.7.5 em 01/12/2026; 0.7.6 em 01/12/2026; 0.7.7 em 01/12/2026; 0.8.0 em 07/12/2026, exceto o item 111; 0.8.1 em 07/12/2026).
+**Versão 0.9.1 · X-IA · Irrigação inteligente** (0.1.0 aprovada em 23/11/2026; 0.2.0 com ajustes em 24/11/2026; 0.3.0 em 25/11/2026; 0.3.1 a 0.5.1 em 26/11/2026; 0.5.2 em 27/11/2026; 0.6.0 em 30/11/2026; 0.6.1 em 01/12/2026; 0.6.2 em 01/12/2026; 0.7.0 em 01/12/2026; 0.7.2 em 01/12/2026; 0.7.3 substituída; 0.7.4 e 0.7.5 em 01/12/2026; 0.7.6 em 01/12/2026; 0.7.7 em 01/12/2026; 0.8.0 em 07/12/2026, exceto o item 111; 0.8.1 em 07/12/2026; 0.8.2 entregue; 0.8.3 entregue; 0.8.4 entregue; 0.8.5 entregue; 0.9.0 em 07/12/2026; 0.9.1 em 07/12/2026).
 
 ## O que o app faz
 
@@ -104,6 +104,12 @@ docs/aprovacao-v0.7.2.html página de aprovação das paletas em verde, roxo e v
 docs/aprovacao-v0.7.3.html página de aprovação da paleta Oliva e cana
 docs/aprovacao-v0.8.0.html página de aprovação da unidade Jaguaruana
 docs/aprovacao-v0.8.1.html página de aprovação dos seletores mais discretos
+docs/aprovacao-v0.8.2.html página de aprovação do menu lateral
+docs/aprovacao-v0.8.3.html página de aprovação da fazenda como filtro e do pivô 07
+docs/aprovacao-v0.8.4.html página de aprovação da fazenda no menu e das abas da Irrigação
+docs/aprovacao-v0.8.5.html página de aprovação dos nomes das fazendas
+docs/aprovacao-v0.9.0.html página de aprovação do menu novo e da central de Relatórios
+docs/aprovacao-v0.9.1.html página de aprovação da X-IA
 docs/aprovacao-v0.7.4.html página de aprovação da paleta Esmeralda
 docs/padrao-pagina-aprovacao.md  padrão das páginas de aprovação
 tools/build.py             gera index.html (ou dist/ para publicar no Claude)
@@ -116,6 +122,9 @@ tools/testes/t_horimetros.js teste da atualização semanal dos horímetros
 tools/testes/t_conferencia.js teste da conferência de bocais
 tools/testes/t_notificacoes.js teste do sino de notificações, dos ícones de tema e das paletas
 tools/testes/t_jaguaruana.js teste da unidade Jaguaruana (lançamento conjugado, divisão, relatórios e cadastro)
+tools/testes/t_fazendas.js teste da fazenda como filtro de todas as abas e do pivô 07
+tools/testes/t_relatorios.js teste do menu novo, da central de Relatórios e do Resumo do mês
+tools/testes/t_xia.js teste da X-IA (painel, análise e assistente com uma IA simulada)
 tools/testes/t_irrigacao.js teste da irrigação aplicada (histórico contra a TDin, WhatsApp, relatórios)
 ```
 

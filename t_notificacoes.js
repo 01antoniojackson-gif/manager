@@ -4,6 +4,9 @@ const path = require('path');
 const fs = require('fs');
 const { chromium } = require('playwright');
 
+// abre uma aba pelo menu; no celular, as que não estão na barra ficam em "Mais"
+async function vai(pg, v) { const b = pg.locator('.rail > [data-go="' + v + '"]'); if (await b.isVisible()) return b.click(); await pg.click('.rail .mais'); await pg.waitForTimeout(60); return pg.click('.msheet [data-go="' + v + '"]'); }
+
 const APP = 'file://' + path.resolve(__dirname, '../../index.html');
 const SAIDA = path.resolve(__dirname, 'saida');
 let falhas = 0;
@@ -33,12 +36,19 @@ function dia(n) { const d = new Date(Date.now() + n * 864e5); return d.getFullYe
   await pg.click('[data-pop="tema"]'); await pg.waitForTimeout(80); await pg.click('h1'); await pg.waitForTimeout(80);
   confere('clicar fora fecha o menu do tema', !(await pg.$('.pmen')));
 
+  const menu = await pg.$$eval('.rail>button:not(.mais)', x => x.map(b => [b.getAttribute('data-go'), b.querySelector('.lg') && getComputedStyle(b.querySelector('.lg')).display !== 'none' ? b.querySelector('.lg').textContent : '']));
+  confere('menu lateral com o nome por extenso ao lado do ícone e Configurações no fim', menu.map(m => m[1]).join(',') === 'X-IA · Irrigação inteligente,Mapa,Pivôs,Uniformidade de irrigação,Gestão de irrigação,Checklist,Aspersores,Cartilha de manutenção,Relatórios,Configurações' && menu[menu.length - 1][0] === 'cfg', menu.map(m => m[1]).join(','));
+  const ativo = await pg.$eval('.rail button.on', b => [getComputedStyle(b).backgroundColor, getComputedStyle(document.documentElement).getPropertyValue('--ac').trim()]);
+  confere('aba ativa num bloco preenchido com a cor de destaque', ativo[0] === 'rgb(245, 165, 36)', ativo.join(' '));
+  const lin = await pg.$$eval('.k5 .bn', x => x.every(e => e.getBoundingClientRect().height < 48));
+  confere('números das caixas cabem numa linha com o menu largo', lin);
+
   // Sino: horímetros sem leitura já aparecem
-  await pg.click('.rail [data-go="mapa"]'); await pg.waitForTimeout(100);
+  await vai(pg, 'mapa'); await pg.waitForTimeout(100);
   const n0 = await badge();
   confere('sino no topo com número de avisos', n0 >= 1, n0);
   await abre();
-  confere('painel com Em andamento e Pendências', (await painel()).includes('Em andamento') && (await painel()).includes('Nada em andamento') && (await painel()).includes('8 horímetros sem atualização'));
+  confere('painel com Em andamento e Pendências', (await painel()).includes('Em andamento') && (await painel()).includes('Nada em andamento') && (await painel()).includes('9 horímetros sem atualização'));
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
   confere('Esc fecha o painel', !(await pg.$('.npan')));
   await abre(); await pg.click('#main h1'); await pg.waitForTimeout(100);
@@ -95,18 +105,18 @@ function dia(n) { const d = new Date(Date.now() + n * 864e5); return d.getFullYe
   await pg.keyboard.press('Escape');
 
   // Paleta de todos: Âmbar; gráficos em azul; cores vivas por tipo de informação
-  await pg.click('.rail [data-go="cfg"]'); await pg.waitForTimeout(100);
+  await vai(pg, 'cfg'); await pg.waitForTimeout(100);
   confere('quadro de teste de paletas saiu', !(await pg.$('#cardPal')));
   const ac = await pg.evaluate(() => { const c = getComputedStyle(document.documentElement); return [document.documentElement.getAttribute('data-pal'), c.getPropertyValue('--ac').trim(), c.getPropertyValue('--page').trim(), c.getPropertyValue('--c-graf').trim()]; });
   confere('Âmbar no escuro, base quase preta, gráfico azul', ac[0] === 'ambar' && ac[1] === '#f5a524' && ac[2] === '#0b0b0e' && ac[3] === '#38c8ec', ac.join(' '));
   await pg.click('[data-pop="tema"]'); await pg.waitForTimeout(80); await pg.click('.pmen [data-theme="light"]'); await pg.waitForTimeout(100);
   confere('botão do tema mostra o sol no claro', (await pg.$eval('[data-pop="tema"] use', u => u.getAttribute('href') || u.getAttribute('xlink:href'))) === '#sol' && !(await pg.$('.pmen')));
   confere('Âmbar no claro', (await pg.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--ac').trim())) === '#8a4f00');
-  await pg.click('.rail [data-go="irr"]'); await pg.waitForTimeout(150); const rr = await pg.$('[data-irs="rel"]'); if (rr) await rr.click(); await pg.waitForTimeout(200);
+  await vai(pg, 'irr'); await pg.waitForTimeout(150); const rr = await pg.$('[data-irs="rel"]'); if (rr) await rr.click(); await pg.waitForTimeout(200);
   const barra = await pg.$eval('#main svg path[fill^="var(--c-graf"]', e => getComputedStyle(e).fill).catch(() => '');
   confere('barras do gráfico em azul', barra === 'rgb(11, 111, 153)', barra);
   confere('números de água em cor viva no relatório de irrigação', (await pg.$$('#main .bn.v-agua')).length >= 2);
-  await pg.click('.rail [data-go="pivos"]'); await pg.waitForTimeout(150);
+  await vai(pg, 'pivos'); await pg.waitForTimeout(150);
   confere('horímetro em cor viva', (await pg.$$('#cardHor .v-hora')).length >= 1);
   const pf = await pg.$eval('#cardHor .pill.warn', e => getComputedStyle(e).backgroundColor);
   confere('etiqueta de situação preenchida', pf !== 'rgba(0, 0, 0, 0)' && pf !== 'transparent', pf);

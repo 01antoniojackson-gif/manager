@@ -5,6 +5,9 @@ const path = require('path');
 const fs = require('fs');
 const { chromium } = require('playwright');
 
+// abre uma aba pelo menu; no celular, as que não estão na barra ficam em "Mais"
+async function vai(pg, v) { const b = pg.locator('.rail > [data-go="' + v + '"]'); if (await b.isVisible()) return b.click(); await pg.click('.rail .mais'); await pg.waitForTimeout(60); return pg.click('.msheet [data-go="' + v + '"]'); }
+
 const APP = 'file://' + path.resolve(__dirname, '../../index.html');
 const SAIDA = path.resolve(__dirname, 'saida');
 let falhas = 0;
@@ -20,7 +23,7 @@ function confere(nome, ok, extra) { console.log((ok ? 'OK    ' : 'FALHOU ') + no
   const res = async () => (await pg.textContent('#aspRes')) || '';
   const busca = async n => { await pg.fill('#aspQ', String(n)); await pg.waitForTimeout(120); return res(); };
 
-  await pg.click('[data-go="asp"]'); await pg.click('[data-ap="p01"]'); await pg.waitForTimeout(150);
+  await vai(pg, 'asp'); await pg.click('[data-ap="p01"]'); await pg.waitForTimeout(150);
   const topo = await pg.textContent('#main');
   confere('Pivô 01: 133 aspersores, 28 tampadas, 6 torres', topo.includes('133 aspersores') && topo.includes('28 saídas tampadas') && topo.includes('6 torres'));
   confere('os 8 pivôs têm mapa (09 e 10 entraram na 0.6.0)', !topo.includes('sem mapa'));
