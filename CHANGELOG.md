@@ -1,5 +1,87 @@
 # Histórico de versões
 
+## 0.12.0 · 08/12/2026 · Pressão de funcionamento dos pivôs (FieldNet)
+
+Feita a partir dos 9 relatórios "Irrigação diária" do FieldNet (08/11 a 08/12/2026) e das respostas de 08/12: faixa = pressão de projeto da carta Senninger ±10%; Pivô 09 sem leitura por enquanto; relatório a cada 30 dias; horas de funcionamento, área irrigada e vazão média também no relatório.
+
+- Aba Pivôs, quadro novo "Pressão de funcionamento", com o botão "Importar relatório FieldNet (PDF)". Dá para importar vários PDFs de uma vez.
+- O app lê o PDF no navegador, sem biblioteca externa:
+  - o pivô e o período do título;
+  - a tabela por dia (horas, área irrigada e vazão média). Volume e profundidade ficam de fora;
+  - o gráfico "Pressão e posição", com a linha azul da pressão lida pelos pixels. A escala do eixo é detectada sozinha. As datas vêm da grade do gráfico e da hora do PDF. Só entram os trechos quase horizontais: subidas, descidas e rampas ficam de fora.
+- Prévia antes de salvar: pivô, período, escala (que pode ser corrigida), pressão em operação e dias com pressão. Reimportar o mesmo período substitui os dias.
+- Por pivô:
+  - pressão em operação (mediana dos últimos 7 dias de uso) × pressão de projeto da carta, com situação (dentro, acima ou abaixo da faixa ±10%);
+  - variação no mês (p10 a p90) e em relação às 3 semanas anteriores;
+  - horas, área irrigada e vazão média dos últimos 30 dias, e dias parados.
+- Detalhe do pivô:
+  - cartões e linha "Funcionamento nos últimos 30 dias";
+  - gráfico da pressão diária com a faixa de projeto e dica ao passar o mouse;
+  - tabela diária (horas, área irrigada, vazão, pressão mediana, mín. a máx., pressão parado) e comparação com a pressão final da última uniformidade.
+- X-IA: avisos de pressão fora da faixa, de queda ou subida de 10% ou mais e de pivô sem leitura. O assistente ganhou a ferramenta pressao.
+- Sininho: relatório de pressão com mais de 30 dias.
+- Relatórios: aba "Pressão dos pivôs". Excel com as abas "Pressão por pivô" e "Diário".
+- Configurações: faixa (±%) e dias para o aviso de relatório desatualizado.
+- Os 9 relatórios de 08/12 já estão importados no app publicado.
+- Teste tools/testes/t_pressao.js, com dois PDFs de exemplo em tools/testes/dados. Com PDFS=pasta, o teste importa todos os PDFs da pasta.
+- Correção: as coleções agua e pressao passam a existir desde o início no modo local.
+
+## 0.11.1 · 08/12/2026 · Fotos na coleta de pH e CE (aprovada, item 129)
+
+Pedido no comentário do item 127, aprovado em 08/12.
+
+- Nova coleta:
+  - botão "📷 Foto" em cada casa de bomba (até 3 fotos) e "Fotos da coleta" com até 3 fotos gerais;
+  - a foto fica reduzida e leva data, hora e casa de bomba escritas na imagem;
+  - dá para apagar antes de salvar.
+- O botão 📷 com a quantidade aparece na tabela da última coleta (por casa e geral) e na lista de Coletas. Tocar abre as fotos ampliadas, e editar a coleta traz as miniaturas.
+- No app publicado, as fotos ficam no armazenamento do artefato. No modo local, ficam no aparelho.
+- Excel: coluna "Fotos".
+- Teste: t_agua.js com envio, exclusão e visualização de fotos.
+
+## 0.11.0 · 08/12/2026 · Monitoramento: pH e CE da água de irrigação (aprovada, itens 125 a 128)
+
+Comentário no item 127: ter onde registrar foto na coleta (fica para a 0.11.1).
+
+Feita a partir da planilha "pH e Ce Dados" e das respostas de 08/12: faixas da FAO (pH 6,5 a 8,4; CE 0,7 e 3,0 dS/m); casas CBR01, CBR02, CBR03, CBR05, CBR11 e CBR12 de Limoeiro do Norte (Jaguaruana fica para depois); aba renomeada para Monitoramento, com umidade do solo e pH/CE.
+
+- Menu: "Análise de umidade do solo" passa a "Monitoramento". No alto da aba, dois botões: Umidade do solo (tudo o que já existia) e Água de irrigação (pH e CE). O app lembra a última área aberta.
+- Água de irrigação: Painel, Coletas e Como medir.
+- Histórico: as 31 coletas da planilha (09/01 a 15/09/2026) entram no app. No modo local, carregam sozinhas; no app publicado, foram gravadas no banco. Com a aba vazia, o editor também tem o botão "Importar o histórico da planilha".
+- Média corrigida: só das casas com leitura. A planilha dividia sempre por 6, por exemplo pH 6,37 em vez de 9,55 na 1ª coleta.
+- Painel:
+  - cartões da última coleta ("Atrasada" quando passa a rotina), do pH médio, da CE média (com a situação e a média do mês) e das casas fora da faixa;
+  - tabela da última coleta por casa, com a variação em relação à coleta anterior;
+  - gráficos de pH e de CE com uma linha por casa, a média em destaque, a faixa da FAO sombreada e uma dica com os valores do dia;
+  - legenda que liga e desliga cada casa e período de 3, 6 ou 12 meses ou tudo.
+- Cores das casas testadas para daltonismo nos temas claro e escuro. No celular, o gráfico usa uma geometria própria.
+- Nova coleta:
+  - data, responsável e pH e CE (mS/cm) por casa de bomba, com a situação ao digitar;
+  - avisos para pH fora de 0 a 14, CE em µS/cm e valores fora do comum;
+  - bloqueio de duas coletas no mesmo dia;
+  - editar e, para o dono, excluir com confirmação.
+- Coletas: tabela no formato da planilha, com ▲ ou ▼ nas leituras fora da faixa. O Excel tem as abas "pH e Ce Dados" (como a planilha, com a média certa), "Resumo mensal" e "Faixas".
+- Sininho: avisa quando passa a rotina de coleta (7 dias).
+- X-IA: avisos de pH fora da faixa e de CE com restrição, e a ferramenta agua_irrigacao no assistente.
+- Relatórios: aba "Água de irrigação", com médias por mês e por casa de bomba.
+- Configurações: faixas de pH e CE, rotina de coleta e a lista de casas de bomba de Limoeiro do Norte e de Jaguaruana.
+- Teste novo: tools/testes/t_agua.js. Os testes antigos foram ajustados ao nome "Monitoramento", às 8 abas de Relatórios e às 9 ferramentas da X-IA.
+
+## 0.10.0 · 08/12/2026 · Análise de umidade do solo (aguardando aprovação)
+
+Feita a partir da planilha "Análise de solo para determinar CC", do texto do método da estufa (Embrapa; ABNT NBR 6457), dos prints da LiDarX e das respostas de 08/12: talhões do cadastro; campos "peso saturado" e "peso após drenagem"; anel de 100 cm³; camadas 0–20, 20–40, 40–60 (entram na média) e 60–80 cm (só informação); PMP estimado pela textura; acerola com p = 0,40; formulário só no app.
+
+- Aba nova no menu, depois de Uniformidade de irrigação: Análise de umidade do solo (no celular, em "Mais"). Abas: Perfil hídrico, Análises, Perfil físico do solo e Como fazer.
+- Lançamento em etapas no app: pivô/projeto e talhão do cadastro (Limoeiro do Norte e Jaguaruana), data, responsável, volume do anel; por camada: anel, peso do anel, total úmido, total seco, saturado e após drenagem. Sem o peso seco, a análise fica "Na estufa"; o sininho lembra depois de 24 h.
+- Contas na hora: massa úmida e seca, umidade gravimétrica, densidade (massa seca ÷ volume do anel), umidade volumétrica, saturação e capacidade de campo (após drenagem). Avisos de pesos incoerentes. Corrige a fórmula da planilha que comparava com J30.
+- Perfil hídrico (estilo LiDarX): barra PMP · TR · CC · SAT com o marcador da umidade; Umidade atual (média ponderada de 0 a 60 cm, pela espessura ou pelos pesos das raízes), Água disponível (mm e %), Déficit p/ CC (mm), Margem p/ trigger (mm); recomendação em 4 faixas (Excesso, Ideal, Irrigar, Crítico); aviso quando a camada de 60–80 cm passa da CC; consumo do solo (mm/dia) e autonomia até o TR quando há duas análises em até 10 dias sem irrigação no meio; histórico da umidade.
+- Perfil físico do solo: padrão da fazenda e perfil por talhão. Textura por classe (valores típicos FAO-56, Tabela 19) ou por argila e areia (Saxton & Rawls, 2006); PMP de laboratório substitui o estimado; CC, SAT e densidade medidos nas análises; fator p (padrão 0,40 para acerola; sugestões por cultura) e pesos das camadas. TR = CC − p × (CC − PMP).
+- Mapa: camada "Umidade do solo" pinta cada talhão pela última análise e mostra a umidade; clicar abre o perfil hídrico.
+- Relatórios: aba "Umidade do solo". X-IA: ferramenta umidade_solo e avisos de talhões críticos, para irrigar ou em excesso. Excel com as abas Amostras e Perfil hídrico.
+- Paleta da umidade do solo (modelo enviado em 08/12): azul (excesso/CC), verde-limão (ideal), amarelo (irrigar) e laranja (crítico), nos talhões do mapa, na barra, nos selos e no histórico.
+- Menu com 270 px (254 px em telas médias), para o nome novo caber em negrito.
+- Teste tools/testes/t_solo.js.
+
 ## 0.9.1 · 07/12/2026 · X-IA · Irrigação inteligente (aprovada, item 121)
 
 Segunda parte do plano aprovado em 07/12 (painel de recomendações e assistente de perguntas).

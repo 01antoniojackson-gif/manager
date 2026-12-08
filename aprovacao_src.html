@@ -1,4 +1,4 @@
-<title>IrrigaManager v0.9.1 · X-IA (ITEM 121)</title>
+<title>IrrigaManager v0.12.0 · Pressão dos pivôs (ITENS 130 a 133)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>/* Página de aprovação no padrão de docs/padrao-pagina-aprovacao.md: marfim e ouro (Claro), azul-noite e ouro (Escuro),
@@ -88,19 +88,22 @@ textarea{width:100%;min-height:44px;border:1px solid var(--bd);border-radius:var
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<div class="topo"><div class="topo-in"><b>IrrigaManager · v0.9.1</b><span id="cont">0 de 0 respondidos</span><span class="sp"></span><button type="button" class="bt pr" id="copiar">Copiar respostas</button></div></div>
+<div class="topo"><div class="topo-in"><b>IrrigaManager · v0.12.0</b><span id="cont">0 de 0 respondidos</span><span class="sp"></span><button type="button" class="bt pr" id="copiar">Copiar respostas</button></div></div>
 <main>
-<h1>IrrigaManager v0.9.1 · X-IA · Irrigação inteligente</h1>
-<p class="sub">Segunda parte do plano aprovado: o painel de recomendações e o assistente de perguntas. <b>PROPOSTA</b> é o app de verdade; <b>HOJE</b> é a versão 0.9.0 (aprovada). Nas telas com a IA, as respostas são de um <b>teste simulado</b> (o modo local não fala com a IA); os números delas vêm das ferramentas do app. No app publicado, as respostas são escritas pelo Claude.</p>
+<h1>IrrigaManager v0.12.0 · Pressão de funcionamento dos pivôs (FieldNet)</h1>
+<p class="sub">Feita a partir dos 9 relatórios “Irrigação diária” do FieldNet (08/11 a 08/12/2026) e das respostas de 08/12: faixa = pressão de projeto da carta Senninger ±10%, Pivô 09 sem leitura, relatório a cada 30 dias, e horas, área irrigada e vazão média no relatório. <b>PROPOSTA</b> é o app de verdade, com os <b>9 relatórios já importados</b> no app publicado; <b>HOJE</b> é a versão 0.11.1 (aprovada).</p>
 <ul class="como"><li>Toque numa imagem para ampliar. Na imagem ampliada, toque de novo para alternar entre HOJE e PROPOSTA.</li><li>As respostas ficam guardadas neste aparelho até você copiar.</li></ul>
 <div id="itens" style="display:contents"></div>
 <section class="fim" aria-labelledby="fimT">
  <h2 id="fimT">O que ainda falta</h2>
  <ul>
-  <li>Firebase: acesso em vários aparelhos e perfis (aguardando as 3 respostas do resumo de 27/11).</li>
-  <li>Aba Ações (pendências do checklist e ocorrências da Cartilha num lugar só).</li>
+  <li>Pivô 09: conferir o sensor de pressão no FieldNet.</li>
+  <li>Casas de bomba de Jaguaruana para pH e CE (quando você definir).</li>
+  <li>Formulário de limpeza de linhas e filtros (aba “Imprimir campo (2)” da planilha), se quiser no app.</li>
+  <li>Jaguaruana: modelo do WhatsApp, lâmina nos relatórios e campos de bomba e válvula (guardados para depois).</li>
+  <li>Firebase: acesso em vários aparelhos e perfis.</li>
  </ul>
- <p>Testes: <b>tools/testes/t_conferencia.js</b> e os outros 6, todos passando.</p>
+ <p>Testes: <b>tools/testes/t_pressao.js</b> (24 verificações) e os outros 14, todos passando (504 no total).</p>
  <button type="button" class="bt pr gr" id="copiar2">Copiar respostas</button><span id="copiado" role="status"></span><pre id="saida" hidden></pre>
 </section>
 </main>
@@ -109,13 +112,18 @@ textarea{width:100%;min-height:44px;border:1px solid var(--bd);border-radius:var
 (function(){'use strict';
 var IM=/*SHOTS*/;
 var S=IM.src,DM=IM.dim;
-var REF='tools/testes/t_xia.js';
+var REF='tools/testes/t_pressao.js';
 var G=[
-{g:'X-IA',it:[
- {t:'X-IA · Irrigação inteligente',p:['<b>Painel de recomendações</b>: a lista do dia com os dados das <b>duas fazendas</b>, montada pelo próprio app (não precisa da IA): bocais a trocar, tarefas da cartilha vencidas e próximas, horímetros atrasados, apontamentos para conferir, pendências de checklist, consumo acima do normal (última semana × média das 4 anteriores), sistemas parados ou bem abaixo do normal (numa linha só), último consumo lançado, CUC razoável ou ruim, lâmina média fora de ±15% da recomendada e pivôs sem avaliação. Cada item tem <b>“Ver”</b>, que leva à tela certa.','<b>Gerar análise da IA</b>: a IA lê o painel e escreve o que fazer hoje e o que acompanhar na semana. Só roda quando alguém clica.','<b>Assistente</b>: pergunte em português (ex.: “qual pivô gastou mais água em novembro?”, “quais bocais estão errados no pivô 03?”). A IA busca os números no app por 7 ferramentas (consumo, pivôs, uniformidade, bocais, checklist, manutenção e alertas) e responde. Tem sugestões de perguntas, Enter para enviar e “Nova conversa”.','A IA funciona <b>no app publicado no Claude</b>; cada pessoa autoriza o uso na primeira vez. No modo local (aberto do GitHub), o painel funciona e a IA fica desligada, com aviso.','A IA pode errar: a análise traz o lembrete “confira os números antes de agir”.'],r:'7 ferramentas; consumo de nov/2026 em Limoeiro do Norte = 515.485 m³ (igual ao Resumo do mês); texto da IA sem HTML; sem autorização mostra aviso claro',par:[['X-IA no computador','h_xia','p_xia'],['Análise e assistente (IA simulada)',null,'p_ana'],['Modo local (sem IA)',null,'p_local'],['Celular','h_m','p_m'],['Assistente no celular',null,'p_mchat']]}
+{g:'Aba Pivôs',it:[
+ {t:'Importar o relatório “Irrigação diária” do FieldNet (PDF)',p:['Botão <b>Importar relatório FieldNet (PDF)</b> no novo quadro da aba Pivôs; dá para escolher os 9 PDFs de uma vez.','O app lê sozinho, dentro do navegador: o <b>pivô</b> e o <b>período</b> do título, a <b>tabela por dia</b> (horas de funcionamento, área irrigada e vazão média) e o <b>gráfico “Pressão e posição”</b>, lendo a linha azul da pressão pelos pixels. <b>Volume aplicado e profundidade ficam de fora</b>, como você pediu.','A escala do eixo de pressão muda de pivô para pivô (0 a 1,0; 3,0; 3,5; 4,0; 4,5 bar) e é detectada sozinha. Na <b>prévia</b> você confere o pivô, a escala e a pressão antes de salvar, e pode corrigir.','Reimportar o mesmo período substitui os dias (não duplica). PDF que não é do FieldNet mostra erro e não salva.'],r:'9 PDFs lidos sem erro; Pivô 01 com escala 0 a 3,0 e ≈ 2,44 bar; Pivô 09 sem leitura; mudar a escala recalcula; reimportar não duplica; arquivo errado recusado',par:[['Aba Pivôs','h_pivos','pr_quadro'],['Prévia da importação',null,'pr_previa']]},
+ {t:'Quadro “Pressão de funcionamento” e detalhe do pivô',p:['Por pivô: <b>pressão em operação</b> (mediana dos últimos 7 dias de uso) com a <b>pressão de projeto da carta Senninger</b>, situação <b>Dentro da faixa / Acima / Abaixo</b> (±10%), variação no mês (p10 a p90) e em relação às semanas anteriores, <b>horas de funcionamento</b>, <b>área irrigada</b> e <b>vazão média</b> dos últimos 30 dias, e dias parados.','Clicar no pivô abre o detalhe: cartões de pressão, projeto, variação e a pressão final da última uniformidade (para comparar); linha <b>Funcionamento nos últimos 30 dias</b> (horas, hectares, vazão, dias parados); <b>gráfico da pressão diária</b> (mediana e faixa p10 a p90) com a faixa de projeto sombreada e dica ao passar o mouse; tabela dia a dia com horas, área irrigada, vazão, pressão mediana, mín. a máx. e pressão parado.','A vazão do FieldNet é a cadastrada na plataforma (igual à da carta), não medida; o app avisa isso na tela.','<b>Primeira leitura</b> (últimos 7 dias de uso): 01 2,45 bar (+11%), 02 4,16 (+14%), 03 3,10 (+30%), 04 dentro, 05 2,22 (−26%), 06 3,01 (−11%), 07 dentro, 09 sem leitura, 10 1,77 (+11%, caiu 24% em relação às semanas anteriores).'],r:'Pivô 01: ≈ 2,45 bar × projeto 2,20 (+11%), 217,6 h, 328,8 ha e 57,2 L/s em 30 dias, 5 dias parados; 08/11 com 9,5 h, 12,91 ha e ≈ 2,31 bar; detalhe com 31 dias; dica do gráfico',par:[['Pivô 03 (acima +30%)',null,'pr_p03'],['Pivô 01',null,'pr_p01'],['Quadro no celular',null,'pr_quadro_cel'],['Detalhe no celular',null,'pr_p03_cel']]}
+]},
+{g:'Integrações',it:[
+ {t:'X-IA, sininho e Relatórios',p:['<b>X-IA</b>: avisa pivô com pressão fora da faixa (atenção acima de 10%, urgente acima de 20%), pressão que <b>caiu ou subiu 10% ou mais</b> em relação às semanas anteriores (com o que verificar: vazamento, bocais gastos, bomba; ou entupimento, válvula, regulagem) e pivô sem leitura de pressão. O assistente ganhou a ferramenta <b>pressao</b> (ex.: “Algum pivô está com a pressão fora da faixa?”).','<b>Sininho</b>: avisa quando o relatório de um pivô passa de <b>30 dias</b> sem atualização.','<b>Relatórios → Pressão dos pivôs</b> e <b>Excel</b> com as abas “Pressão por pivô” (com horas, área e vazão de 30 dias) e “Diário”.'],r:'X-IA lista os pivôs fora da faixa e o 09 sem leitura; ferramenta devolve 31 dias sem volume; sino avisa após 30 dias; Excel gerado',par:[['X-IA',null,'p_xia'],['Relatórios',null,'pr_rel']]},
+ {t:'Configurações da pressão',p:['Cartão <b>Pressão dos pivôs</b> em Configurações: faixa em torno da pressão de projeto (±10%) e dias para avisar relatório desatualizado (30).','A pressão de projeto vem da carta Senninger de cada pivô, já cadastrada na aba Aspersores.'],r:'faixa de ±15% deixa o Pivô 01 dentro; volta para ±10%',par:[['Configurações',null,'pr_cfg']]}
 ]}];
-(function(){var n=121;G.forEach(function(g){g.it.forEach(function(it){it.n=n++;});});})();
-var host=document.getElementById('itens'),KEY='im-aprov-v091',sv={};try{sv=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){sv={};}
+(function(){var n=130;G.forEach(function(g){g.it.forEach(function(it){it.n=n++;});});})();
+var host=document.getElementById('itens'),KEY='im-aprov-v0120',sv={};try{sv=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){sv={};}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(sv));}catch(e){}}
 var TOT=0,PARES={};
 function fig(lado,k,par,leg,cel,cap){if(!k)return '<figure class="'+lado+(cel?' cel':'')+'"><figcaption>'+(lado==='hoje'?'HOJE':'PROPOSTA')+'</figcaption><div class="vazio">'+(lado==='hoje'?'Não existe hoje.':'')+'</div></figure>';
@@ -133,7 +141,7 @@ G.forEach(function(gr){var h=document.createElement('h2');h.className='grupo';h.
  });});
 function cont(){var n=0;Object.keys(sv).forEach(function(k){if(sv[k].v)n++;});document.getElementById('cont').textContent=n+' de '+TOT+' respondidos';}
 cont();
-function texto(){var o=['IrrigaManager v0.9.1 · X-IA · Irrigação inteligente · respostas',''];G.forEach(function(gr){o.push(gr.g);gr.it.forEach(function(it){var s=sv[it.n]||{};o.push('ITEM '+it.n+' · '+it.t.replace(/<[^>]+>/g,'')+': '+(s.v||'Sem resposta'));if(s.c&&s.c.trim())o.push('  Comentário: '+s.c.trim());});o.push('');});return o.join('\n');}
+function texto(){var o=['IrrigaManager v0.12.0 · Pressão dos pivôs · respostas',''];G.forEach(function(gr){o.push(gr.g);gr.it.forEach(function(it){var s=sv[it.n]||{};o.push('ITEM '+it.n+' · '+it.t.replace(/<[^>]+>/g,'')+': '+(s.v||'Sem resposta'));if(s.c&&s.c.trim())o.push('  Comentário: '+s.c.trim());});o.push('');});return o.join('\n');}
 function copiar(){var t=texto(),out=document.getElementById('saida'),ok=document.getElementById('copiado');out.textContent=t;out.hidden=false;
  function done(){ok.textContent='Copiado. Cole na conversa.';}
  function fb(){var r=document.createRange();r.selectNodeContents(out);var s=window.getSelection();s.removeAllRanges();s.addRange(r);try{if(document.execCommand('copy'))done();else ok.textContent='Selecionei o texto abaixo: copie com Ctrl+C ou segurando o dedo.';}catch(e){ok.textContent='Selecionei o texto abaixo: copie com Ctrl+C ou segurando o dedo.';}}

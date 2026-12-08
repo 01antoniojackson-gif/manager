@@ -55,7 +55,7 @@ const FAKE = `window.__pedidos=[];window.claude={use:function(n){if(n!=='sample'
   const msgs = await pg.$$eval('#xiaMsgs .xm', x => x.map(e => e.textContent));
   confere('sugestão vira pergunta e a resposta aparece', msgs.length === 2 && msgs[0].includes('novembro') && msgs[1].includes('m³'), msgs.join(' | ').slice(0, 160));
   const p1 = await pg.evaluate(() => window.__pedidos[1]);
-  confere('assistente recebe as 7 ferramentas', p1.tools.join(',') === 'consumo,pivos,uniformidade,bocais,checklist,manutencao,alertas', p1.tools.join(','));
+  confere('assistente recebe as 10 ferramentas', p1.tools.join(',') === 'consumo,pivos,uniformidade,bocais,checklist,manutencao,umidade_solo,agua_irrigacao,pressao,alertas', p1.tools.join(','));
   confere('pergunta vai com as instruções da X-IA', Array.isArray(p1.input) && p1.input[0].content.includes('Você é a X-IA'));
   const fr = await pg.evaluate(() => window.__ferr);
   confere('ferramenta consumo: novembro de Limoeiro do Norte = 515.485 m³', fr.consumo.total_m3 === 515485 && fr.consumo.itens[0].nome.startsWith('Pivô 09'), fr.consumo.total_m3 + ' · ' + fr.consumo.itens[0].nome);

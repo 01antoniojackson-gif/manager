@@ -20,8 +20,8 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 svg{display:block}
 .i{width:18px;height:18px;flex:none}
-.shell{display:grid;grid-template-columns:262px minmax(0,1fr);min-height:100vh}
-@media (max-width:1100px) and (min-width:761px){.shell{grid-template-columns:246px minmax(0,1fr)}.rail .fzc{grid-template-columns:minmax(0,1fr) auto;padding:6px 10px 6px 12px}.rail .fzc svg{display:none}.fzw .pmen button{padding:4px 8px;gap:8px}.fzw .pmen b{font-size:13px}.shell .rail>button{font-size:13.5px;gap:9px;padding:0 9px}}
+.shell{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+@media (max-width:1100px) and (min-width:761px){.shell{grid-template-columns:254px minmax(0,1fr)}.rail .fzc{grid-template-columns:minmax(0,1fr) auto;padding:6px 10px 6px 12px}.rail .fzc svg{display:none}.fzw .pmen button{padding:4px 8px;gap:8px}.fzw .pmen b{font-size:13px}.shell .rail>button{font-size:13.5px;gap:9px;padding:0 9px}}
 .rail{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--rail);color:var(--railtx);display:flex;flex-direction:column;gap:2px;padding:16px 12px calc(14px + env(safe-area-inset-bottom,0px));border-right:1px solid var(--ln)}
 .rail .brand{display:flex;align-items:center;gap:10px;padding:4px 10px 18px;color:var(--ac)}
 .rail .brand svg{width:28px;height:28px;flex:none}.rail .bnm{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--railtx)}
@@ -49,6 +49,63 @@ svg{display:block}
 .xvazio{display:grid;place-items:center;text-align:center;gap:6px;color:var(--tx2);padding:18px 10px}.xvazio svg{width:30px;height:30px;color:var(--ac)}.xvazio p{margin:0;max-width:34ch}
 .xsug{display:flex;flex-wrap:wrap;gap:6px}.xsug .chip{border:1px solid var(--ln);background:none;color:var(--tx);border-radius:99px;padding:7px 12px;min-height:36px;font:inherit;font-size:13px;text-align:left}.xsug .chip:hover:not([disabled]){border-color:var(--ac)}.xsug .chip[disabled]{opacity:.5}
 .xform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.xform textarea{width:100%;resize:vertical;min-height:48px;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--sf2);color:var(--tx)}.xform .b1{min-height:48px}
+:root{--sl-exc:#33a9cb;--sl-ideal:#62c92b;--sl-irr:#f2b630;--sl-crit:#ee5a1a;--sl-pmp:#b83214;--sl-sat:#2585a6}
+.pill.agua{background:var(--c-agua);color:var(--onst,#fff);border-color:transparent}
+.pill.sl-exc,.pill.sl-ideal,.pill.sl-irr,.pill.sl-crit{border-color:transparent;color:#14200a}.pill.sl-exc{background:var(--sl-exc);color:#03202b}.pill.sl-ideal{background:var(--sl-ideal)}.pill.sl-irr{background:var(--sl-irr);color:#2a1c00}.pill.sl-crit{background:var(--sl-crit);color:#fff}
+.slleg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
+.slg{display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);gap:16px;align-items:start}@media (max-width:1000px){.slg{grid-template-columns:minmax(0,1fr)}}
+.sllist{display:grid;gap:6px;max-height:720px;overflow-y:auto}.sllist h3{margin:0 0 4px}
+.sltal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;text-align:left;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--ln);background:none;color:var(--tx);font:inherit}
+.sltal:hover,.sltal.on{border-color:var(--ac)}.sltal.on{background:color-mix(in srgb,var(--ac) 8%,transparent)}.sltal .slt1 b{display:block;font-size:15px}.sltal small{font-size:12px;color:var(--tx3)}.sltal .slt2{grid-column:1/-1;display:flex;gap:10px;align-items:baseline}.sltal .slt2 span{font-weight:800}
+.slper .slph{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start;margin-bottom:12px}.slper h3 small{font-weight:500;color:var(--tx3);font-size:13px}
+.slk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}@media (max-width:700px){.slk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.side .slk{grid-template-columns:repeat(2,minmax(0,1fr))}.side .slk b{font-size:19px}.side .slbl{font-size:10.5px}.side .slper{padding:14px}
+.slk>div{border:1px solid var(--ln);border-radius:10px;padding:10px 12px;display:grid;gap:2px;min-width:0}.slk small{font-size:12px;color:var(--tx2)}.slk b{font-size:22px;line-height:1.15;white-space:nowrap}.slk .crumb{font-size:11.5px}
+.slbar{margin:4px 0 26px;position:relative}.slbt{display:flex;height:16px;border-radius:99px;overflow:visible;position:relative;background:var(--sf2)}
+.slbt i{display:block;height:100%}.slbt .b0{background:var(--sl-pmp);border-radius:99px 0 0 99px}.slbt .b1x{background:linear-gradient(90deg,var(--sl-crit),var(--sl-irr))}.slbt .b2x{background:var(--sl-ideal)}.slbt .b3x{background:var(--sl-exc)}.slbt .b4x{background:var(--sl-sat);border-radius:0 99px 99px 0}
+.slmk{position:absolute;top:-5px;width:0;height:0;margin-left:-9px;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid #fff;filter:drop-shadow(0 1px 2px #000)}
+.slmk::after{content:'';position:absolute;left:-1.5px;top:-2px;width:3px;height:22px;background:#fff;border-radius:2px}
+.slbl{position:relative;height:18px;margin-top:6px;font-size:11.5px;font-weight:700;color:var(--tx2)}.slbl span{position:absolute;transform:translateX(-50%);white-space:nowrap}.slbl span:first-child{transform:translateX(-20%)}.slbl span:last-child{transform:translateX(-80%)}@media (max-width:420px){.slbl{font-size:10.5px}}.slbl .tr{color:var(--sl-irr)}.slbl .cc{color:var(--sl-ideal)}.slbl .sat{color:var(--sl-exc)}
+.slcons{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 10px;font-size:14px}
+.slrec{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:12px 14px;margin:0 0 12px;border:1px solid}.slrec svg{width:20px;height:20px;flex:none;margin-top:2px}.slrec p{margin:2px 0 0}
+.slrec.st-ideal{border-color:var(--sl-ideal);background:color-mix(in srgb,var(--sl-ideal) 13%,transparent)}.slrec.st-ideal svg{color:var(--sl-ideal)}
+.slrec.st-exc{border-color:var(--sl-exc);background:color-mix(in srgb,var(--sl-exc) 13%,transparent)}.slrec.st-exc svg{color:var(--sl-exc)}
+.slrec.st-irr{border-color:var(--sl-irr);background:color-mix(in srgb,var(--sl-irr) 13%,transparent)}.slrec.st-irr svg{color:var(--sl-irr)}
+.slrec.st-crit{border-color:var(--sl-crit);background:color-mix(in srgb,var(--sl-crit) 13%,transparent)}.slrec.st-crit svg{color:var(--sl-crit)}
+tr.slinfo td{opacity:.7;font-style:italic}
+.slsp{width:100%;height:auto;max-height:150px}.slsp .lth{stroke:var(--sl-exc);stroke-width:2.5}.slsp circle{fill:var(--sl-exc)}.slsp .lcc{stroke:var(--sl-ideal);stroke-dasharray:5 4}.slsp .ltr{stroke:var(--sl-irr);stroke-dasharray:5 4}.slsp text{font-size:11px;fill:var(--tx3)}.slsp .tcc{fill:var(--sl-ideal)}.slsp .ttr{fill:var(--sl-irr)}
+:root{--ag1:#257de0;--ag2:#f47230;--ag3:#00b894;--ag4:#f2a600;--ag5:#ee7fac;--ag6:#008a17}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ag1:#338ced;--ag2:#e76624;--ag3:#00a888;--ag4:#d28e05;--ag5:#e24d8b;--ag6:#0aac23}}
+:root[data-theme="dark"]{--ag1:#338ced;--ag2:#e76624;--ag3:#00a888;--ag4:#d28e05;--ag5:#e24d8b;--ag6:#0aac23}
+.moa{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}.moa button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);color:var(--tx2);font:inherit;font-weight:600;font-size:14.5px;cursor:pointer}.moa button svg{width:20px;height:20px}.moa button[aria-pressed=true]{border-color:var(--ac);background:var(--sel);color:var(--tx);box-shadow:inset 0 -3px 0 var(--ac)}.moa button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media (max-width:560px){.moa button{flex:1;justify-content:center;padding:0 10px;font-size:13.5px}}
+.agk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}@media (max-width:1100px){.agk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:480px){.agk{grid-template-columns:minmax(0,1fr)}}
+.agt{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;display:grid;gap:4px;align-content:start}.agt.warn{border-color:var(--warn);box-shadow:inset 4px 0 0 var(--warn)}
+.agt .agl1{font-size:12.5px;color:var(--tx2);font-weight:600}.agt b{font:600 26px/1.15 var(--n,inherit);color:var(--tx)}.agt b small{font-size:13px;font-weight:600;color:var(--tx2)}.agt .agl2{font-size:12.5px;color:var(--tx2);line-height:1.45}.agt .pill{vertical-align:1px}
+.agsw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:0}
+.agmed td{border-top:2px solid var(--ln)}
+.agleg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.agli{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ln);border-radius:99px;padding:0 12px;min-height:34px;background:var(--sf);color:var(--tx);font:inherit;font-size:13px;font-weight:600;cursor:pointer}.agli i{width:14px;height:4px;border-radius:2px;display:inline-block}.agli[aria-pressed=false]{color:var(--tx3);background:none;text-decoration:line-through}.agli[aria-pressed=false] i{opacity:.3}.agli[disabled]{cursor:default;text-decoration:none;opacity:.7}.agli small{font-weight:400;color:var(--tx3)}
+.agli.agmd{cursor:default}.agli.agmd i{background:var(--tx);height:4px}
+.agh4{margin:12px 0 2px;font-size:14px}
+.agch{position:relative}.agch svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.agch .agband{fill:var(--ok);opacity:.13}.agch .agbt{font-size:11px;fill:var(--ok);font-weight:600}.agch .aggr{stroke:var(--ln);stroke-width:1}.agch .agyt{font-size:11px;fill:var(--tx3)}
+.agch .agln{fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}.agch .agmdl{fill:none;stroke:var(--tx);stroke-width:2.6;stroke-linejoin:round}.agch .agmdp{fill:var(--tx);stroke:var(--sf);stroke-width:2}.agch .agmdt{font-size:12px;font-weight:700;fill:var(--tx)}.agch .agx{stroke:var(--tx2);stroke-width:1;stroke-dasharray:3 3}
+.agtip[hidden]{display:none}.agtip{position:absolute;top:6px;z-index:5;min-width:150px;background:var(--sf);border:1px solid var(--ln);border-radius:10px;box-shadow:0 6px 18px var(--sh);padding:8px 10px;font-size:12.5px;display:grid;gap:3px;pointer-events:none}.agtip span{display:grid;grid-template-columns:12px 1fr auto;gap:6px;align-items:center}.agtip i{width:10px;height:10px;border-radius:3px}.agtip em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}.agtip .agtm{border-top:1px solid var(--ln);padding-top:3px;margin-top:2px}.agtip .agtm i{background:var(--tx);height:3px}
+.agtab th.agc{text-align:center;white-space:nowrap;border-left:1px solid var(--ln)}.agtab td.agfora{font-weight:700;color:var(--warn)}.agtab td.agnd{color:var(--tx3)}.agtab td,.agtab th{white-space:nowrap}
+.agfts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;grid-column:1/-1}.agft{position:relative;display:inline-block}.agft img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--ln);display:block;background:var(--sf2)}.agfx{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:99px;border:0;background:var(--crit);color:#fff;font-size:12px;line-height:24px;padding:0;cursor:pointer}.agfadd{display:inline-flex;align-items:center;gap:6px;min-height:40px}.agfadd svg{width:18px;height:18px}.agfg{display:grid;gap:6px;margin:0 0 12px}
+.agfb{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--ln);background:var(--sf2);color:var(--tx2);border-radius:99px;padding:0 7px;min-height:26px;font:inherit;font-size:12px;font-weight:700;vertical-align:middle;cursor:pointer;margin-left:4px}.agfb svg{width:15px;height:15px}.agfb:hover{border-color:var(--ac);color:var(--tx)}
+.agfgal{display:grid;gap:12px}.agfig{margin:0}.agfig img{width:100%;border-radius:10px;display:block;background:var(--sf2);min-height:60px}.agfig figcaption{font-size:12.5px;color:var(--tx2);margin-top:4px}
+.prfun{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;background:var(--sf2);border:1px solid var(--ln);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:13.5px;color:var(--tx2)}.prfun b{color:var(--tx);margin-right:4px}.prfun em{font-style:normal;font-weight:700;color:var(--tx);font-variant-numeric:tabular-nums}
+.dlg.dlgW{max-width:min(1100px,96vw);width:96vw}.prpj{stroke:var(--ok);stroke-dasharray:5 4;stroke-width:1.5}.agch .prbd{fill:var(--c-graf,var(--ac));opacity:.18}.agch .prln{fill:none;stroke:var(--c-graf,var(--ac));stroke-width:2.6;stroke-linejoin:round}.agch .prpt{fill:var(--c-graf,var(--ac));stroke:var(--sf);stroke-width:2}.prsw{background:var(--c-graf,var(--ac))!important}.prsw2{background:color-mix(in srgb,var(--c-graf,var(--ac)) 30%,transparent)!important;height:10px!important}.prsw3{background:color-mix(in srgb,var(--ok) 25%,transparent)!important;height:10px!important}.agtip i.prsw,.agtip i.prsw2{height:10px}.prarq{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px}
+.agrows{display:grid;gap:8px;margin:8px 0 12px}.agrow{display:grid;grid-template-columns:110px minmax(90px,140px) minmax(110px,160px) minmax(0,1fr);gap:10px;align-items:end;padding:8px 0;border-bottom:1px solid var(--ln)}.agrow .agcn{align-self:center;font-size:15px}.agrow .agst{align-self:center;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px}
+@media (max-width:640px){.agrow{grid-template-columns:1fr 1fr}.agrow .agcn,.agrow .agst{grid-column:1/-1}}
+.slhd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:10px 0 14px}@media (max-width:900px){.slhd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.slam{display:grid;gap:10px;margin-bottom:12px}.slrow{display:grid;grid-template-columns:90px repeat(6,minmax(0,1fr));gap:8px;align-items:end;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.slrow.slinfo{border-style:dashed}.slcam b{display:block;font-size:15px}.slcam small{font-size:11.5px;color:var(--tx3)}.slrow input{min-width:0}
+.slres{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--tx2)}.slres b{color:var(--tx)}.slres .slw{color:var(--warn);font-weight:700}
+@media (max-width:760px){.slrow{grid-template-columns:repeat(2,minmax(0,1fr))}.slcam{grid-column:1/-1}}
+.slff{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;margin:6px 0 12px}.slff>p,.slff>.acts{grid-column:1/-1;margin:0}@media (max-width:900px){.slff{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.slhow h4{margin:14px 0 4px}.slhow ul,.slhow ol{margin:4px 0;padding-left:22px;line-height:1.6}
 .rlat{list-style:none;margin:0;padding:0;display:grid;gap:8px}.rlat li{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .main{min-width:0;padding:16px max(16px,env(safe-area-inset-right,0px)) 40px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start}
 .top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
@@ -330,7 +387,7 @@ tr.cfcan td{color:var(--tx3)}.hcf{grid-template-columns:repeat(3,minmax(0,1fr))}
 <symbol id="bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 <symbol id="logo" viewBox="0 0 24 24"><path d="M4 15c3-6 9-9 16-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M15 9s3 3.6 3 5.6a3 3 0 0 1-6 0C12 12.6 15 9 15 9z" fill="currentColor"/><path d="M3 19h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 <symbol id="irr" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5s2.6 2.8 2.6 4.6a2.6 2.6 0 0 1-5.2 0c0-1.8 2.6-4.6 2.6-4.6z" fill="currentColor"/><path d="M9 3.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol><symbol id="ia" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="currentColor"/></symbol><symbol id="rep" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 17v-3M12 17v-6M15 17v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol><symbol id="mais" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="18.5" cy="12" r="1.7" fill="currentColor"/></symbol><symbol id="map" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12l5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol><symbol id="ia" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="currentColor"/></symbol><symbol id="rep" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 17v-3M12 17v-6M15 17v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol><symbol id="mais" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="18.5" cy="12" r="1.7" fill="currentColor"/></symbol><symbol id="solo" viewBox="0 0 24 24"><path d="M3 9h18M3 14h18M3 19h18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 2.5c-1.6 2-2.6 3.3-2.6 4.4a2.6 2.6 0 0 0 5.2 0c0-1.1-1-2.4-2.6-4.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="16.5" r=".9" fill="currentColor"/><circle cx="16" cy="11.5" r=".9" fill="currentColor"/><circle cx="14" cy="21" r=".9" fill="currentColor"/></symbol><symbol id="agua" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.2L5.3 17.4A2.4 2.4 0 0 0 7.4 21h9.2a2.4 2.4 0 0 0 2.1-3.6L14 9.2V3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M7.6 15h8.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol><symbol id="map" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12l5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></symbol>
 <symbol id="list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 <symbol id="drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
 <symbol id="wr" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 0-2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
@@ -392,8 +449,8 @@ function kvGet(k){return idb().then(function(d){if(!d)return null;return new Pro
 function kvSet(k,v){return idb().then(function(d){if(!d)return false;return new Promise(function(res){try{var t=d.transaction('kv','readwrite');if(v==null)t.objectStore('kv').delete(k);else t.objectStore('kv').put(v,k);t.oncomplete=function(){res(true);};t.onerror=function(){res(false);};}catch(e){res(false);}});});}
 
 // ---------- estado e dados ----------
-var COLS=['pivos','avaliacoes','leituras','cfg','checklists','pendencias','aspersores','manutencoes','ocorrencias','irrigacoes','irr_hist','irr_arq','conferencias'];
-var D={pivos:{},avaliacoes:{},leituras:{},cfg:{},checklists:{},pendencias:{},aspersores:{},manutencoes:{},ocorrencias:{},irrigacoes:{},irr_hist:{},irr_arq:{},conferencias:{}};
+var COLS=['pivos','avaliacoes','leituras','cfg','checklists','pendencias','aspersores','manutencoes','ocorrencias','irrigacoes','irr_hist','irr_arq','conferencias','solo','agua','pressao'];
+var D={pivos:{},avaliacoes:{},leituras:{},cfg:{},checklists:{},pendencias:{},aspersores:{},manutencoes:{},ocorrencias:{},irrigacoes:{},irr_hist:{},irr_arq:{},conferencias:{},solo:{},agua:{},pressao:{}};
 var S={mode:'loading',stale:false,ro:false,view:'mapa',sel:null,selT:0,area:1,ed:false,uP:null,uA:null,pend:[],userName:'',userId:null,cfmDel:null,cP:null,cA:null,ckEdit:null,canEdit:false,aP:null,aspS:null,aspTamp:false,aspOff:false,aspM:'v',aspIn:'',aspVao:1,tP:null,tMode:'p',ctEdit:null};
 var DB=null,ASSETS=null,DL=null,USER=null;
 var PALL=[],P=[],A=[],L=[],C=[],PD=[],MT=[],OC=[],CFG=Object.assign({},CFG0),FOTO={tipo:'aval'};
@@ -428,7 +485,9 @@ function localLoad(){var j=null;try{j=JSON.parse(lsGet(LKEY)||'null');}catch(e){
  else if(!D.pivos.p07&&!lsGet('im-p07')){var o7=Object.assign({},PIVO07);delete o7.id;o7.fazenda='Jaguaruana';o7.laminaRec=10;o7.ativo=true;D.pivos.p07=o7;localSave();}
  lsSet('im-p07','1');
  if(ASP_EST){var na=0;Object.keys(ASP_EST).forEach(function(k){var cur=(D.aspersores||{})[k];if(!cur||(ASP_EST[k].meta.obs&&!cur.meta.obs)){D.aspersores[k]=JSON.parse(JSON.stringify(ASP_EST[k]));na++;}});if(na)localSave();}
- if(!Object.keys(D.irr_hist||{}).length&&IRR_HIST){D.irr_hist=JSON.parse(JSON.stringify(IRR_HIST.hist));D.irr_arq=JSON.parse(JSON.stringify(IRR_HIST.arq));localSave();}}
+ if(!Object.keys(D.irr_hist||{}).length&&IRR_HIST){D.irr_hist=JSON.parse(JSON.stringify(IRR_HIST.hist));D.irr_arq=JSON.parse(JSON.stringify(IRR_HIST.arq));localSave();}
+ if(!Object.keys(D.agua||{}).length&&!lsGet('im-agua')){D.agua=D.agua||{};agSeedDocs().forEach(function(z){D.agua[z[0]]=z[1];});localSave();}
+ lsSet('im-agua','1');}
 function localSave(){if(!lsSet(LKEY,JSON.stringify(D)))toast('Não foi possível salvar neste navegador','crit');}
 
 function withTimeout(p,ms){return new Promise(function(res,rej){var t=setTimeout(function(){rej({code:'timeout',message:'Sem resposta do servidor'});},ms);p.then(function(v){clearTimeout(t);res(v);},function(e){clearTimeout(t);rej(e);});});}
@@ -544,14 +603,15 @@ function nT(p){return Math.max(1,(p.q&&p.q.length)||p.n||4);}
 function overlay(){
  var a=S.area,dm=DIM[a-1],s='';
  P.forEach(function(p){if((p.area||1)!==a)return;
-  var on=p.id===S.sel,st=stPivo(p).st,c='var(--'+(st==='mut'?'tx3':st)+')',n=nT(p),sl=Math.PI*2/n,o=(p.o||0)*Math.PI/180;
-  for(var k=0;k<n;k++){var a0=k*sl-Math.PI/2+o,a1=a0+sl,tt=on&&S.selT===k+1;
+  var on=p.id===S.sel,st=stPivo(p).st,c='var(--'+(st==='mut'?'tx3':st)+')',n=nT(p),sl=Math.PI*2/n,o=(p.o||0)*Math.PI/180,SO=S.mapL==='solo';if(SO)c='#fff';
+  for(var k=0;k<n;k++){var a0=k*sl-Math.PI/2+o,a1=a0+sl,tt=on&&S.selT===k+1,rs=SO?slMapaSt(p,qn(p,k)):null,cf=SO?(rs?SL_COR[rs.st]:'var(--tx3)'):c;
    var d=n===1?('M'+(p.x-p.r)+' '+p.y+'a'+p.r+' '+p.r+' 0 1 0 '+(2*p.r)+' 0a'+p.r+' '+p.r+' 0 1 0 '+(-2*p.r)+' 0'):('M'+p.x+' '+p.y+'L'+(p.x+p.r*Math.cos(a0)).toFixed(1)+' '+(p.y+p.r*Math.sin(a0)).toFixed(1)+'A'+p.r+' '+p.r+' 0 0 1 '+(p.x+p.r*Math.cos(a1)).toFixed(1)+' '+(p.y+p.r*Math.sin(a1)).toFixed(1)+'Z');
-   s+='<path data-p="'+esc(p.id)+'" data-t="'+(k+1)+'" tabindex="0" role="button" aria-label="'+esc(p.nome+', '+qn(p,k))+'" d="'+d+'" fill="'+c+'" fill-opacity="'+(tt?.6:on?.32:.2)+'" stroke="#fff" stroke-opacity=".9" stroke-width="'+(tt?5:2)+'"/>';}
+   s+='<path data-p="'+esc(p.id)+'" data-t="'+(k+1)+'" tabindex="0" role="button" aria-label="'+esc(p.nome+', '+qn(p,k))+'" d="'+d+'" fill="'+cf+'" fill-opacity="'+(SO?(tt?.8:rs?.62:.12):(tt?.6:on?.32:.2))+'" stroke="'+(SO&&rs?cf:'#fff')+'" stroke-opacity="'+(SO&&rs?1:.9)+'" stroke-width="'+(tt?5:SO&&rs?3:2)+'"/>';}
   s+='<circle cx="'+p.x+'" cy="'+p.y+'" r="'+p.r+'" fill="none" stroke="'+c+'" stroke-width="'+(on?5:3)+'" pointer-events="none"/><circle cx="'+p.x+'" cy="'+p.y+'" r="'+(S.ed&&on?12:5)+'" fill="'+(S.ed&&on?'var(--ac)':'#fff')+'" pointer-events="none"/>';
   var ly=p.y-p.r-10<24?p.y+p.r+26:p.y-p.r-10;s+='<text data-p="'+esc(p.id)+'" x="'+p.x+'" y="'+ly+'" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" stroke="#000" stroke-opacity=".75" stroke-width="5" paint-order="stroke" style="cursor:pointer" font-family="Manrope,sans-serif">'+esc(p.nome)+'</text>';
   var uk=ultCk(p.id);if(uk&&!uk.apto){var iy=ly<p.y?ly-24:ly+24;s+='<text x="'+p.x+'" y="'+iy+'" text-anchor="middle" font-size="16" font-weight="700" fill="#ff8a7a" stroke="#000" stroke-opacity=".8" stroke-width="5" paint-order="stroke" pointer-events="none" font-family="Manrope,sans-serif">⚠ INAPTO</text>';}
-  if(on)for(k=0;k<n;k++){var m=k*sl-Math.PI/2+o+sl/2;s+='<text x="'+(p.x+.6*p.r*Math.cos(m)).toFixed(1)+'" y="'+(p.y+.6*p.r*Math.sin(m)+6).toFixed(1)+'" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" stroke="#000" stroke-opacity=".75" stroke-width="5" paint-order="stroke" pointer-events="none" font-family="Manrope,sans-serif">'+esc(qn(p,k))+'</text>';}
+  if(SO)for(k=0;k<n;k++){var m2=k*sl-Math.PI/2+o+sl/2,r2=slMapaSt(p,qn(p,k)),fs=Math.max(12,Math.min(20,p.r/5));if(r2)s+='<text x="'+(p.x+.55*p.r*Math.cos(m2)).toFixed(1)+'" y="'+(p.y+.55*p.r*Math.sin(m2)+fs/3).toFixed(1)+'" text-anchor="middle" font-size="'+fs.toFixed(0)+'" font-weight="800" fill="#fff" stroke="#000" stroke-opacity=".8" stroke-width="4" paint-order="stroke" pointer-events="none" font-family="Manrope,sans-serif">'+nf(r2.th*100,1)+'%</text>';}
+  if(on&&!SO)for(k=0;k<n;k++){var m=k*sl-Math.PI/2+o+sl/2;s+='<text x="'+(p.x+.6*p.r*Math.cos(m)).toFixed(1)+'" y="'+(p.y+.6*p.r*Math.sin(m)+6).toFixed(1)+'" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" stroke="#000" stroke-opacity=".75" stroke-width="5" paint-order="stroke" pointer-events="none" font-family="Manrope,sans-serif">'+esc(qn(p,k))+'</text>';}
   if(on)s+='<circle cx="'+p.x+'" cy="'+p.y+'" r="'+(p.r+10)+'" fill="none" stroke="var(--ac)" stroke-width="3.5" stroke-dasharray="8 6" pointer-events="none"/>';
  });
  var sv=$('ovl');if(sv){sv.setAttribute('viewBox','0 0 '+dm[0]+' '+dm[1]);sv.innerHTML=s;}
@@ -562,14 +622,17 @@ function vMapa(){
  if(unAtual()==='jag')return vMapaJag();
  var cnt={ok:0,warn:0,crit:0,mut:0};P.forEach(function(p){cnt[stPivo(p).st]++;});
  var p=pv(S.sel),h='<div class="mapg"><div class="card mapcard"><div class="maptop"><span class="seg" role="group" aria-label="Área do mapa">'+[1,2].map(function(a){return '<button type="button" data-area="'+a+'" aria-pressed="'+(S.area===a)+'">Área '+AREA[a]+'</button>';}).join('')+'</span>'+
- '<span class="chip ok"><span class="pill">Em dia · '+cnt.ok+'</span></span><span class="chip warn"><span class="pill">Próxima · '+cnt.warn+'</span></span><span class="chip crit"><span class="pill">Vencida · '+cnt.crit+'</span></span>'+(cnt.mut?'<span class="chip mut"><span class="pill">Sem dados · '+cnt.mut+'</span></span>':'')+(function(){var n=P.filter(function(q){var u=ultCk(q.id);return u&&!u.apto;}).length;return n?'<span class="chip crit"><span class="pill np">⚠ Inapto · '+n+'</span></span>':'';})()+
+ '<span class="seg" role="group" aria-label="Camada do mapa"><button type="button" data-sll="man" aria-pressed="'+(S.mapL!=='solo')+'">Manutenção</button><button type="button" data-sll="solo" aria-pressed="'+(S.mapL==='solo')+'">Umidade do solo</button></span>'+(S.mapL==='solo'?(function(){var c={exc:0,ideal:0,irr:0,crit:0,mut:0};P.forEach(function(q){(q.q||[]).forEach(function(t){var r=slMapaSt(q,t);c[r?r.st:'mut']++;});});return '<span class="chip"><span class="pill sl-exc np">Excesso · '+c.exc+'</span></span><span class="chip"><span class="pill sl-ideal np">Ideal · '+c.ideal+'</span></span><span class="chip"><span class="pill sl-irr np">Irrigar · '+c.irr+'</span></span><span class="chip"><span class="pill sl-crit np">Crítico · '+c.crit+'</span></span><span class="chip"><span class="pill mut np">Sem análise · '+c.mut+'</span></span>';})():'<span class="chip ok"><span class="pill">Em dia · '+cnt.ok+'</span></span><span class="chip warn"><span class="pill">Próxima · '+cnt.warn+'</span></span><span class="chip crit"><span class="pill">Vencida · '+cnt.crit+'</span></span>'+(cnt.mut?'<span class="chip mut"><span class="pill">Sem dados · '+cnt.mut+'</span></span>':'')+(function(){var n=P.filter(function(q){var u=ultCk(q.id);return u&&!u.apto;}).length;return n?'<span class="chip crit"><span class="pill np">⚠ Inapto · '+n+'</span></span>':'';})())+
  '<span style="flex:1"></span><label class="tog"><input type="checkbox" id="edTog"'+(S.ed?' checked':'')+(S.ro?' disabled':'')+'>Ajustar pivôs no mapa</label></div>'+
  '<div class="mapbox'+(S.ed?' ed':'')+'" id="mapbox"><svg id="ovl" aria-label="Pivôs e talhões"></svg></div>';
  if(S.ed&&p)h+='<div class="edbar"><b>'+esc(p.nome)+'</b><label>Raio <input type="range" id="eR" min="20" max="200" value="'+p.r+'"></label><label>Giro (°) <input type="number" id="eO" min="0" max="359" step="5" value="'+(p.o||0)+'" style="width:72px"></label><span class="muted">Arraste o círculo até o pivô na imagem. Talhões e nomes ficam em Pivôs → Editar.</span></div>';
- h+='<p class="crumb" style="margin:8px 2px 0">Clique num talhão ou no nome do pivô. A cor segue a Cartilha de manutenção (a pior situação entre as tarefas do pivô); “⚠ INAPTO” vem da última inspeção.</p></div>';
- h+='<aside class="card side">'+(p?painel(p):'<div class="empty">Nenhum pivô cadastrado.<button class="b1" data-act="novoPivo">Cadastrar pivô</button></div>')+'</aside></div>';
+ h+='<p class="crumb" style="margin:8px 2px 0">'+(S.mapL==='solo'?'Clique num talhão. A cor e o número seguem a última análise de umidade do solo de cada talhão (0 a 60 cm).':'Clique num talhão ou no nome do pivô. A cor segue a Cartilha de manutenção (a pior situação entre as tarefas do pivô); “⚠ INAPTO” vem da última inspeção.')+'</p></div>';
+ h+='<aside class="card side">'+(S.mapL==='solo'&&p?slPainelMapa(p):p?painel(p):'<div class="empty">Nenhum pivô cadastrado.<button class="b1" data-act="novoPivo">Cadastrar pivô</button></div>')+'</aside></div>';
  return h;
 }
+function slPainelMapa(p){var t=S.selT?qn(p,S.selT-1):null;
+ if(t&&slTalSit(slKey(p.id,t)))return slCardPerfil(slKey(p.id,t),true)+'<div class="acts" style="margin-top:10px"><button class="b2" data-go="solo" data-slt="'+esc(slKey(p.id,t))+'">Abrir perfil hídrico</button><button class="b2" data-act="slNova">+ Nova análise</button></div>';
+ return '<h3 style="margin-top:0">'+esc(p.nome)+'</h3>'+(t?'<p class="note">'+esc(t)+': sem análise de umidade do solo concluída.</p>':'<p class="note">Clique num talhão para ver o perfil hídrico.</p>')+'<div class="tw"><table class="t"><tbody>'+(p.q||[]).map(function(x){var r=slMapaSt(p,x);return '<tr><td><b>'+esc(x)+'</b></td><td>'+(r?slStPill(r.st):'<span class="pill mut np">Sem análise</span>')+'</td><td class="n v-agua">'+(r?pc1(r.th):'—')+'</td><td class="n">'+(r?mm1(r.def):'')+'</td></tr>';}).join('')+'</tbody></table></div><div class="acts" style="margin-top:10px"><button class="b2" data-act="slNova">+ Nova análise</button></div>';}
 function vMapaJag(){var p=pv(S.sel)||P[0];
  var h='<div class="mapg"><div class="card mapcard"><div class="maptop"><div class="pv" role="group" aria-label="Pivô">'+P.map(function(q){return '<button type="button" data-p="'+esc(q.id)+'" class="'+(p&&p.id===q.id?'on':'')+'">'+esc(q.nome)+'</button>';}).join('')+'</div></div>';
  h+='<div class="jmap">'+ic('map','')+'<b>Mapa de Jaguaruana ainda sem imagem</b><span>Quando chegar o print da área do pivô 07, ele entra aqui com os talhões, como nos mapas RU e JD.</span></div></div>';
@@ -595,7 +658,7 @@ function painel(p){
 // ---------- pivôs ----------
 function vPivos(){
  if(!P.length)return '<div class="card empty">Nenhum pivô cadastrado.<button class="b1" data-act="novoPivo">'+ic('pl')+'Cadastrar pivô</button></div>';
- var h='<div class="acts"><button class="b1" data-act="horLote">'+ic('ga')+'Atualizar horímetros</button><button class="b2" data-act="horimetro">Lançar horímetro de um pivô</button><button class="b2" data-act="novoPivo">'+ic('pl')+'Novo pivô</button></div>'+cardHorimetros()+'<div class="tw"><table class="t"><thead><tr><th>Pivô</th><th>Fazenda</th><th>Talhões</th><th class="n">Lâmina rec.</th><th class="n">Horímetro</th><th>Manutenção</th><th class="n">Vencidas</th><th class="n">Próximas</th><th>Última uniformidade</th><th>Última inspeção</th><th></th></tr></thead><tbody>';
+ var h='<div class="acts"><button class="b1" data-act="horLote">'+ic('ga')+'Atualizar horímetros</button><button class="b2" data-act="horimetro">Lançar horímetro de um pivô</button><button class="b2" data-act="novoPivo">'+ic('pl')+'Novo pivô</button></div>'+cardHorimetros()+cardPressao()+'<div class="tw"><table class="t"><thead><tr><th>Pivô</th><th>Fazenda</th><th>Talhões</th><th class="n">Lâmina rec.</th><th class="n">Horímetro</th><th>Manutenção</th><th class="n">Vencidas</th><th class="n">Próximas</th><th>Última uniformidade</th><th>Última inspeção</th><th></th></tr></thead><tbody>';
  P.forEach(function(p){var r=stPivo(p),cur=horAtual(p.id),av=avalsDe(p.id),ua=av[av.length-1],ru=ua?calc(ua):null;
   h+='<tr'+(p.id===S.sel?' class="sel"':'')+'><td><button class="lk" data-sel="'+esc(p.id)+'">'+esc(p.nome)+'</button>'+(p.ativo===false?' <span class="pill mut np">Inativo</span>':'')+'</td><td>'+esc(p.fazenda||AREA[p.area||1])+'</td><td>'+esc((p.q||[]).join(', '))+'</td><td class="n">'+f1(p.laminaRec||CFG.laminaRec)+' mm</td><td class="n">'+(cur?nf(cur.h)+' h':'—')+'</td><td><button class="lk" data-go="ct" data-id="'+esc(p.id)+'" style="text-decoration:none">'+stPill(r)+'</button></td><td class="n'+(r.n.crit?' crit':'')+'">'+r.n.crit+'</td><td class="n'+(r.n.warn?' warn':'')+'">'+r.n.warn+'</td><td>'+(ru&&ru.cuh!=null?f1(ru.cuh)+'% · '+fd(ua.data):'<span class="muted">—</span>')+'</td><td>'+(function(){var u=ultCk(p.id);return u?aptoPill(u)+' <span class="crumb">'+fd(u.data)+'</span>':'<span class="muted">—</span>';})()+'</td><td><div class="acts" style="flex-wrap:nowrap"><button class="b2" data-act="horimetro" data-id="'+esc(p.id)+'">Horímetro</button><button class="b2" data-act="editPivo" data-id="'+esc(p.id)+'">Editar</button></div></td></tr>';});
  h+='</tbody></table></div>';
@@ -643,6 +706,570 @@ function saveCkModel(){var it=(S.ckEdit||[]).map(function(i){var o={id:i.id||uid
  if(!it.length)return toast('O checklist precisa de pelo menos um item.','crit');var bad=it.filter(function(i){return !i.t||!i.sec;})[0];if(bad)return toast('Preencha a seção e o texto de todos os itens.','crit');
  put('cfg','checklist',{itens:it}).then(function(){S.ckEdit=null;toast('Itens do checklist salvos.');}).catch(function(e){toast(e&&e.code==='invalid_argument'?'Só o dono ou um editor da página pode alterar os itens.':errMsg(e),'crit');});}
 
+// ---------- Análise de umidade do solo (método da estufa) ----------
+// Coleção solo/<id>: un, sis (pivô p01… ou projeto de Jaguaruana JBE…), tal, data, resp, vol (cm³ do anel), obs, status (estufa|concluida),
+//   am: [{cam:'0-20', prof:20, anel, pa (peso do anel), pu (total úmido), ps (total seco), psat (saturado), pdr (após drenagem)}], porId, criado.
+// cfg/solo: padrão da fazenda e perfil físico por talhão {pad:{...}, tal:{'p01|RU36':{modo,cls,arg,are,mo,p,cult,pesos:[..],pmp:[..]}}}.
+var SL_CAM=[['0-20',20],['20-40',40],['40-60',60],['60-80',80]],SL_ATIVAS=3,SL_Z=200; // 3 camadas ativas de 200 mm; a de 60–80 é só informação
+// Valores típicos FAO-56 (Tabela 19): capacidade de campo e ponto de murcha (m³/m³), meio da faixa
+var SL_CLS=[['Areia',0.12,0.045],['Areia franca',0.15,0.065],['Franco-arenosa',0.23,0.11],['Franca',0.25,0.12],['Franco-siltosa',0.29,0.15],['Silte',0.32,0.17],['Franco-argilo-siltosa',0.335,0.205],['Argilo-siltosa',0.36,0.23],['Argilosa',0.36,0.22]];
+// fator p sugerido (FAO): padrão 0,50; acerola 0,40 (clima quente e seco, FAO manda reduzir 10–25%)
+var SL_PCULT={'Acerola':0.40,'Cana':0.65,'Banana':0.35,'Mamão':0.40,'Capim':0.50,'Coco':0.50};
+var SL_PAD={modo:'cls',cls:'Areia franca',mo:1,p:0.40,cult:'Acerola',ds:1.5};
+function slCfg(){return (D.cfg&&D.cfg.solo)||{};}
+function slPad(){return Object.assign({},SL_PAD,slCfg().pad||{});}
+function slTalCfg(key){return Object.assign({},slPad(),((slCfg().tal||{})[key])||{});}
+function slKey(sis,tal){return sis+'|'+tal;}
+// talhões da fazenda escolhida: pivôs (talhões do cadastro) e, em Jaguaruana, os projetos
+function slTals(u){u=u||unAtual();var o=[];
+ PALL.forEach(function(p){if(u!=='all'&&pivUn(p)!==u)return;(p.q||[]).forEach(function(t){o.push({k:slKey(p.id,t),sis:p.id,tal:t,sisNome:p.nome,un:pivUn(p),cult:null});});});
+ if(u!=='lim')(JAGM().proj||[]).forEach(function(pj){(pj.tal||[]).forEach(function(t){o.push({k:slKey(pj.k,t.t),sis:pj.k,tal:t.t,sisNome:pj.n,un:'jag',cult:t.cult||null});});});
+ return o;}
+function slTalInfo(key){var a=String(key).split('|'),sis=a[0],tal=a.slice(1).join('|'),p=pv(sis),pj=p?null:jagProj(sis),jt=pj?jagTal(sis,tal):null;return {k:key,sis:sis,tal:tal,sisNome:p?p.nome:pj?pj.n:sis,un:p?pivUn(p):'jag',cult:jt&&jt.cult||null};}
+function slAnalises(key){return Object.keys(D.solo||{}).map(function(id){return Object.assign({id:id},D.solo[id]);}).filter(function(x){return !key||slKey(x.sis,x.tal)===key;}).sort(function(a,b){return (b.data||'')<(a.data||'')?-1:(b.data||'')>(a.data||'')?1:((b.criado||'')<(a.criado||'')?-1:1);});}
+function slDaFz(x){var u=unAtual();return u==='all'||x.un===u;}
+function slN(v){return v===''||v==null||isNaN(+v)?null:+v;}
+// cálculo de uma amostra (anel); massas em g, volume em cm³ → água em g = cm³
+function slCalc(a,vol){vol=+vol||100;var pa=slN(a.pa),pu=slN(a.pu),ps=slN(a.ps),psat=slN(a.psat),pdr=slN(a.pdr),r={w:[]};
+ if(pa!=null&&pu!=null){r.mu=pu-pa;if(r.mu<=0)r.w.push('peso úmido igual ou menor que o anel');}
+ if(pa!=null&&ps!=null){r.ms=ps-pa;if(r.ms<=0)r.w.push('peso seco igual ou menor que o anel');}
+ if(pu!=null&&ps!=null&&ps>pu)r.w.push('seco mais pesado que o úmido');
+ if(r.mu>0&&r.ms>0&&pu>=ps){r.ug=(r.mu-r.ms)/r.ms;r.ds=r.ms/vol;r.th=(r.mu-r.ms)/vol;if(r.ug>0.6)r.w.push('umidade acima de 60%');if(r.ds>2.2||r.ds<0.6)r.w.push('densidade fora do normal');}
+ if(r.ms>0&&psat!=null&&pa!=null){var ws=psat-pa-r.ms;if(ws<0)r.w.push('saturado mais leve que o seco');else{r.satg=ws/r.ms;r.sat=ws/vol;}}
+ if(r.ms>0&&pdr!=null&&pa!=null){var wd=pdr-pa-r.ms;if(wd<0)r.w.push('drenado mais leve que o seco');else{r.ccg=wd/r.ms;r.cc=wd/vol;}if(psat!=null&&pdr>psat)r.w.push('drenado mais pesado que o saturado');}
+ return r;}
+// Saxton & Rawls (2006): umidade a 1500 kPa (PMP), 33 kPa (CC) e saturação, pela textura (frações) e matéria orgânica (%)
+function slSaxton(arg,are,mo){var S_=are/100,C=arg/100,O=mo==null?1:+mo;
+ var t15=-0.024*S_+0.487*C+0.006*O+0.005*S_*O-0.013*C*O+0.068*S_*C+0.031,pmp=t15+(0.14*t15-0.02);
+ var t33=-0.251*S_+0.195*C+0.011*O+0.006*S_*O-0.027*C*O+0.452*S_*C+0.299,cc=t33+(1.283*t33*t33-0.374*t33-0.015);
+ var ts=0.278*S_+0.034*C+0.022*O-0.018*S_*O-0.027*C*O-0.584*S_*C+0.078,s33=ts+(0.636*ts-0.107),sat=cc+s33-0.097*S_+0.043;
+ return {pmp:Math.max(0.01,pmp),cc:Math.max(0.03,cc),sat:Math.max(0.2,sat)};}
+// perfil físico efetivo do talhão, camada a camada: medido (média das análises) > informado > estimado
+function slPerfil(key){var cf=slTalCfg(key),an=slAnalises(key),out={cf:cf,cam:[]},est,cl;
+ if(cf.modo==='perc'&&cf.arg!=null&&cf.are!=null)est=slSaxton(+cf.arg,+cf.are,cf.mo);else{cl=SL_CLS.filter(function(c){return c[0]===cf.cls;})[0]||SL_CLS[1];est={cc:cl[1],pmp:cl[2],sat:null};}
+ SL_CAM.forEach(function(c,i){var m={cc:[],sat:[],ds:[]};an.forEach(function(x){var a=(x.am||[])[i];if(!a)return;var r=slCalc(a,x.vol);if(r.cc!=null)m.cc.push(r.cc);if(r.sat!=null)m.sat.push(r.sat);if(r.ds)m.ds.push(r.ds);});
+  var mean=function(v){return v.length?v.reduce(function(s,y){return s+y;},0)/v.length:null;};
+  var ds=mean(m.ds),o={cam:c[0],ativa:i<SL_ATIVAS,src:{}};
+  o.ds=ds!=null?ds:(+cf.ds||1.5);o.src.ds=ds!=null?'medido':'padrão';
+  var inf=(cf.pmp||[])[i];if(inf!=null&&inf!==''){o.pmp=+inf/100;o.src.pmp='informado';}else{o.pmp=est.pmp;o.src.pmp='estimado';}
+  var cc=mean(m.cc);if(cc!=null){o.cc=cc;o.src.cc='medido';}else{o.cc=est.cc;o.src.cc='estimado';}
+  var sat=mean(m.sat);if(sat!=null){o.sat=sat;o.src.sat='medido';}else{o.sat=est.sat!=null?est.sat:Math.max(o.cc+0.05,1-o.ds/2.65);o.src.sat='estimado';}
+  if(o.pmp>=o.cc)o.pmp=o.cc*0.5;
+  o.tr=o.cc-(+cf.p||0.5)*(o.cc-o.pmp);out.cam.push(o);});
+ return out;}
+// situação de uma análise concluída: média ponderada das camadas ativas e lâminas em mm
+var SL_ST={exc:['Excesso','sl-exc','Solo acima da capacidade de campo. Suspender ou reduzir a irrigação.'],ideal:['Ideal (CC)','sl-ideal','Solo na faixa ideal. Manter monitoramento.'],irr:['Irrigar','sl-irr',''],crit:['Crítico (PMP)','sl-crit','']};
+function slSituacao(x,pf){pf=pf||slPerfil(slKey(x.sis,x.tal));var cf=pf.cf,w=(cf.pesos&&cf.pesos.length===SL_ATIVAS&&cf.pesos.every(function(v){return +v>0;}))?cf.pesos.map(Number):[1,1,1];
+ var r={cam:[],ok:true},sw=0,acc={th:0,pmp:0,tr:0,cc:0,sat:0};r.taw=0;r.ad=0;r.def=0;r.mar=0;r.arm=0;
+ SL_CAM.forEach(function(c,i){var a=(x.am||[])[i],k=a?slCalc(a,x.vol):{w:[]},f=pf.cam[i],o={cam:c[0],ativa:i<SL_ATIVAS,c:k,f:f};r.cam.push(o);
+  if(i>=SL_ATIVAS)return;if(k.th==null){r.ok=false;return;}
+  var wi=w[i];sw+=wi;acc.th+=wi*k.th;acc.pmp+=wi*f.pmp;acc.tr+=wi*f.tr;acc.cc+=wi*f.cc;acc.sat+=wi*f.sat;
+  r.taw+=(f.cc-f.pmp)*SL_Z;r.ad+=Math.max(0,k.th-f.pmp)*SL_Z;r.def+=Math.max(0,f.cc-k.th)*SL_Z;r.mar+=(k.th-f.tr)*SL_Z;r.arm+=k.th*SL_Z;});
+ if(!r.ok||!sw){r.ok=false;return r;}
+ ['th','pmp','tr','cc','sat'].forEach(function(n){r[n]=acc[n]/sw;});
+ r.adp=r.taw>0?r.ad/r.taw*100:null;
+ r.st=r.th>r.cc+0.005?'exc':r.th>=r.tr?'ideal':r.th>=r.pmp+0.3*(r.tr-r.pmp)?'irr':'crit';
+ r.rec=r.st==='irr'?'Irrigar: déficit de '+nf(r.def,1)+' mm para voltar à capacidade de campo.':r.st==='crit'?'Urgente: solo perto do ponto de murcha. Irrigar '+nf(r.def,1)+' mm.':SL_ST[r.st][2];
+ var c4=r.cam[SL_ATIVAS];r.fundo=c4&&c4.c.th!=null&&c4.c.th>c4.f.cc+0.005;
+ return r;}
+// última análise concluída do talhão, com consumo e autonomia quando há outra até 10 dias antes, sem irrigação no meio
+function slTalSit(key){var an=slAnalises(key).filter(function(x){return x.status==='concluida';});if(!an.length)return null;
+ var pf=slPerfil(key),x=an[0],r=slSituacao(x,pf);r.x=x;r.n=an.length;r.pf=pf;
+ var y=an[1];if(y){var dd=dias(y.data,x.data),ry=slSituacao(y,pf);if(dd>=1&&dd<=10&&ry.ok&&r.ok){var sk=sisKeyDe(x.sis)||x.sis,irr=irrItens().some(function(it){return it.s===sk&&it.d>y.data&&it.d<=x.data&&!it.x;});
+  if(irr)r.consMsg='Houve irrigação entre as análises de '+fd(y.data)+' e '+fd(x.data)+'.';else{r.cons=(ry.arm-r.arm)/dd;if(r.cons>0)r.aut=r.mar>0?r.mar/r.cons:0;else r.consMsg='A umidade subiu entre '+fd(y.data)+' e '+fd(x.data)+' (chuva?).';}}
+  else r.consMsg='Análise anterior com mais de 10 dias: sem consumo calculado.';}
+ else r.consMsg='Sem análise anterior para calcular o consumo.';
+ return r;}
+function slStPill(st){var s=SL_ST[st];return s?'<span class="pill '+s[1]+' np">'+s[0]+'</span>':'<span class="pill mut np">Sem análise</span>';}
+function pc1(v){return v==null?'—':nf(v*100,1)+'%';}
+function mm1(v){return v==null?'—':nf(v,1)+' mm';}
+// ---------- telas ----------
+var SLS=[['res','Perfil hídrico'],['an','Análises'],['fis','Perfil físico do solo'],['how','Como fazer']];
+function vSolo(){var A=S.moA||'solo';if(A==='agua'){if(S.agF)return vAguaForm();return moaSeg(A)+vAgua();}if(S.soF)return vSoloForm();var sub=S.soS||'res';
+ var h=moaSeg(A)+'<div class="top" style="margin-top:-6px"><div class="utabs" role="group" aria-label="Seção" style="margin:0;flex:1">'+SLS.map(function(x){return '<button type="button" data-sls="'+x[0]+'" aria-pressed="'+(sub===x[0])+'">'+x[1]+'</button>';}).join('')+'</div><div class="acts"><button class="b1" data-act="slNova">+ Nova análise</button></div></div>';
+ return h+(sub==='an'?slVAn():sub==='fis'?slVFis():sub==='how'?slVHow():slVRes());}
+function slVRes(){var tl=slTals(),comA=[],sem=0;tl.forEach(function(t){var r=slTalSit(t.k);if(r)comA.push([t,r]);else sem++;});
+ var est=slAnalises().filter(function(x){return slDaFz(x)&&x.status==='estufa';});
+ var cnt={exc:0,ideal:0,irr:0,crit:0};comA.forEach(function(z){if(z[1].ok)cnt[z[1].st]++;});
+ if(!S.soT||!comA.some(function(z){return z[0].k===S.soT;}))S.soT=comA[0]?comA[0][0].k:null;
+ var h='<div class="slleg"><span class="pill sl-exc np">Excesso · '+cnt.exc+'</span><span class="pill sl-ideal np">Ideal · '+cnt.ideal+'</span><span class="pill sl-irr np">Irrigar · '+cnt.irr+'</span><span class="pill sl-crit np">Crítico · '+cnt.crit+'</span><span class="pill mut np">Sem análise · '+sem+'</span>'+(est.length?'<button class="lk" data-sls="an">'+est.length+' na estufa</button>':'')+'</div>';
+ if(!comA.length)return h+'<div class="card empty">Nenhuma análise concluída nesta fazenda.<br><span class="crumb">Lance a coleta em “+ Nova análise”; depois da estufa, complete com o peso seco.</span></div>';
+ h+='<div class="slg"><div class="card sllist"><h3>Resumo por talhão<small>'+comA.length+'</small></h3>'+comA.map(function(z){var t=z[0],r=z[1];return '<button type="button" class="sltal'+(S.soT===t.k?' on':'')+'" data-slt="'+esc(t.k)+'"><span class="slt1"><b>'+esc(t.tal)+'</b><small>'+esc(t.sisNome)+'</small></span>'+(r.ok?slStPill(r.st):'<span class="pill mut np">incompleta</span>')+'<span class="slt2"><span class="v-agua">'+(r.ok?pc1(r.th):'—')+'</span><small>'+fd(r.x.data)+(r.ok&&r.def>0?' · déficit '+mm1(r.def):'')+'</small></span></button>';}).join('')+'</div>';
+ h+='<div>'+(S.soT?slCardPerfil(S.soT):'')+'</div></div>';
+ return h;}
+function slBar(r){// faixas de largura fixa (o marcador anda dentro de cada faixa): abaixo do PMP 6% · PMP→TR 30% · TR→CC 30% · CC→SAT 28% · acima 6%
+ var Z=[[0,r.pmp,0,6],[r.pmp,r.tr,6,36],[r.tr,r.cc,36,66],[r.cc,r.sat,66,94],[r.sat,r.sat*1.15,94,100]];
+ var pos=function(v){for(var i=0;i<Z.length;i++){var z=Z[i];if(v<=z[1]||i===Z.length-1){var f=z[1]>z[0]?(v-z[0])/(z[1]-z[0]):0;return Math.max(0,Math.min(100,z[2]+Math.max(0,Math.min(1,f))*(z[3]-z[2])));}}return 100;};
+ return '<div class="slbar" role="img" aria-label="Umidade '+pc1(r.th)+'; PMP '+pc1(r.pmp)+', TR '+pc1(r.tr)+', CC '+pc1(r.cc)+', SAT '+pc1(r.sat)+'"><div class="slbt"><i class="b0" style="width:6%"></i><i class="b1x" style="width:30%"></i><i class="b2x" style="width:30%"></i><i class="b3x" style="width:28%"></i><i class="b4x" style="width:6%"></i><span class="slmk" style="left:'+pos(r.th).toFixed(1)+'%"></span></div>'+
+  '<div class="slbl"><span style="left:6%">PMP '+pc1(r.pmp)+'</span><span class="tr" style="left:36%">TR '+pc1(r.tr)+'</span><span class="cc" style="left:66%">CC '+pc1(r.cc)+'</span><span class="sat" style="left:94%">SAT '+pc1(r.sat)+'</span></div></div>';}
+function slCardPerfil(key,compacto){var t=slTalInfo(key),r=slTalSit(key);if(!r)return '<div class="card empty">'+esc(t.tal)+': sem análise concluída.</div>';
+ var x=r.x,h='<div class="card slper st-'+(r.ok?r.st:'mut')+'"><div class="slph"><div><h3 style="margin:0">'+esc(t.tal)+' <small>'+esc(t.sisNome)+' · '+fd(x.data)+'</small></h3>'+(r.ok?slStPill(r.st):'')+(r.pf.cf.cult?' <span class="crumb">'+esc(r.pf.cf.cult)+'</span>':'')+'</div>'+(compacto?'':'<div class="acts"><button class="b2" data-act="slVer" data-id="'+esc(x.id)+'">Ver análise</button></div>')+'</div>';
+ if(!r.ok)return h+'<p class="note warn">A última análise não tem as 3 camadas de 0 a 60 cm com peso seco.</p></div>';
+ h+='<div class="slk"><div><small>Umidade atual</small><b class="v-agua">'+pc1(r.th)+'</b><span class="crumb">CC '+pc1(r.cc)+' · PMP '+pc1(r.pmp)+'</span></div><div><small>Água disponível</small><b>'+mm1(r.ad)+'</b><span class="crumb">'+(r.adp!=null?nf(r.adp,0)+'% da capacidade ('+mm1(r.taw)+')':'')+'</span></div><div><small>Déficit p/ CC</small><b class="'+(r.def>0?'v-alerta':'')+'">'+mm1(r.def)+'</b><span class="crumb">0 a 60 cm</span></div><div><small>Margem p/ trigger</small><b>'+(r.mar>=0?'+':'−')+nf(Math.abs(r.mar),1)+' mm</b><span class="crumb">TR = CC − '+nf((+r.pf.cf.p||0.5)*100,0)+'% da água disponível</span></div></div>';
+ h+=slBar(r);
+ h+='<div class="slcons">'+(r.cons!=null&&r.cons>0?'<span><b>'+nf(r.cons,1)+' mm/dia</b> consumo do solo</span><span><b>'+nf(r.aut,1)+' dias</b> de autonomia até o TR</span>':'<span class="crumb">'+esc(r.consMsg||'')+'</span>')+'</div>';
+ h+='<div class="slrec st-'+r.st+'">'+ic(r.st==='ideal'?'ck':'drop','')+'<div><b>Recomendação de irrigação</b><p>'+esc(r.rec)+'</p></div></div>';
+ if(r.fundo)h+='<p class="note warn">Camada de 60–80 cm acima da capacidade de campo: a água está passando da zona das raízes (possível excesso de lâmina).</p>';
+ if(compacto)return h+'</div>';
+ h+='<div class="tw"><table class="t"><thead><tr><th>Camada</th><th class="n">Umidade</th><th class="n">Densidade</th><th class="n">Umid. vol.</th><th class="n">PMP</th><th class="n">TR</th><th class="n">CC</th><th class="n">SAT</th><th class="n">Déficit</th></tr></thead><tbody>'+
+  r.cam.map(function(o){var k=o.c,f=o.f;return '<tr'+(o.ativa?'':' class="slinfo"')+'><td>'+o.cam+' cm'+(o.ativa?'':' <span class="crumb">informativa</span>')+'</td><td class="n">'+pc1(k.ug)+'</td><td class="n">'+(k.ds?nf(k.ds,2):'—')+'</td><td class="n v-agua">'+pc1(k.th)+'</td><td class="n">'+pc1(f.pmp)+'</td><td class="n">'+pc1(f.tr)+'</td><td class="n">'+pc1(f.cc)+(f.src.cc==='medido'?'':'<sup>e</sup>')+'</td><td class="n">'+pc1(f.sat)+(f.src.sat==='medido'?'':'<sup>e</sup>')+'</td><td class="n">'+(o.ativa&&k.th!=null?mm1(Math.max(0,f.cc-k.th)*SL_Z):'—')+'</td></tr>';}).join('')+'</tbody></table></div><p class="crumb" style="margin:6px 0 0">Umidade volumétrica = gravimétrica × densidade. <sup>e</sup> estimado pela textura (Perfil físico do solo); sem marca = medido nas análises. PMP '+esc(r.pf.cam[0].src.pmp)+'.</p>';
+ var hist=slAnalises(key).filter(function(y){return y.status==='concluida';}).slice(0,12).reverse();
+ if(hist.length>1)h+=slSpark(hist,r.pf);
+ return h+'</div>';}
+function slSpark(hist,pf){var pts=hist.map(function(y){var s=slSituacao(y,pf);return {d:y.data,v:s.ok?s.th:null,s:s};}).filter(function(p){return p.v!=null;});if(pts.length<2)return '';
+ var r0=pts[pts.length-1].s,lo=Math.min.apply(null,pts.map(function(p){return p.v;}).concat([r0.pmp]))*0.95,hi=Math.max.apply(null,pts.map(function(p){return p.v;}).concat([r0.cc]))*1.05,W=560,H=120,X=function(i){return 30+i*(W-60)/(pts.length-1);},Y=function(v){return H-18-(v-lo)/(hi-lo)*(H-34);};
+ var s='<svg class="slsp" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Histórico da umidade"><line x1="20" x2="'+(W-10)+'" y1="'+Y(r0.cc).toFixed(1)+'" y2="'+Y(r0.cc).toFixed(1)+'" class="lcc"/><line x1="20" x2="'+(W-10)+'" y1="'+Y(r0.tr).toFixed(1)+'" y2="'+Y(r0.tr).toFixed(1)+'" class="ltr"/><polyline fill="none" class="lth" points="'+pts.map(function(p,i){return X(i).toFixed(1)+','+Y(p.v).toFixed(1);}).join(' ')+'"/>'+pts.map(function(p,i){return '<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="4"><title>'+fd(p.d)+': '+pc1(p.v)+'</title></circle><text x="'+X(i).toFixed(1)+'" y="'+(H-3)+'" text-anchor="middle">'+fd(p.d).slice(0,5)+'</text>';}).join('')+'<text x="'+(W-12)+'" y="'+(Y(r0.cc)-4).toFixed(1)+'" text-anchor="end" class="tcc">CC</text><text x="'+(W-12)+'" y="'+(Y(r0.tr)-4).toFixed(1)+'" text-anchor="end" class="ttr">TR</text></svg>';
+ return '<h4 style="margin:14px 0 4px">Histórico da umidade (0 a 60 cm)</h4>'+s;}
+function slVAn(){var an=slAnalises().filter(slDaFz),est=an.filter(function(x){return x.status==='estufa';});
+ var row=function(x){var t=slTalInfo(slKey(x.sis,x.tal)),r=x.status==='concluida'?slSituacao(x):null,hr=x.criado?Math.round((Date.now()-Date.parse(x.criado))/36e5):null;
+  return '<tr><td>'+fd(x.data)+'</td><td><b>'+esc(x.tal)+'</b> <span class="crumb">'+esc(t.sisNome)+'</span></td><td>'+(x.status==='estufa'?'<span class="pill warn np">Na estufa'+(hr!=null?' · '+hr+' h':'')+'</span>':r&&r.ok?slStPill(r.st):'<span class="pill mut np">Concluída</span>')+'</td><td class="n v-agua">'+(r&&r.ok?pc1(r.th):'—')+'</td><td class="n">'+(r&&r.ok?mm1(r.def):'—')+'</td><td>'+esc(x.resp||'')+'</td><td><button class="b2" data-act="slEdit" data-id="'+esc(x.id)+'">'+(x.status==='estufa'?'Pesar seco':'Abrir')+'</button></td></tr>';};
+ var h=est.length?'<div class="card"><h3>Na estufa<small>'+est.length+' · complete com o peso seco depois de 16 a 24 h</small></h3><div class="tw"><table class="t"><thead><tr><th>Coleta</th><th>Talhão</th><th>Situação</th><th class="n">Umidade</th><th class="n">Déficit</th><th>Responsável</th><th></th></tr></thead><tbody>'+est.map(row).join('')+'</tbody></table></div></div>':'';
+ var co=an.filter(function(x){return x.status!=='estufa';});
+ h+='<div class="card"><div class="xhd"><h3 style="margin:0">Análises concluídas<small>'+co.length+'</small></h3><div class="acts"><button class="b2" data-act="slXls"'+(an.length?'':' disabled')+'>Excel</button></div></div>'+(co.length?'<div class="tw"><table class="t"><thead><tr><th>Coleta</th><th>Talhão</th><th>Situação</th><th class="n">Umidade 0–60</th><th class="n">Déficit p/ CC</th><th>Responsável</th><th></th></tr></thead><tbody>'+co.map(row).join('')+'</tbody></table></div>':'<p class="note" style="margin:0">Nenhuma análise concluída.</p>')+'</div>';
+ return h;}
+function slVFis(){var pad=slPad(),ed=S.canEdit&&!S.ro,tl=slTals(),sel=S.soP||(S.soT||(tl[0]&&tl[0].k));
+ var h='<div class="card"><h3>Padrão da fazenda<small>vale para os talhões sem perfil próprio</small></h3>'+slFisForm('pad',pad,ed)+'</div>';
+ if(!tl.length)return h;
+ var t=slTalInfo(sel),pf=slPerfil(sel),own=!!((slCfg().tal||{})[sel]);
+ h+='<div class="card"><div class="xhd"><h3 style="margin:0">Perfil físico do talhão</h3><label class="fl" style="min-width:220px">Talhão <select id="slPsel">'+tl.map(function(x){return '<option value="'+esc(x.k)+'"'+(x.k===sel?' selected':'')+'>'+esc(x.tal+' · '+x.sisNome)+'</option>';}).join('')+'</select></label></div>';
+ h+='<p class="crumb">'+(own?'Perfil próprio deste talhão.':'Usando o padrão da fazenda.')+(own&&ed?' <button class="lk" data-act="slFisPad" data-id="'+esc(sel)+'">Voltar ao padrão</button>':'')+'</p>';
+ h+=slFisForm(sel,slTalCfg(sel),ed);
+ h+='<div class="tw"><table class="t"><thead><tr><th>Camada</th><th class="n">Densidade</th><th class="n">PMP</th><th class="n">TR</th><th class="n">CC</th><th class="n">SAT</th><th class="n">Água útil (CC−PMP)</th></tr></thead><tbody>'+pf.cam.map(function(o){return '<tr'+(o.ativa?'':' class="slinfo"')+'><td>'+o.cam+' cm'+(o.ativa?'':' <span class="crumb">informativa</span>')+'</td><td class="n">'+nf(o.ds,2)+' <span class="crumb">'+o.src.ds+'</span></td><td class="n">'+pc1(o.pmp)+' <span class="crumb">'+o.src.pmp+'</span></td><td class="n">'+pc1(o.tr)+'</td><td class="n">'+pc1(o.cc)+' <span class="crumb">'+o.src.cc+'</span></td><td class="n">'+pc1(o.sat)+' <span class="crumb">'+o.src.sat+'</span></td><td class="n">'+mm1((o.cc-o.pmp)*SL_Z)+'</td></tr>';}).join('')+'</tbody></table></div>';
+ h+='<p class="crumb">CC, SAT e densidade “medido” = média das análises do talhão (peso após drenagem, peso saturado e massa seca ÷ volume do anel). PMP “estimado” vem da textura: pela classe, os valores típicos do FAO-56 (Tabela 19); pelas frações de argila e areia, as equações de Saxton & Rawls (2006). Quando houver PMP de laboratório (câmara de Richards, 1.500 kPa), informe por camada.</p></div>';
+ return h;}
+function slFisForm(id,c,ed){var dis=ed?'':' disabled',pre='slf-'+(id==='pad'?'pad':'tal');
+ var h='<div class="slff" data-slf="'+esc(id)+'"><label class="fl">Textura<select data-k="modo"'+dis+'><option value="cls"'+(c.modo!=='perc'?' selected':'')+'>Classe textural</option><option value="perc"'+(c.modo==='perc'?' selected':'')+'>Argila e areia (%)</option></select></label>';
+ h+=c.modo==='perc'?'<label class="fl">Argila (%)<input type="number" inputmode="decimal" data-k="arg" value="'+(c.arg!=null?c.arg:'')+'"'+dis+'></label><label class="fl">Areia (%)<input type="number" inputmode="decimal" data-k="are" value="'+(c.are!=null?c.are:'')+'"'+dis+'></label><label class="fl">Matéria orgânica (%)<input type="number" inputmode="decimal" step="0.1" data-k="mo" value="'+(c.mo!=null?c.mo:1)+'"'+dis+'></label>':'<label class="fl">Classe<select data-k="cls"'+dis+'>'+SL_CLS.map(function(x){return '<option'+(x[0]===c.cls?' selected':'')+'>'+x[0]+'</option>';}).join('')+'</select></label>';
+ h+='<label class="fl">Cultura<input data-k="cult" list="slCults" value="'+esc(c.cult||'')+'"'+dis+'></label><datalist id="slCults">'+Object.keys(SL_PCULT).map(function(k){return '<option value="'+k+'">';}).join('')+'</datalist>';
+ h+='<label class="fl">Fator p (fração da água disponível até irrigar)<input type="number" inputmode="decimal" step="0.05" min="0.1" max="0.9" data-k="p" value="'+(c.p!=null?c.p:0.4)+'"'+dis+'></label>';
+ h+='<label class="fl">Densidade padrão (g/cm³)<input type="number" inputmode="decimal" step="0.01" data-k="ds" value="'+(c.ds!=null?c.ds:1.5)+'"'+dis+'></label>';
+ h+='<label class="fl">Pesos das camadas 0–20 / 20–40 / 40–60<input data-k="pesos" placeholder="iguais (espessura)" value="'+esc((c.pesos||[]).join(' / '))+'"'+dis+'></label>';
+ if(id!=='pad')h+='<label class="fl">PMP de laboratório 0–20 / 20–40 / 40–60 / 60–80 (%)<input data-k="pmp" placeholder="estimar pela textura" value="'+esc((c.pmp||[]).map(function(v){return v==null||v===''?'':v;}).join(' / ').replace(/^( \/ )+$/,''))+'"'+dis+'></label>';
+ var sug=SL_PCULT[c.cult];
+ h+=(sug!=null&&+c.p!==sug?'<p class="crumb">Sugestão para '+esc(c.cult)+': p = '+nf(sug,2)+'.</p>':'')+(ed?'<div class="acts"><button class="b1" data-act="slFisSalvar" data-id="'+esc(id)+'">Salvar</button></div>':'<p class="crumb">Só o dono e os editores mudam o perfil físico.</p>')+'</div>';
+ return h;}
+function slVHow(){return '<div class="card slhow"><h3>Umidade do solo pelo método da estufa</h3><p>O método da estufa (termogravimétrico) mede a água que a amostra perde ao secar a 105–110 °C até peso constante. É o método de referência em laboratório (Manual de Métodos de Análise de Solo da Embrapa; ABNT NBR 6457).</p>'+
+ '<h4>Materiais</h4><ul><li>Estufa regulada entre 105 e 110 °C.</li><li>Balança de precisão (0,01 g ou 0,001 g).</li><li>Anéis volumétricos (100 cm³), cápsulas ou placas identificadas.</li><li>Dessecador com sílica gel.</li><li>Trado ou pá, sacos vedados, pinça e espátula.</li></ul>'+
+ '<h4>Passo a passo no app</h4><ol><li><b>Peso do anel</b>: pese o anel limpo e seco.</li><li><b>Peso úmido</b>: colete o solo no anel (0–20, 20–40, 40–60 e 60–80 cm), vede e pese o conjunto. Salve: a análise fica “Na estufa”.</li><li><b>Estufa</b>: 105–110 °C por 16 a 24 h, até peso constante.</li><li><b>Dessecador</b>: deixe esfriar sem pegar umidade do ar.</li><li><b>Peso seco</b>: pese o conjunto e complete a análise (“Pesar seco”).</li><li><b>Saturado e após drenagem</b> (opcionais): sature o anel, pese; deixe drenar 24 a 48 h e pese de novo. O peso após drenagem dá a capacidade de campo.</li></ol>'+
+ '<h4>Contas</h4><ul><li>Umidade gravimétrica (%) = (massa úmida − massa seca) ÷ massa seca × 100.</li><li>Densidade (g/cm³) = massa seca ÷ volume do anel.</li><li>Umidade volumétrica = gravimétrica × densidade.</li><li>Água disponível (mm) = (umidade − PMP) × 200 mm, somada de 0 a 60 cm.</li><li>Déficit p/ CC (mm) = (CC − umidade) × 200 mm por camada.</li><li>TR (ponto de irrigar) = CC − p × (CC − PMP).</li><li>A média do perfil usa as camadas de 0 a 60 cm, com peso igual (espessura) ou os pesos do Perfil físico; a de 60–80 cm é só informação.</li></ul>'+
+ '<p class="crumb">Fontes: <a href="https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1087253/1/Pt1Cap2Umidadeatual.pdf" target="_blank" rel="noopener">Embrapa · Umidade atual</a> · <a href="https://ltec.eng.br/teor-de-umidade-dos-solos-abnt-nbr-6457-anexo-a/" target="_blank" rel="noopener">ABNT NBR 6457</a> · <a href="https://www.fao.org/4/X0490e/x0490e0e.htm" target="_blank" rel="noopener">FAO-56 · água no solo</a></p></div>';}
+// ---------- formulário (no app, em etapas) ----------
+function slNovo(key){var t=key?slTalInfo(key):null,tl=slTals();if(!t&&tl[0])t=tl.filter(function(x){return x.k===S.soT;})[0]||tl[0];
+ return {id:null,sis:t?t.sis:'',tal:t?t.tal:'',data:today(),resp:S.userName||'',vol:100,obs:'',am:SL_CAM.map(function(c){return {cam:c[0],prof:c[1],anel:'',pa:'',pu:'',ps:'',psat:'',pdr:''};})};}
+function slRasc(v){if(v===undefined){try{return JSON.parse(lsGet('im-solo-rascunho')||'null');}catch(e){return null;}}lsSet('im-solo-rascunho',v?JSON.stringify(v):'');}
+function slFisColeta(id,soModo){var w=document.querySelector('[data-slf="'+id+'"]');if(!w)return null;var o={};[].forEach.call(w.querySelectorAll('[data-k]'),function(el){o[el.getAttribute('data-k')]=el.value;});
+ var c={modo:o.modo==='perc'?'perc':'cls'};if(c.modo==='perc'){c.arg=slN(o.arg);c.are=slN(o.are);c.mo=slN(o.mo);}else c.cls=o.cls||SL_PAD.cls;
+ c.cult=String(o.cult||'').trim();c.p=slN(o.p);c.ds=slN(o.ds);
+ var pz=String(o.pesos||'').split(/[\/;,\s]+/).filter(function(v){return v!=='';}).map(Number);c.pesos=pz.length===SL_ATIVAS&&pz.every(function(v){return v>0;})?pz:[];
+ if(o.pmp!=null){var pm=String(o.pmp).split('/').map(function(v){v=v.trim().replace(',','.');return v===''?null:+v;});c.pmp=pm.some(function(v){return v!=null;})?SL_CAM.map(function(_,i){return pm[i]==null||isNaN(pm[i])?null:pm[i];}):[];}
+ if(soModo){var cf=JSON.parse(JSON.stringify(slCfg()));if(id==='pad')cf.pad=Object.assign({},cf.pad||{},c);else{cf.tal=cf.tal||{};cf.tal[id]=Object.assign({},slTalCfg(id),c);}D.cfg.solo=cf;schedule();return c;}
+ return c;}
+function slFisSalvar(id){if(!S.canEdit||S.ro)return;var c=slFisColeta(id);if(!c)return;if(c.p!=null&&(c.p<0.1||c.p>0.9)){toast('O fator p fica entre 0,10 e 0,90.','warn');return;}if(c.modo==='perc'&&(c.arg==null||c.are==null||c.arg+c.are>100)){toast('Informe argila e areia (a soma não passa de 100%).','warn');return;}
+ var cf=JSON.parse(JSON.stringify(slCfg()));if(id==='pad')cf.pad=c;else{cf.tal=cf.tal||{};cf.tal[id]=c;}
+ put('cfg','solo',cf).then(function(){toast('Perfil físico salvo.','ok');schedule();});}
+function vSoloForm(){var F=S.soF,tl=slTals(),sis={};tl.forEach(function(t){if(!sis[t.sis])sis[t.sis]=t.sisNome;});
+ var tals=tl.filter(function(t){return t.sis===F.sis;});
+ var h='<div class="card slform"><div class="xhd"><h3 style="margin:0">'+(F.id?'Análise de '+fd(F.data):'Nova análise de umidade do solo')+'</h3><span class="crumb">Volume do anel: '+F.vol+' cm³</span></div>';
+ h+='<div class="slhd"><label class="fl">Pivô / projeto<select id="slSis">'+Object.keys(sis).map(function(k){return '<option value="'+esc(k)+'"'+(k===F.sis?' selected':'')+'>'+esc(sis[k])+'</option>';}).join('')+'</select></label><label class="fl">Talhão<select id="slTal">'+tals.map(function(t){return '<option'+(t.tal===F.tal?' selected':'')+'>'+esc(t.tal)+'</option>';}).join('')+'</select></label><label class="fl">Data da coleta<input type="date" id="slData" value="'+esc(F.data)+'" max="'+today()+'"></label><label class="fl">Responsável<input id="slResp" value="'+esc(F.resp||'')+'" placeholder="quem coletou"></label><label class="fl">Volume do anel (cm³)<input type="number" inputmode="decimal" id="slVol" value="'+esc(F.vol)+'"></label></div>';
+ h+='<div class="slam">'+F.am.map(function(a,i){var k=slCalc(a,F.vol),info=i>=SL_ATIVAS;return '<div class="slrow'+(info?' slinfo':'')+'"><div class="slcam"><b>'+a.cam+' cm</b>'+(info?'<small>informativa</small>':'')+'</div>'+
+  [['anel','Anel nº','text'],['pa','Peso do anel (g)'],['pu','Total úmido (g)'],['ps','Total seco (g)'],['psat','Saturado (g)'],['pdr','Após drenagem (g)']].map(function(c){return '<label class="fl">'+c[1]+'<input '+(c[2]?'':'type="number" inputmode="decimal" step="0.01" ')+'data-sl="'+i+':'+c[0]+'" value="'+esc(a[c[0]]==null?'':a[c[0]])+'"></label>';}).join('')+
+  '<div class="slres" id="slR'+i+'">'+slResHtml(k)+'</div></div>';}).join('')+'</div>';
+ h+='<label class="fl">Observação<input id="slObs" value="'+esc(F.obs||'')+'"></label>';
+ var st=slStatusDe(F);h+='<p class="crumb" id="slStTxt">'+slStTxt(st)+'</p>';
+ h+='<div class="acts"><button class="b1" data-act="slSalvar">Salvar</button><button class="b2" data-act="slCancela">Cancelar</button>'+(F.id&&S.isOwner?'<button class="'+(S.cfmSl===F.id?'b3':'b2')+'" data-act="slDel">'+(S.cfmSl===F.id?'Confirmar exclusão':'Excluir')+'</button>':'')+'</div></div>';
+ return h;}
+function slResHtml(k){return '<span>Umidade <b class="v-agua">'+pc1(k.ug)+'</b></span><span>Densidade <b>'+(k.ds?nf(k.ds,2):'—')+'</b></span><span>Umid. vol. <b>'+pc1(k.th)+'</b></span>'+(k.sat!=null?'<span>SAT <b>'+pc1(k.sat)+'</b></span>':'')+(k.cc!=null?'<span>CC <b>'+pc1(k.cc)+'</b></span>':'')+(k.w.length?'<span class="slw">⚠ '+esc(k.w.join('; '))+'</span>':'');}
+function slStatusDe(F){var com=F.am.filter(function(a){return slN(a.pu)!=null;});if(!com.length)return 'vazio';return com.every(function(a){return slN(a.ps)!=null;})?'concluida':'estufa';}
+function slStTxt(st){return st==='vazio'?'Preencha o peso do anel e o peso úmido de pelo menos uma camada.':st==='estufa'?'Ao salvar, a análise fica “Na estufa”. Depois de 16 a 24 h, volte em Análises → “Pesar seco”.':'Todas as camadas com peso seco: ao salvar, a análise fica concluída.';}
+function slAtualiza(){var F=S.soF;if(!F)return;F.am.forEach(function(a,i){var e=document.getElementById('slR'+i);if(e)e.innerHTML=slResHtml(slCalc(a,F.vol));});var e=document.getElementById('slStTxt');if(e)e.textContent=slStTxt(slStatusDe(F));slRasc(F);}
+function slSalvar(){var F=S.soF;if(!F)return;if(!F.sis||!F.tal){toast('Escolha o pivô e o talhão.','warn');return;}if(!F.data||F.data>today()){toast('Data da coleta inválida.','warn');return;}
+ var st=slStatusDe(F);if(st==='vazio'){toast('Preencha o peso do anel e o peso úmido de pelo menos uma camada.','warn');return;}
+ var bad=F.am.some(function(a){return slN(a.pu)!=null&&slN(a.pa)==null;});if(bad){toast('Falta o peso do anel em alguma camada com peso úmido.','warn');return;}
+ var t=slTalInfo(slKey(F.sis,F.tal)),id=F.id||('s'+Date.now().toString(36)),old=F.id&&D.solo[F.id];
+ var doc={un:t.un,sis:F.sis,tal:F.tal,data:F.data,resp:String(F.resp||'').trim(),vol:+F.vol||100,obs:String(F.obs||'').trim(),status:st,am:F.am.map(function(a){var o={cam:a.cam,prof:a.prof,anel:String(a.anel||'').trim()};['pa','pu','ps','psat','pdr'].forEach(function(k){o[k]=slN(a[k]);});return o;}),porId:(old&&old.porId)||S.userId||null,criado:(old&&old.criado)||new Date().toISOString(),atualizado:new Date().toISOString()};
+ put('solo',id,doc).then(function(){slRasc(null);S.soF=null;S.soT=slKey(doc.sis,doc.tal);S.soS=st==='estufa'?'an':'res';toast(st==='estufa'?'Análise salva: na estufa.':'Análise concluída.','ok');schedule();window.scrollTo(0,0);});}
+// mapa hídrico: cor de cada talhão pela situação da última análise
+var SL_COR={exc:'var(--sl-exc)',ideal:'var(--sl-ideal)',irr:'var(--sl-irr)',crit:'var(--sl-crit)'};
+function slMapaSt(p,t){var r=slTalSit(slKey(p.id,t));return r&&r.ok?r:null;}
+// Excel com as colunas da planilha e os cálculos
+function xlsxSolo(){var rows=[{b:1,c:['Fazenda','Pivô / projeto','Talhão','Data da coleta','Situação','Camada (cm)','Profundidade (cm)','Anel','Peso do anel (g)','Peso total úmido (g)','Peso total seco (g)','Massa úmida (g)','Massa seca (g)','Umidade gravimétrica (%)','Densidade (g/cm³)','Umidade volumétrica (%)','Peso saturado (g)','Saturação (% vol.)','Peso após drenagem (g)','Capacidade de campo (% vol.)','Volume do anel (cm³)','Responsável','Observação']}];
+ var r2=[{b:1,c:['Fazenda','Pivô / projeto','Talhão','Data','Situação','Umidade 0–60 (% vol.)','PMP (%)','TR (%)','CC (%)','SAT (%)','Água disponível (mm)','Água disponível (%)','Déficit p/ CC (mm)','Margem p/ trigger (mm)','Recomendação']}];
+ var r1=function(v){return v==null?null:Math.round(v*10)/10;},p1=function(v){return v==null?null:Math.round(v*1000)/10;};
+ slAnalises().filter(slDaFz).forEach(function(x){var t=slTalInfo(slKey(x.sis,x.tal)),fz=t.un==='jag'?'Jaguaruana':'Limoeiro do Norte',si=x.status==='concluida'?slSituacao(x):null;
+  (x.am||[]).forEach(function(a){var k=slCalc(a,x.vol);if(a.pu==null&&a.pa==null)return;rows.push([fz,t.sisNome,x.tal,fd(x.data),x.status==='estufa'?'Na estufa':'Concluída',a.cam,a.prof,a.anel||'',a.pa,a.pu,a.ps,r1(k.mu),r1(k.ms),p1(k.ug),k.ds!=null?Math.round(k.ds*100)/100:null,p1(k.th),a.psat,p1(k.sat),a.pdr,p1(k.cc),x.vol,x.resp||'',x.obs||'']);});
+  if(si&&si.ok)r2.push([fz,t.sisNome,x.tal,fd(x.data),SL_ST[si.st][0],p1(si.th),p1(si.pmp),p1(si.tr),p1(si.cc),p1(si.sat),r1(si.ad),si.adp!=null?Math.round(si.adp):null,r1(si.def),r1(si.mar),si.rec]);});
+ return buildXLSX([{name:'Amostras',rows:rows,widths:[16,16,10,12,11,11,10,7,10,11,11,10,10,12,11,12,11,11,12,13,10,18,24]},{name:'Perfil hídrico',rows:r2,widths:[16,16,10,12,12,12,8,8,8,8,12,10,12,12,40]}]);}
+// X-IA: ferramenta e itens do painel
+function xiaSolo(a){var tl=slTals('all'),q=a&&a.talhao?xiaNorm(a.talhao):null;return tl.filter(function(t){return !q||xiaNorm(t.tal)===q||xiaNorm(t.tal).replace(/ /g,'')===q.replace(/ /g,'');}).map(function(t){var r=slTalSit(t.k);if(!r)return null;return {talhao:t.tal,sistema:t.sisNome,fazenda:t.un==='jag'?'Jaguaruana':'Limoeiro do Norte',data:r.x.data,situacao:r.ok?SL_ST[r.st][0]:'incompleta',umidade_0_60_pct:r.ok?+(r.th*100).toFixed(1):null,cc_pct:r.ok?+(r.cc*100).toFixed(1):null,pmp_pct:r.ok?+(r.pmp*100).toFixed(1):null,agua_disponivel_mm:r.ok?+r.ad.toFixed(1):null,deficit_cc_mm:r.ok?+r.def.toFixed(1):null,margem_trigger_mm:r.ok?+r.mar.toFixed(1):null,consumo_mm_dia:r.cons!=null?+r.cons.toFixed(2):null,autonomia_dias:r.aut!=null?+r.aut.toFixed(1):null,recomendacao:r.ok?r.rec:null};}).filter(Boolean);}
+function xiaSoloItens(){var o=[],cr=[],ir=[],ex=[];slTals('all').forEach(function(t){var r=slTalSit(t.k);if(!r||!r.ok)return;var nm=t.tal+' ('+mm1(r.def)+')';if(r.st==='crit')cr.push(nm);else if(r.st==='irr')ir.push(nm);else if(r.st==='exc')ex.push(t.tal);});
+ var bt='<button class="b2" data-go="solo">Ver</button>';
+ if(cr.length)o.push({st:'crit',ic:'solo',t:cr.length+' talhão'+(cr.length>1?'ões':'')+' com solo crítico (perto do PMP)',x:'déficit p/ CC: '+cr.join(' · '),btn:bt});
+ if(ir.length)o.push({st:'warn',ic:'solo',t:ir.length+' talhão'+(ir.length>1?'ões':'')+' abaixo do ponto de irrigar',x:'déficit p/ CC: '+ir.join(' · '),btn:bt});
+ if(ex.length)o.push({st:'mut',ic:'solo',t:ex.length+' talhão'+(ex.length>1?'ões':'')+' com solo acima da capacidade de campo',x:ex.join(' · ')+' · reduzir a lâmina',btn:bt});
+ return o;}
+function slEstufaAtras(){var lim=Date.now()-24*36e5;return slAnalises().filter(function(x){return x.status==='estufa'&&x.criado&&Date.parse(x.criado)<lim;});}
+// ---------- Monitoramento · Água de irrigação (pH e CE) ----------
+// coleção agua/<id> = {un, data, resp, obs, l:{CBR01:{ph, ce}}, imp?, porId, criado, atualizado}; cfg/agua = {ph:[mín,máx], ce:[lim1,lim2], freq, casas:{lim:[], jag:[]}}
+var AG_CASAS={lim:['CBR01','CBR02','CBR03','CBR05','CBR11','CBR12'],jag:[]};
+var AG_PAD={ph:[6.5,8.4],ce:[0.7,3.0],freq:7}; // FAO 29 (Ayers e Westcot): pH normal 6,5–8,4; CE < 0,7 sem restrição, 0,7–3,0 leve a moderada, > 3,0 severa
+var AG_HIST=[["2026-01-09",{"CBR03":[9.5,0.3],"CBR05":[9.5,0.3],"CBR11":[9.9,0.3],"CBR12":[9.3,0.31]}],["2026-01-16",{"CBR03":[10.5,0.31],"CBR05":[10,0.31],"CBR11":[10,0.31],"CBR12":[10,0.32]}],["2026-01-23",{"CBR03":[8.9,0.27],"CBR05":[9.8,0.25],"CBR11":[9.8,0.27],"CBR12":[9.2,0.33]}],["2026-01-30",{"CBR03":[9,0.27],"CBR05":[9.7,0.25],"CBR11":[9.7,0.26],"CBR12":[9.2,0.27]}],["2026-02-06",{"CBR03":[9,0.28],"CBR05":[9.4,0.28],"CBR11":[9.8,0.3],"CBR12":[9.7,0.3]}],["2026-02-12",{"CBR03":[9.1,0.28],"CBR05":[9.4,0.28],"CBR11":[9,0.29],"CBR12":[9.5,0.27]}],["2026-02-20",{"CBR03":[9.1,0.28],"CBR05":[9.6,0.29],"CBR11":[9.7,0.27],"CBR12":[9.7,0.27]}],["2026-02-26",{"CBR03":[9,0.27],"CBR05":[9.8,0.29],"CBR11":[9.7,0.28],"CBR12":[9.7,0.27]}],["2026-03-06",{"CBR01":[9.6,0.3],"CBR03":[9,0.3],"CBR05":[9.3,0.3],"CBR11":[9.5,0.3],"CBR12":[9.4,0.31]}],["2026-03-13",{"CBR01":[10,0.31],"CBR03":[9.7,0.31],"CBR05":[9.6,0.32],"CBR11":[9.8,0.3],"CBR12":[9.7,0.31]}],["2026-03-20",{"CBR01":[10,0.28],"CBR03":[9.9,0.3],"CBR05":[9.8,0.3],"CBR11":[10.1,0.31],"CBR12":[9,0.33]}],["2026-03-27",{"CBR01":[9.8,0.29],"CBR03":[9.5,0.28],"CBR05":[9.4,0.29],"CBR11":[9.6,0.3],"CBR12":[9.5,0.31]}],["2026-04-04",{"CBR01":[9.6,0.29],"CBR03":[9.5,0.3],"CBR05":[9.5,0.3],"CBR11":[9.7,0.3],"CBR12":[9.3,0.31]}],["2026-04-11",{"CBR01":[9.6,0.27],"CBR03":[8.7,0.28],"CBR05":[9.1,0.28],"CBR11":[9.9,0.28],"CBR12":[9.1,0.31]}],["2026-04-17",{"CBR01":[9.6,0.27],"CBR03":[8.5,0.27],"CBR05":[8.6,0.28],"CBR11":[9.8,0.27],"CBR12":[8.7,0.31]}],["2026-04-25",{"CBR01":[9.7,0.26],"CBR03":[8.7,0.27],"CBR05":[8.7,0.27],"CBR11":[9.5,0.28],"CBR12":[9,0.3]}],["2026-05-08",{"CBR01":[9.6,0.27],"CBR03":[8.9,0.28],"CBR05":[8.8,0.28],"CBR11":[9.7,0.29],"CBR12":[9.7,0.28]}],["2026-05-20",{"CBR01":[9.8,0.29],"CBR03":[9.6,0.29],"CBR05":[9.4,0.32],"CBR11":[9.5,0.3],"CBR12":[9.3,0.3]}],["2026-06-03",{"CBR01":[9.5,0.31],"CBR03":[9.3,0.29],"CBR05":[9.1,0.33],"CBR11":[9.7,0.33],"CBR12":[9.4,0.33]}],["2026-06-17",{"CBR01":[8.8,0.35],"CBR03":[8.8,0.35],"CBR05":[8.6,0.38],"CBR11":[9.2,0.38],"CBR12":[8.6,0.39]}],["2026-06-23",{"CBR01":[9.2,0.3],"CBR03":[9.1,0.36],"CBR05":[9.1,0.38],"CBR11":[9.6,0.36],"CBR12":[9,0.36]}],["2026-07-01",{"CBR01":[9.1,0.33],"CBR03":[9.5,0.35],"CBR05":[9,0.35],"CBR11":[9.5,0.36],"CBR12":[8.9,0.35]}],["2026-07-11",{"CBR01":[9.2,0.32],"CBR03":[9.4,0.34],"CBR05":[9.2,0.34],"CBR11":[9.3,0.33],"CBR12":[9.2,0.34]}],["2026-07-17",{"CBR01":[9.2,0.33],"CBR03":[9.3,0.33],"CBR05":[9.4,0.33],"CBR11":[8.3,0.34],"CBR12":[9.1,0.33]}],["2026-07-21",{"CBR01":[9.8,0.32],"CBR03":[9.6,0.32],"CBR05":[9.3,0.33],"CBR11":[9.1,0.32],"CBR12":[9.4,0.33]}],["2026-07-27",{"CBR01":[9.8,0.32],"CBR03":[9.7,0.32],"CBR05":[8.7,0.33],"CBR11":[9.5,0.32],"CBR12":[8.8,0.32]}],["2026-08-03",{"CBR01":[9.5,0.32],"CBR03":[9.8,0.32],"CBR05":[8.9,0.32],"CBR11":[9.7,0.31],"CBR12":[9,0.32]}],["2026-08-10",{"CBR01":[9.6,0.32],"CBR03":[9.5,0.31],"CBR05":[8.7,0.32],"CBR11":[9.6,0.32],"CBR12":[9.1,0.32]}],["2026-08-24",{"CBR01":[9.5,0.33],"CBR03":[9.6,0.31],"CBR05":[9.6,0.33],"CBR11":[9.7,0.33],"CBR12":[9.3,0.33]}],["2026-09-01",{"CBR01":[9.7,0.32],"CBR03":[9.7,0.31],"CBR05":[9.4,0.32],"CBR11":[9.6,0.31],"CBR12":[9.2,0.32]}],["2026-09-15",{"CBR01":[9.9,0.32],"CBR03":[9.9,0.3],"CBR05":[9.5,0.31],"CBR11":[9.7,0.31],"CBR12":[9.5,0.31]}]];
+var AGCH={};
+function agCfg(){var c=(D.cfg&&D.cfg.agua)||{},ok2=function(v){return v&&v.length===2&&v.every(function(x){return x!=null&&isFinite(x);});};
+ return {ph:ok2(c.ph)?c.ph.map(Number):AG_PAD.ph,ce:ok2(c.ce)?c.ce.map(Number):AG_PAD.ce,freq:+c.freq>0?+c.freq:AG_PAD.freq,casas:{lim:(c.casas&&c.casas.lim)||AG_CASAS.lim,jag:(c.casas&&c.casas.jag)||AG_CASAS.jag}};}
+function agCasas(u){u=u||unAtual();var c=agCfg().casas;return u==='all'?c.lim.concat(c.jag):(c[u]||[]);}
+function agCor(c){var i=agCasas('all').indexOf(c);return i>=0&&i<6?'var(--ag'+(i+1)+')':'var(--tx3)';}
+function agColetas(u){u=u||unAtual();return Object.keys(D.agua||{}).map(function(id){return Object.assign({id:id},D.agua[id]);}).filter(function(x){return u==='all'||(x.un||'lim')===u;}).sort(function(a,b){return a.data<b.data?1:a.data>b.data?-1:((a.criado||'')<(b.criado||'')?1:-1);});}
+function agVal(x,c,k){var l=(x.l||{})[c];return l&&l[k]!=null&&l[k]!==''&&isFinite(l[k])?+l[k]:null;}
+function agMedia(v){return v.length?v.reduce(function(s,y){return s+y;},0)/v.length:null;}
+function agVals(lista,k,cs){var v=[];lista.forEach(function(x){(cs||Object.keys(x.l||{})).forEach(function(c){var y=agVal(x,c,k);if(y!=null)v.push(y);});});return v;}
+function agMed(x,k,cs){return agMedia(agVals([x],k,cs));}// média só das casas com leitura (a planilha dividia sempre por 6)
+function agStPh(v){if(v==null)return null;var f=agCfg().ph;return v<f[0]?'baixo':v>f[1]?'alto':'ok';}
+function agStCe(v){if(v==null)return null;var f=agCfg().ce;return v<f[0]?'ok':v<=f[1]?'mod':'sev';}
+var AG_STX={ok:['Normal','ok'],alto:['Acima da faixa','warn'],baixo:['Abaixo da faixa','warn']};
+var AG_CTX={ok:['Sem restrição','ok'],mod:['Restrição leve a moderada','warn'],sev:['Restrição severa','crit']};
+function agPill(k,st){if(!st)return '';var s=(k==='ph'?AG_STX:AG_CTX)[st];return '<span class="pill '+s[1]+' np">'+s[0]+'</span>';}
+function agNf(k,v,med){return v==null?'—':nf(v,k==='ph'?(med?2:1):2);}
+function agFora(x,c){var p=agStPh(agVal(x,c,'ph')),e=agStCe(agVal(x,c,'ce'));return (p&&p!=='ok')||(e&&e!=='ok');}
+function agMarca(k,v){var s=k==='ph'?agStPh(v):agStCe(v);return !s||s==='ok'?'':s==='baixo'?' ▼':' ▲';}
+function agSeedDocs(){return AG_HIST.map(function(r){var l={};Object.keys(r[1]).forEach(function(c){var v=r[1][c];l[c]={ph:v[0],ce:v[1]};});return ['h'+r[0].replace(/-/g,''),{un:'lim',data:r[0],resp:'',obs:'',l:l,imp:'planilha',criado:r[0]+'T12:00:00.000Z'}];});}
+function agImportar(){if(!S.canEdit||S.ro)return;if(Object.keys(D.agua||{}).length){toast('Já há coletas lançadas: a importação só vale com a aba vazia.','warn');return;}
+ var ds=agSeedDocs(),i=0;S.agImp=true;schedule();
+ (function prox(){if(i>=ds.length){S.agImp=false;toast(ds.length+' coletas importadas da planilha.','ok');schedule();return;}var z=ds[i++];put('agua',z[0],z[1]).then(prox,function(e){S.agImp=false;toast(errMsg(e),'crit');schedule();});})();}
+function agAtrasos(){var f=agCfg(),o=[];['lim','jag'].forEach(function(u){if(!agCasas(u).length)return;var co=agColetas(u);if(!co.length)return;var d=dias(co[0].data,today());if(d>f.freq)o.push({un:u,data:co[0].data,d:d});});return o;}
+// ---------- telas ----------
+var MOA=[['solo','solo','Umidade do solo'],['agua','agua','Água de irrigação (pH e CE)']];
+var AGS=[['pain','Painel'],['col','Coletas'],['how','Como medir']];
+function moaSeg(A){return '<div class="moa" role="group" aria-label="Monitoramento">'+MOA.map(function(x){return '<button type="button" data-moa="'+x[0]+'" aria-pressed="'+(A===x[0])+'">'+ic(x[1],'')+'<span>'+x[2]+'</span></button>';}).join('')+'</div>';}
+function agSemCasas(){return '<div class="card empty">Jaguaruana ainda não tem casas de bomba para pH e CE.<br><span class="crumb">Quando definir, cadastre as casas em Configurações → Água de irrigação.</span></div>';}
+function agVazio(){return '<div class="card empty">Nenhuma coleta de pH e CE lançada.'+(S.canEdit&&!S.ro&&unAtual()!=='jag'?'<button class="b2" data-act="agImp"'+(S.agImp?' disabled':'')+'>'+(S.agImp?'Importando…':'Importar o histórico da planilha ('+AG_HIST.length+' coletas, jan. a set. de 2026)')+'</button>':'')+'<button class="b1" data-act="agNova">+ Nova coleta</button></div>';}
+function vAgua(){var sub=S.agS||'pain';
+ var h='<div class="top" style="margin-top:-6px"><div class="utabs" role="group" aria-label="Seção" style="margin:0;flex:1">'+AGS.map(function(x){return '<button type="button" data-ags="'+x[0]+'" aria-pressed="'+(sub===x[0])+'">'+x[1]+'</button>';}).join('')+'</div><div class="acts"><button class="b1" data-act="agNova">+ Nova coleta</button></div></div>';
+ return h+(sub==='col'?agVCol():sub==='how'?agVHow():agVPain());}
+function agVPain(){var u=unAtual(),cs=agCasas(u),co=agColetas(u),f=agCfg();
+ if(!cs.length)return agSemCasas();if(!co.length)return agVazio();
+ var u0=co[0],dd=dias(u0.data,today()),atr=dd>f.freq,phm=agMed(u0,'ph',cs),cem=agMed(u0,'ce',cs),mes=u0.data.slice(0,7),cm=co.filter(function(x){return x.data.slice(0,7)===mes;});
+ var mph=agMedia(agVals(cm,'ph',cs)),mce=agMedia(agVals(cm,'ce',cs)),lidas=cs.filter(function(c){return agVal(u0,c,'ph')!=null||agVal(u0,c,'ce')!=null;}),fora=lidas.filter(function(c){return agFora(u0,c);});
+ var nm=nomeMes(mes).replace(/ de \d+$/,'');
+ var h='<div class="agk">'+
+  '<div class="agt'+(atr?' warn':'')+'"><span class="agl1">Última coleta</span><b>'+fd(u0.data)+'</b><span class="agl2">'+(atr?'<span class="pill warn np">Atrasada</span> ':'')+haDias(u0.data)+' · rotina a cada '+f.freq+' dias</span></div>'+
+  '<div class="agt"><span class="agl1">pH médio da última coleta</span><b>'+agNf('ph',phm,1)+'</b><span class="agl2">'+agPill('ph',agStPh(phm))+' faixa normal '+nf(f.ph[0],1)+' a '+nf(f.ph[1],1)+' · média de '+nm+' '+agNf('ph',mph,1)+'</span></div>'+
+  '<div class="agt"><span class="agl1">CE média da última coleta</span><b>'+agNf('ce',cem,1)+' <small>mS/cm</small></b><span class="agl2">'+agPill('ce',agStCe(cem))+' sem restrição abaixo de '+nf(f.ce[0],1)+' · média de '+nm+' '+agNf('ce',mce,1)+'</span></div>'+
+  '<div class="agt'+(fora.length?' warn':'')+'"><span class="agl1">Casas de bomba fora da faixa</span><b>'+fora.length+' <small>de '+lidas.length+'</small></b><span class="agl2">'+(fora.length?esc(fora.join(' · ')):'todas dentro das faixas')+'</span></div></div>';
+ // última coleta por casa
+ var ant=function(c,k){for(var i=1;i<co.length;i++){var v=agVal(co[i],c,k);if(v!=null)return v;}return null;},dv=function(a,b,d){if(a==null||b==null)return '—';var x=a-b;return Math.abs(x)<Math.pow(10,-d)/2?'=':(x>0?'+':'−')+nf(Math.abs(x),d);};
+ h+='<div class="card"><div class="xhd"><h3 style="margin:0">Coleta de '+fd(u0.data)+'<small>'+(u0.resp?esc(u0.resp):u0.imp?'importada da planilha':'')+'</small>'+agFotoBt(u0,'_g','fotos gerais')+'</h3><div class="acts"><button class="b2" data-act="agEdit" data-id="'+esc(u0.id)+'">Abrir</button></div></div><div class="tw"><table class="t"><thead><tr><th>Casa de bomba</th><th class="n">pH</th><th>Situação do pH</th><th class="n">CE (mS/cm)</th><th>Situação da CE</th><th class="n">pH × coleta anterior</th><th class="n">CE × coleta anterior</th></tr></thead><tbody>'+
+  cs.map(function(c){var p=agVal(u0,c,'ph'),e=agVal(u0,c,'ce');if(p==null&&e==null)return '<tr class="slinfo"><td><i class="agsw" style="background:'+agCor(c)+'"></i>'+esc(c)+'</td><td class="n">—</td><td colspan="5" class="crumb">sem leitura nesta coleta</td></tr>';
+   return '<tr><td><i class="agsw" style="background:'+agCor(c)+'"></i><b>'+esc(c)+'</b>'+agFotoBt(u0,c)+'</td><td class="n">'+agNf('ph',p)+'</td><td>'+agPill('ph',agStPh(p))+'</td><td class="n">'+agNf('ce',e)+'</td><td>'+agPill('ce',agStCe(e))+'</td><td class="n">'+dv(p,ant(c,'ph'),1)+'</td><td class="n">'+dv(e,ant(c,'ce'),2)+'</td></tr>';}).join('')+
+  '<tr class="agmed"><td><b>Média</b> <span class="crumb">das casas com leitura</span></td><td class="n"><b>'+agNf('ph',phm,1)+'</b></td><td>'+agPill('ph',agStPh(phm))+'</td><td class="n"><b>'+agNf('ce',cem,1)+'</b></td><td>'+agPill('ce',agStCe(cem))+'</td><td></td><td></td></tr></tbody></table></div></div>';
+ // gráficos
+ var P_=S.agP||'all',ini=P_==='all'?'':addMeses(today(),-(+P_)),ca=co.filter(function(x){return x.data>=ini;}).reverse(),hid=S.agHide||{};
+ h+='<div class="card"><div class="xhd"><h3 style="margin:0">Evolução<small>'+ca.length+' coleta'+(ca.length===1?'':'s')+' no período · passe o mouse ou toque no gráfico para ver os valores</small></h3><span class="seg" role="group" aria-label="Período">'+[['3','3 meses'],['6','6 meses'],['12','12 meses'],['all','Tudo']].map(function(x){return '<button type="button" data-agp="'+x[0]+'" aria-pressed="'+(P_===x[0])+'">'+x[1]+'</button>';}).join('')+'</span></div>';
+ h+='<div class="agleg" role="group" aria-label="Casas de bomba no gráfico">'+cs.map(function(c){var tem=agVals(ca,'ph',[c]).length||agVals(ca,'ce',[c]).length;return '<button type="button" class="agli" data-agl="'+esc(c)+'" aria-pressed="'+(!hid[c]&&!!tem)+'"'+(tem?'':' disabled')+'><i style="background:'+agCor(c)+'"></i>'+esc(c)+(tem?'':' <small>sem leitura</small>')+'</button>';}).join('')+'<span class="agli agmd"><i></i>Média</span></div>';
+ if(ca.length<2)h+='<p class="note">São precisas pelo menos 2 coletas no período para desenhar o gráfico.</p>';
+ else h+='<h4 class="agh4">pH</h4>'+agChart('ph',ca,cs)+'<h4 class="agh4">Condutividade elétrica (CE, mS/cm)</h4>'+agChart('ce',ca,cs);
+ h+='<p class="crumb" style="margin:8px 0 0">Faixa sombreada: pH normal da água de irrigação ('+nf(f.ph[0],1)+' a '+nf(f.ph[1],1)+') e CE sem restrição de uso (abaixo de '+nf(f.ce[0],1)+' mS/cm), pela FAO (Ayers e Westcot). 1 mS/cm = 1 dS/m. As faixas mudam em Configurações.</p></div>';
+ return h;}
+function agChart(k,co,cs){var cel=(window.innerWidth||1280)<700,W=cel?380:760,H=cel?(k==='ph'?230:200):(k==='ph'?250:210),ml=cel?30:40,mr=cel?46:56,mt=10,mb=24,f=agCfg(),hid=S.agHide||{},vis=cs.filter(function(c){return !hid[c];});
+ var vals=agVals(co,k,cs);if(!vals.length)return '<p class="note">Sem leituras de '+(k==='ph'?'pH':'CE')+' no período.</p>';
+ var dmin=Math.min.apply(0,vals),dmax=Math.max.apply(0,vals),lo,hi,st;
+ if(k==='ph'){lo=Math.floor(Math.min(dmin,f.ph[0])-0.3);hi=Math.ceil(Math.max(dmax,f.ph[1])+0.2);st=hi-lo>4?1:0.5;}
+ else{lo=Math.max(0,Math.floor((dmin-0.03)*20)/20);hi=Math.ceil((Math.max(dmax,f.ce[0])+0.05)*20)/20;st=hi-lo>0.8?0.2:0.1;}
+ var t0=Date.parse(co[0].data),t1=Date.parse(co[co.length-1].data);if(t1<=t0)t1=t0+864e5;
+ var X=function(d){return ml+(Date.parse(d)-t0)/(t1-t0)*(W-ml-mr);},Y=function(v){return mt+(hi-v)/(hi-lo)*(H-mt-mb);},r1=function(v){return v.toFixed(1);};
+ var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(k==='ph'?'pH':'CE')+' por casa de bomba de '+fd(co[0].data)+' a '+fd(co[co.length-1].data)+'">';
+ // faixa de referência
+ var b0=k==='ph'?Math.max(f.ph[0],lo):lo,b1=k==='ph'?Math.min(f.ph[1],hi):Math.min(f.ce[0],hi);
+ if(b1>b0)s+='<rect class="agband" x="'+ml+'" y="'+r1(Y(b1))+'" width="'+(W-ml-mr)+'" height="'+r1(Y(b0)-Y(b1))+'"/><text class="agbt" x="'+(ml+6)+'" y="'+r1(Y(b1)+13)+'">'+(k==='ph'?'faixa normal '+nf(f.ph[0],1)+' a '+nf(f.ph[1],1):'sem restrição (abaixo de '+nf(f.ce[0],1)+')')+'</text>';
+ for(var v=Math.ceil(lo/st-1e-9)*st;v<=hi+1e-9;v+=st){var vv=Math.round(v*100)/100;s+='<line class="aggr" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+r1(Y(vv))+'" y2="'+r1(Y(vv))+'"/><text class="agyt" x="'+(ml-6)+'" y="'+r1(Y(vv)+4)+'" text-anchor="end">'+nf(vv,k==='ph'?(st<1?1:0):1)+'</text>';}
+ var MS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],m=addMeses(co[0].data.slice(0,7)+'-01',1),lst=X(co[0].data);s+='<text class="agyt" x="'+r1(lst)+'" y="'+(H-6)+'" text-anchor="start">'+MS[+co[0].data.slice(5,7)-1]+'/'+co[0].data.slice(2,4)+'</text>';lst+=14;
+ while(m<=co[co.length-1].data){{var xm=X(m);if(xm-lst>34){s+='<line class="aggr" x1="'+r1(xm)+'" x2="'+r1(xm)+'" y1="'+mt+'" y2="'+(H-mb)+'"/><text class="agyt" x="'+r1(xm)+'" y="'+(H-6)+'" text-anchor="middle">'+MS[+m.slice(5,7)-1]+(m.slice(5,7)==='01'?'/'+m.slice(2,4):'')+'</text>';lst=xm;}}m=addMeses(m,1);}
+ vis.forEach(function(c){var d='',on=false;co.forEach(function(x){var y=agVal(x,c,k);if(y==null){on=false;return;}d+=(on?'L':'M')+r1(X(x.data))+' '+r1(Y(y));on=true;});if(d)s+='<path class="agln" d="'+d+'" style="stroke:'+agCor(c)+'"/>';});
+ var mp=co.map(function(x){var y=agMed(x,k,cs);return y==null?null:[X(x.data),Y(y)];}),md='';mp.forEach(function(p,i){if(p)md+=(md&&mp[i-1]?'L':'M')+r1(p[0])+' '+r1(p[1]);});
+ s+='<path class="agmdl" d="'+md+'"/>'+mp.map(function(p){return p?'<circle class="agmdp" cx="'+r1(p[0])+'" cy="'+r1(p[1])+'" r="3.2"/>':'';}).join('');
+ var ul=null;for(var i=mp.length-1;i>=0;i--)if(mp[i]){ul=mp[i];break;}if(ul)s+='<text class="agmdt" x="'+r1(ul[0]+8)+'" y="'+r1(ul[1]+4)+'">Média</text>';
+ s+='<line class="agx" x1="0" x2="0" y1="'+mt+'" y2="'+(H-mb)+'" style="display:none"/></svg>';
+ AGCH[k]={W:W,xs:co.map(function(x){return X(x.data);}),rows:co.map(function(x){return {d:x.data,v:cs.map(function(c){return [c,agVal(x,c,k)];}),m:agMed(x,k,cs)};})};
+ return '<div class="agch" data-agch="'+k+'">'+s+'<div class="agtip" hidden></div></div>';}
+function agHover(e){var w=e.target&&e.target.closest?e.target.closest('.agch'):null;
+ if(S.agTipW&&S.agTipW!==w){var t0=S.agTipW.querySelector('.agtip'),l0=S.agTipW.querySelector('.agx');if(t0)t0.hidden=true;if(l0)l0.style.display='none';S.agTipW=null;}
+ if(!w)return;var k=w.getAttribute('data-agch'),C=AGCH[k];if(!C)return;var sv=w.querySelector('svg'),r=sv.getBoundingClientRect();if(!r.width)return;var x=(e.clientX-r.left)/r.width*C.W,bi=0;
+ C.xs.forEach(function(v,i){if(Math.abs(v-x)<Math.abs(C.xs[bi]-x))bi=i;});var R=C.rows[bi],ln=w.querySelector('.agx'),tp=w.querySelector('.agtip');
+ ln.setAttribute('x1',C.xs[bi]);ln.setAttribute('x2',C.xs[bi]);ln.style.display='';
+ tp.innerHTML=C.tip?C.tip(R):'<b>'+fd(R.d)+'</b>'+R.v.filter(function(z){return z[1]!=null&&!(S.agHide||{})[z[0]];}).map(function(z){return '<span><i style="background:'+agCor(z[0])+'"></i>'+esc(z[0])+'<em>'+agNf(k,z[1])+agMarca(k,z[1])+'</em></span>';}).join('')+'<span class="agtm"><i></i>Média<em>'+agNf(k,R.m,1)+'</em></span>';
+ tp.hidden=false;var px=C.xs[bi]/C.W*r.width,tw=tp.offsetWidth||170;tp.style.left=(px+14+tw>r.width?Math.max(0,px-14-tw):px+14)+'px';S.agTipW=w;}
+function agVCol(){var u=unAtual(),cs=agCasas(u),co=agColetas(u);if(!cs.length)return agSemCasas();if(!co.length)return agVazio();
+ var cel=function(x,c,k){var v=agVal(x,c,k);if(v==null)return '<td class="n agnd">—</td>';var m=agMarca(k,v);return '<td class="n'+(m?' agfora':'')+'"'+(m?' title="'+(k==='ph'?AG_STX[agStPh(v)][0]:AG_CTX[agStCe(v)][0])+'"':'')+'>'+agNf(k,v)+m+'</td>';};
+ var h='<div class="card"><div class="xhd"><h3 style="margin:0">Coletas de pH e CE<small>'+co.length+' · ▲ acima da faixa · ▼ abaixo · CE em mS/cm</small></h3><div class="acts"><button class="b2" data-act="agXls">Excel</button></div></div>';
+ h+='<div class="tw"><table class="t agtab"><thead><tr><th rowspan="2">Data</th>'+cs.map(function(c){return '<th colspan="2" class="agc"><i class="agsw" style="background:'+agCor(c)+'"></i>'+esc(c)+'</th>';}).join('')+'<th colspan="2" class="agc">Média</th><th rowspan="2">Responsável</th><th rowspan="2"></th></tr><tr>'+cs.concat(['m']).map(function(){return '<th class="n">pH</th><th class="n">CE</th>';}).join('')+'</tr></thead><tbody>'+
+  co.map(function(x){var pm=agMed(x,'ph',cs),cm=agMed(x,'ce',cs);return '<tr><td>'+fd(x.data)+agFotoBt(x,null)+'</td>'+cs.map(function(c){return cel(x,c,'ph')+cel(x,c,'ce');}).join('')+'<td class="n"><b>'+agNf('ph',pm,1)+'</b></td><td class="n"><b>'+agNf('ce',cm,1)+'</b></td><td>'+(x.resp?esc(x.resp):x.imp?'<span class="crumb">planilha</span>':'')+'</td><td><button class="lk" data-act="agEdit" data-id="'+esc(x.id)+'">Abrir</button></td></tr>';}).join('')+'</tbody></table></div>';
+ return h+'<p class="crumb" style="margin:8px 0 0">A média de cada coleta usa só as casas com leitura. Na planilha antiga a fórmula dividia sempre por 6, e a média saía baixa quando faltava leitura (CBR02 sem dados; CBR01 só a partir de março).</p></div>';}
+function agVHow(){var f=agCfg();return '<div class="card slhow"><h3>Como medir o pH e a CE da água</h3>'+
+ '<p>Rotina: uma coleta por semana em cada casa de bomba, na saída do recalque, com a bomba ligada há alguns minutos (água corrente, não parada no cano).</p>'+
+ '<h4>Antes de medir</h4><ul class="ins"><li>Calibre o pHmetro com as soluções-tampão (pH 7 e pH 10, já que a água fica acima de 8). Calibre o condutivímetro com a solução padrão.</li><li>Lave o eletrodo com água destilada antes e depois de cada leitura.</li><li>Use o condutivímetro com compensação de temperatura (leitura referida a 25 °C).</li></ul>'+
+ '<h4>Na leitura</h4><ul class="ins"><li>Colete num copo limpo, enxaguado com a própria água.</li><li>Espere o valor estabilizar e anote com uma casa decimal no pH e duas na CE.</li><li>A CE vai em mS/cm, que é o mesmo que dS/m. Se o aparelho mostrar µS/cm, divida por 1.000 (300 µS/cm = 0,30 mS/cm).</li></ul>'+
+ '<h4>Como o app interpreta</h4><ul class="ins"><li><b>pH:</b> faixa normal da água de irrigação de '+nf(f.ph[0],1)+' a '+nf(f.ph[1],1)+'. Fora dela, a água pede uma avaliação mais completa: pH alto costuma vir com bicarbonato e carbonato, que podem precipitar cálcio e entupir gotejadores e reduzir a disponibilidade de micronutrientes.</li><li><b>CE (salinidade):</b> abaixo de '+nf(f.ce[0],1)+' mS/cm, sem restrição de uso; de '+nf(f.ce[0],1)+' a '+nf(f.ce[1],1)+', restrição leve a moderada; acima de '+nf(f.ce[1],1)+', severa.</li><li>Com pH alto de forma persistente, vale uma análise completa em laboratório (bicarbonato, carbonato, cálcio, magnésio, sódio e RAS) para decidir sobre a acidificação da água na fertirrigação.</li></ul>'+
+ '<p class="crumb">Referência: Ayers, R. S.; Westcot, D. W. A qualidade da água na agricultura (Estudos FAO Irrigação e Drenagem 29).</p></div>';}
+// ---------- lançamento ----------
+function agNovo(){var u=unAtual();if(u==='all'||!agCasas(u).length)u='lim';return {id:null,un:u,data:today(),resp:S.userName||'',obs:'',l:{}};}
+function agFormSt(c){var F=S.agF,l=F.l[c]||{},o=[],p=slN(l.ph),e=slN(l.ce);
+ if(p!=null){if(p<0||p>14)o.push('<span class="slw">⚠ pH vai de 0 a 14</span>');else{o.push(agPill('ph',agStPh(p)));if(p<4||p>12)o.push('<span class="slw">⚠ valor fora do comum, confira</span>');}}
+ if(e!=null){if(e<0)o.push('<span class="slw">⚠ CE não pode ser negativa</span>');else if(e>=20)o.push('<span class="slw">⚠ parece µS/cm: divida por 1.000</span>');else{o.push(agPill('ce',agStCe(e)));if(e>5)o.push('<span class="slw">⚠ CE muito alta, confira a unidade</span>');}}
+ return o.join(' ')||'<span class="crumb">sem leitura</span>';}
+function vAguaForm(){var F=S.agF,cs=agCasas(F.un);
+ var h='<div class="card agform"><div class="xhd"><h3 style="margin:0">'+(F.id?'Coleta de '+fd(F.data):'Nova coleta de pH e CE')+'</h3><span class="crumb">'+esc(FZN[F.un])+'</span></div>';
+ h+='<div class="slhd"><label class="fl">Data da coleta<input type="date" id="agData" value="'+esc(F.data)+'" max="'+today()+'"></label><label class="fl">Responsável<input id="agResp" value="'+esc(F.resp||'')+'" placeholder="quem mediu"></label></div>';
+ h+='<div class="agrows">'+cs.map(function(c,i){var l=F.l[c]||{};return '<div class="agrow"><div class="agcn"><i class="agsw" style="background:'+agCor(c)+'"></i><b>'+esc(c)+'</b></div><label class="fl">pH<input type="number" inputmode="decimal" step="0.1" min="0" max="14" data-ag="'+esc(c)+':ph" value="'+esc(l.ph==null?'':l.ph)+'"></label><label class="fl">CE (mS/cm)<input type="number" inputmode="decimal" step="0.01" min="0" data-ag="'+esc(c)+':ce" value="'+esc(l.ce==null?'':l.ce)+'"></label><div class="agst" id="agS'+i+'">'+agFormSt(c)+'</div>'+agFotoForm(c)+'</div>';}).join('')+'</div>';
+ h+='<div class="agfg"><b>Fotos da coleta</b> <span class="crumb">ponto de coleta, aparelho, reservatório…</span>'+agFotoForm('_g')+'</div>';
+ h+='<label class="fl">Observação<input id="agObs" value="'+esc(F.obs||'')+'"></label><p class="crumb">Deixe em branco a casa de bomba sem leitura. A média usa só as casas preenchidas.</p>';
+ h+='<div class="acts"><button class="b1" data-act="agSalvar"'+(S.agSalv?' disabled':'')+'>'+(S.agSalv?'Salvando…':'Salvar')+'</button><button class="b2" data-act="agCancela">Cancelar</button>'+(F.id&&S.isOwner?'<button class="'+(S.cfmAg===F.id?'b3':'b2')+'" data-act="agDel">'+(S.cfmAg===F.id?'Confirmar exclusão':'Excluir')+'</button>':'')+'</div></div>';
+ return h;}
+function agNFotos(x,c){var f=x.fotos||{};return c?((f[c]||[]).length):Object.keys(f).reduce(function(n,k){return n+(f[k]||[]).length;},0);}
+function agFotoBt(x,c,rot){var n=agNFotos(x,c);if(!n)return '';return ' <button type="button" class="agfb" data-act="agFver" data-id="'+esc(x.id)+'" data-casa="'+esc(c||'')+'" title="Ver '+n+' foto'+(n>1?'s':'')+'" aria-label="Ver '+n+' foto'+(n>1?'s':'')+(c&&c!=='_g'?' de '+esc(c):'')+'">'+ic('cam','')+(n>1||!c?n:'')+(rot&&!c?'':'')+'</button>';}
+function agImgTag(f,alt){return f.indexOf('data:')===0?'<img src="'+f+'" alt="'+esc(alt)+'">':f.indexOf('a:')===0?'<img src="/_blob/'+esc(f.slice(2))+'" alt="'+esc(alt)+'">':'<img data-fsrc="'+esc(f)+'" alt="'+esc(alt)+'">';}
+function agHidrata(){[].forEach.call(document.querySelectorAll('img[data-fsrc]'),function(im){var r=im.getAttribute('data-fsrc');im.removeAttribute('data-fsrc');fotoSrc(r).then(function(s){if(s)im.src=s;else im.alt='foto indisponível';},function(){im.alt='foto indisponível';});});}
+function agFotoForm(c){var L=((S.agF.fotos||{})[c])||[],nm=c==='_g'?'da coleta':'de '+c;setTimeout(agHidrata,0);
+ return '<div class="agfts">'+L.map(function(f,i){return '<span class="agft">'+agImgTag(f,'Foto '+(i+1)+' '+nm)+'<button type="button" class="agfx" data-act="agFdel" data-casa="'+esc(c)+'" data-i="'+i+'" aria-label="Apagar foto '+(i+1)+' '+esc(nm)+'">✕</button></span>';}).join('')+(L.length<3?'<button type="button" class="b2 agfadd" data-act="agFoto" data-casa="'+esc(c)+'">'+ic('cam','')+(L.length?'Mais uma':'Foto')+'</button>':'')+'</div>';}
+function agVerFotos(id,c){var x=D.agua[id];if(!x)return;var f=x.fotos||{},ks=c?[c]:Object.keys(f).sort(function(a,b){return a==='_g'?-1:b==='_g'?1:a<b?-1:1;}),h='';
+ ks.forEach(function(k){(f[k]||[]).forEach(function(r,i){h+='<figure class="agfig">'+agImgTag(r,'Foto '+(i+1)+(k==='_g'?' da coleta':' de '+k))+'<figcaption>'+(k==='_g'?'Coleta':esc(k))+' · foto '+(i+1)+'</figcaption></figure>';});});
+ modal('Fotos · coleta de '+fd(x.data)+(c&&c!=='_g'?' · '+esc(c):''),'<div class="agfgal">'+(h||'<p class="note">Sem fotos.</p>')+'</div>','<button class="b2" data-close="1">Fechar</button>');setTimeout(agHidrata,0);}
+function agFotosEnviar(id,fs){var out={},seq=Promise.resolve();Object.keys(fs).forEach(function(c){(fs[c]||[]).forEach(function(f,i){seq=seq.then(function(){if(f.indexOf('data:')!==0){(out[c]=out[c]||[]).push(f);return;}return salvarFoto(id+'-'+c.replace(/[^\w]/g,''),{k:Date.now().toString(36)+i,img:f}).then(function(r){(out[c]=out[c]||[]).push(r);});});});});return seq.then(function(){return out;});}
+function agSalvar(){var F=S.agF;if(!F)return;if(!F.data||F.data>today()){toast('Data da coleta inválida.','warn');return;}
+ var cs=agCasas(F.un),l={},n=0,err='';cs.forEach(function(c){var x=F.l[c]||{},p=slN(x.ph),e=slN(x.ce);if(p!=null&&(p<0||p>14))err='pH de '+c+' fora de 0 a 14.';if(e!=null&&(e<0||e>=20))err='CE de '+c+' fora do esperado (use mS/cm).';if(p!=null||e!=null){l[c]={ph:p,ce:e};n++;}});
+ if(err){toast(err,'warn');return;}if(!n){toast('Preencha o pH ou a CE de pelo menos uma casa de bomba.','warn');return;}
+ var dup=agColetas(F.un).filter(function(x){return x.data===F.data&&x.id!==F.id;})[0];if(dup){toast('Já existe coleta em '+fd(F.data)+'. Abra essa coleta para editar.','warn');return;}
+ var id=F.id||('a'+Date.now().toString(36)),old=F.id&&D.agua[F.id];
+ var doc={un:F.un,data:F.data,resp:String(F.resp||'').trim(),obs:String(F.obs||'').trim(),l:l,porId:(old&&old.porId)||S.userId||null,criado:(old&&old.criado)||new Date().toISOString(),atualizado:new Date().toISOString()};if(old&&old.imp)doc.imp=old.imp;
+ var fo=Object.keys(l).filter(function(c){return agFora(doc,c);}).length;S.agSalv=true;
+ agFotosEnviar(id,F.fotos||{}).then(function(fts){if(Object.keys(fts).length)doc.fotos=fts;return put('agua',id,doc);}).then(function(){S.agSalv=false;},function(e){S.agSalv=false;throw e;}).then(function(){S.agF=null;S.agS='pain';toast('Coleta salva.'+(fo?' '+fo+' casa'+(fo>1?'s':'')+' fora da faixa.':''),fo?'warn':'ok');schedule();window.scrollTo(0,0);},function(e){toast(errMsg(e),'crit');});}
+// ---------- Excel, Relatórios, X-IA e Configurações ----------
+function xlsxAgua(){var u=unAtual(),cs=agCasas(u),co=agColetas(u).slice().reverse(),f=agCfg(),r2=function(v){return rd(v,2);},r3=function(v){return rd(v,3);};
+ var s1=[{b:1,c:['Data'].concat([].concat.apply([],cs.map(function(c){return ['pH '+c,'Ce '+c];}))).concat(['pH médio','Ce médio','Responsável','Observação','Fotos'])}];
+ co.forEach(function(x){s1.push([fd(x.data)].concat([].concat.apply([],cs.map(function(c){return [agVal(x,c,'ph'),agVal(x,c,'ce')];}))).concat([r2(agMed(x,'ph',cs)),r3(agMed(x,'ce',cs)),x.resp||(x.imp?'planilha':''),x.obs||'',agNFotos(x,null)||null]));});
+ var s2=[{b:1,c:['Mês','Coletas','pH médio','pH mínimo','pH máximo','Leituras de pH fora da faixa','CE média (mS/cm)','CE mínima','CE máxima','Leituras de CE com restrição']}],pm={};
+ co.forEach(function(x){var m=x.data.slice(0,7);(pm[m]=pm[m]||[]).push(x);});
+ Object.keys(pm).sort().forEach(function(m){var L=pm[m],ph=agVals(L,'ph',cs),ce=agVals(L,'ce',cs);s2.push([nomeMes(m),L.length,r2(agMedia(ph)),ph.length?Math.min.apply(0,ph):null,ph.length?Math.max.apply(0,ph):null,ph.filter(function(v){return agStPh(v)!=='ok';}).length+' de '+ph.length,r3(agMedia(ce)),ce.length?Math.min.apply(0,ce):null,ce.length?Math.max.apply(0,ce):null,ce.filter(function(v){return agStCe(v)!=='ok';}).length+' de '+ce.length]);});
+ var s3=[{b:1,c:['Parâmetro','Valor']},['pH normal (mínimo)',f.ph[0]],['pH normal (máximo)',f.ph[1]],['CE sem restrição: abaixo de (mS/cm)',f.ce[0]],['CE restrição severa: acima de (mS/cm)',f.ce[1]],['Rotina de coleta (dias)',f.freq],['Fonte','FAO 29 (Ayers e Westcot)'],['Média','só das casas com leitura']];
+ return buildXLSX([{name:'pH e Ce Dados',rows:s1,widths:[12].concat(cs.map(function(){return [9,9];}).reduce(function(a,b){return a.concat(b);},[])).concat([10,10,18,24,8])},{name:'Resumo mensal',rows:s2,widths:[20,9,10,10,10,16,14,10,10,16]},{name:'Faixas',rows:s3,widths:[40,24]}]);}
+function rlAgua(){var u=unAtual(),cs=agCasas(u),co=agColetas(u),f=agCfg();if(!cs.length)return agSemCasas();if(!co.length)return '<div class="card empty">Nenhuma coleta de pH e CE nesta fazenda.<button class="b2" data-go="solo" data-moa="agua">Abrir Monitoramento</button></div>';
+ var pm={},mm=function(v,k){return v.length?agNf(k,Math.min.apply(0,v))+' a '+agNf(k,Math.max.apply(0,v)):'—';};co.forEach(function(x){var m=x.data.slice(0,7);(pm[m]=pm[m]||[]).push(x);});
+ var rows=Object.keys(pm).sort().reverse().map(function(m){var L=pm[m],ph=agVals(L,'ph',cs),ce=agVals(L,'ce',cs),fp=ph.filter(function(v){return agStPh(v)!=='ok';}).length,fc=ce.filter(function(v){return agStCe(v)!=='ok';}).length,mp=agMedia(ph),mc=agMedia(ce);
+  return '<tr><td>'+nomeMes(m)+'</td><td class="n">'+L.length+'</td><td class="n"><b>'+agNf('ph',mp,1)+'</b></td><td class="n">'+mm(ph,'ph')+'</td><td class="n">'+(fp?'<span class="pill warn np">'+fp+' de '+ph.length+'</span>':'0')+'</td><td class="n"><b>'+agNf('ce',mc,1)+'</b></td><td class="n">'+mm(ce,'ce')+'</td><td class="n">'+(fc?'<span class="pill warn np">'+fc+' de '+ce.length+'</span>':'0')+'</td></tr>';});
+ var r2=cs.map(function(c){var ph=agVals(co,'ph',[c]),ce=agVals(co,'ce',[c]),ul=co.filter(function(x){return agVal(x,c,'ph')!=null||agVal(x,c,'ce')!=null;})[0];if(!ph.length&&!ce.length)return '<tr class="slinfo"><td>'+esc(c)+'</td><td class="n">0</td><td colspan="4" class="crumb">sem leitura</td></tr>';
+  return '<tr><td><i class="agsw" style="background:'+agCor(c)+'"></i><b>'+esc(c)+'</b></td><td class="n">'+Math.max(ph.length,ce.length)+'</td><td class="n">'+agNf('ph',agMedia(ph),1)+' '+agPill('ph',agStPh(agMedia(ph)))+'</td><td class="n">'+mm(ph,'ph')+'</td><td class="n">'+agNf('ce',agMedia(ce),1)+' '+agPill('ce',agStCe(agMedia(ce)))+'</td><td>'+(ul?fd(ul.data):'—')+'</td></tr>';});
+ return '<div class="card"><div class="xhd"><h3 style="margin:0">pH e CE da água por mês<small>todas as casas de bomba · faixa normal de pH '+nf(f.ph[0],1)+' a '+nf(f.ph[1],1)+' · CE sem restrição abaixo de '+nf(f.ce[0],1)+' mS/cm</small></h3><div class="acts"><button class="b2" data-act="agXls">Excel</button><button class="b2" data-go="solo" data-moa="agua">Abrir painel</button></div></div>'+rlTab(['Mês','#Coletas','#pH médio','#pH mín. a máx.','#pH fora da faixa','#CE média','#CE mín. a máx.','#CE com restrição'],rows)+'</div>'+
+  '<div class="card"><h3>Por casa de bomba<small>período todo · '+co.length+' coletas</small></h3>'+rlTab(['Casa de bomba','#Leituras','#pH médio','#pH mín. a máx.','#CE média (mS/cm)','Última leitura'],r2)+'</div>';}
+function xiaAgua(a){a=a||{};var f=agCfg(),cs=agCasas('all'),q=a.casa?String(a.casa).toUpperCase().replace(/\s/g,''):null,nn=function(c){return String(+String(c).replace(/\D/g,''));};
+ var sel=q?cs.filter(function(c){return c===q||(q.replace(/\D/g,'')&&nn(c)===nn(q));}):cs;if(q&&!sel.length)return {erro:'casa de bomba não encontrada',casas:cs};
+ var co=agColetas('all').filter(function(x){return (!a.de||x.data>=a.de)&&(!a.ate||x.data<=a.ate);}),u0=co[0],pm={};co.forEach(function(x){var m=x.data.slice(0,7);(pm[m]=pm[m]||[]).push(x);});
+ var st=function(L){var ph=agVals(L,'ph',sel),ce=agVals(L,'ce',sel);return {coletas:L.length,pH_medio:rd(agMedia(ph),2),pH_min:ph.length?Math.min.apply(0,ph):null,pH_max:ph.length?Math.max.apply(0,ph):null,pH_fora_da_faixa:ph.filter(function(v){return agStPh(v)!=='ok';}).length,CE_media:rd(agMedia(ce),3),CE_min:ce.length?Math.min.apply(0,ce):null,CE_max:ce.length?Math.max.apply(0,ce):null,CE_com_restricao:ce.filter(function(v){return agStCe(v)!=='ok';}).length};};
+ return {unidade_CE:'mS/cm (igual a dS/m)',faixas:{pH_normal:f.ph[0]+' a '+f.ph[1],CE_sem_restricao:'abaixo de '+f.ce[0],CE_restricao_leve_a_moderada:f.ce[0]+' a '+f.ce[1],CE_restricao_severa:'acima de '+f.ce[1],fonte:'FAO 29 (Ayers e Westcot)'},rotina_dias:f.freq,casas:sel,
+  ultima_coleta:u0?{data:u0.data,dias_atras:dias(u0.data,today()),leituras:sel.map(function(c){var p=agVal(u0,c,'ph'),e=agVal(u0,c,'ce');return p==null&&e==null?null:{casa:c,pH:p,CE:e,situacao_pH:p==null?null:AG_STX[agStPh(p)][0],situacao_CE:e==null?null:AG_CTX[agStCe(e)][0]};}).filter(Boolean),pH_medio:rd(agMed(u0,'ph',sel),2),CE_media:rd(agMed(u0,'ce',sel),3)}:null,
+  periodo:st(co),por_mes:Object.keys(pm).sort().map(function(m){return Object.assign({mes:m},st(pm[m]));}).slice(-18),obs:'média só das casas com leitura'};}
+function xiaAguaItens(){var o=[],f=agCfg(),bt='<button class="b2" data-act="agGo">Ver</button>';['lim','jag'].forEach(function(u){var cs=agCasas(u),co=agColetas(u);if(!cs.length||!co.length)return;var u0=co[0],ph=[],ce=[],lid=0;
+  cs.forEach(function(c){var p=agVal(u0,c,'ph'),e=agVal(u0,c,'ce');if(p!=null)lid++;var sp=agStPh(p),se=agStCe(e);if(sp&&sp!=='ok')ph.push(c+' '+agNf('ph',p));if(se&&se!=='ok')ce.push([c+' '+agNf('ce',e),se]);});
+  var fz=u==='jag'?'Jaguaruana':'Limoeiro do Norte';
+  if(ph.length)o.push({st:'warn',ic:'agua',t:'pH da água fora da faixa em '+ph.length+' de '+lid+' casas de bomba',x:fz+' · coleta de '+fd(u0.data)+': '+ph.join(' · ')+' · faixa normal '+nf(f.ph[0],1)+' a '+nf(f.ph[1],1),btn:bt});
+  if(ce.length){var sv=ce.some(function(z){return z[1]==='sev';});o.push({st:sv?'crit':'warn',ic:'agua',t:'CE da água com restrição '+(sv?'severa':'leve a moderada')+' em '+ce.length+' casa'+(ce.length>1?'s':'')+' de bomba',x:fz+' · coleta de '+fd(u0.data)+': '+ce.map(function(z){return z[0];}).join(' · ')+' mS/cm',btn:bt});}});
+ return o;}
+function prCfgCard(){var f=prCfg(),dis=S.ro||!S.canEdit?' disabled':'';return '<div class="card" style="max-width:720px"><h3>Pressão dos pivôs<small>relatórios do FieldNet · aba Pivôs</small></h3><div class="form"><div class="fg"><label class="fl"><span>Faixa em torno da pressão de projeto (±%)</span><input id="prcTol" inputmode="decimal" value="'+f.tol+'"'+dis+'><small>A pressão de projeto vem da carta Senninger de cada pivô.</small></label><label class="fl"><span>Avisar relatório desatualizado depois de (dias)</span><input id="prcDias" inputmode="numeric" value="'+f.dias+'"'+dis+'></label></div><div class="acts"><button class="b1" data-act="prCfgSalvar"'+dis+'>Salvar</button></div></div></div>';}
+function prCfgSalvar(){if(S.ro||!S.canEdit)return;var t=+String(($('prcTol')||{}).value||'').replace(',','.'),d=+String(($('prcDias')||{}).value||'');if(!(t>=2&&t<=50)){toast('Faixa entre 2 e 50%.','warn');return;}if(!(d>=1&&d<=120)){toast('Dias entre 1 e 120.','warn');return;}put('cfg','pressao',{tol:t,dias:Math.round(d)}).then(function(){toast('Pressão: parâmetros salvos.','ok');schedule();},function(e){toast(errMsg(e),'crit');});}
+function agCfgCard(){var f=agCfg(),dis=S.ro||!S.canEdit?' disabled':'',v=function(n){return esc(String(n).replace('.',','));};
+ return '<div class="card" style="max-width:720px"><h3>Água de irrigação: faixas e casas de bomba<small>Monitoramento → Água de irrigação</small></h3><div class="form"><div class="fg">'+
+  '<label class="fl"><span>pH normal: mínimo</span><input id="agcPh0" inputmode="decimal" value="'+v(f.ph[0])+'"'+dis+'></label><label class="fl"><span>pH normal: máximo</span><input id="agcPh1" inputmode="decimal" value="'+v(f.ph[1])+'"'+dis+'><small>FAO: 6,5 a 8,4.</small></label>'+
+  '<label class="fl"><span>CE sem restrição: abaixo de (mS/cm)</span><input id="agcCe0" inputmode="decimal" value="'+v(f.ce[0])+'"'+dis+'></label><label class="fl"><span>CE restrição severa: acima de (mS/cm)</span><input id="agcCe1" inputmode="decimal" value="'+v(f.ce[1])+'"'+dis+'><small>FAO: 0,7 e 3,0 dS/m.</small></label>'+
+  '<label class="fl"><span>Rotina de coleta (dias)</span><input id="agcFq" inputmode="numeric" value="'+f.freq+'"'+dis+'><small>O sino avisa quando passar disso sem coleta.</small></label>'+
+  '<label class="fl full"><span>Casas de bomba de Limoeiro do Norte</span><input id="agcLim" value="'+esc(f.casas.lim.join(', '))+'"'+dis+'><small>Separe por vírgula. A ordem define a cor de cada casa no gráfico.</small></label>'+
+  '<label class="fl full"><span>Casas de bomba de Jaguaruana</span><input id="agcJag" value="'+esc(f.casas.jag.join(', '))+'" placeholder="ainda não definidas"'+dis+'></label>'+
+  '</div><div class="acts"><button class="b1" data-act="agCfgSalvar"'+dis+'>Salvar faixas</button></div><p class="note">Só quem edita a página (dono ou editor) pode salvar.</p></div></div>';}
+function agCfgSalvar(){if(S.ro||!S.canEdit)return;var n=function(id){var x=$(id);var s=x?String(x.value).trim().replace(',','.'):'';return s===''||isNaN(+s)?null:+s;},ls=function(id){var o=[];String(($(id)||{}).value||'').split(/[,;\s]+/).forEach(function(c){c=c.trim().toUpperCase();if(c&&o.indexOf(c)<0)o.push(c);});return o;};
+ var c={ph:[n('agcPh0'),n('agcPh1')],ce:[n('agcCe0'),n('agcCe1')],freq:n('agcFq'),casas:{lim:ls('agcLim'),jag:ls('agcJag')}};
+ if(c.ph.some(function(v){return v==null||v<0||v>14;})||c.ph[0]>=c.ph[1]){toast('Faixa de pH inválida (0 a 14, mínimo menor que o máximo).','warn');return;}
+ if(c.ce.some(function(v){return v==null||v<=0;})||c.ce[0]>=c.ce[1]){toast('Limites de CE inválidos (o primeiro menor que o segundo).','warn');return;}
+ if(!c.freq||c.freq<1||c.freq>90){toast('Rotina de coleta entre 1 e 90 dias.','warn');return;}
+ if(!c.casas.lim.length&&!c.casas.jag.length){toast('Informe pelo menos uma casa de bomba.','warn');return;}
+ put('cfg','agua',c).then(function(){toast('Faixas da água salvas.','ok');schedule();},function(e){toast(errMsg(e),'crit');});}
+
+// ---------- Pressão dos pivôs (relatório "Irrigação diária" do FieldNet, PDF) ----------
+// pressao/<pid> = {dias:{'AAAA-MM-DD':{h, a, q, pm, pmin, pmax, pp}}, imp:[{arq, de, ate, em, esc, por}], ult}
+// h horas · a área irrigada (ha) · q vazão média (L/s, valor cadastrado na plataforma) · pm mediana da pressão em operação (bar) · pmin/pmax p10/p90 · pp pressão parado
+function fnInflate(u8){if(typeof DecompressionStream==='undefined')return Promise.reject(new Error('Este navegador não abre PDF compactado.'));return new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer().then(function(b){return new Uint8Array(b);});}
+function fnLat(u8,a,b){var s='',e=Math.min(b==null?u8.length:b,u8.length);for(var i=a||0;i<e;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,Math.min(e,i+8192)));return s;}
+function fnObjs(u8){var txt=fnLat(u8),re=/(\d+)\s+0\s+obj\b/g,m,o={};
+ while((m=re.exec(txt))){var st=m.index+m[0].length,en=txt.indexOf('endobj',st);if(en<0)break;var body=txt.slice(st,en),si=body.indexOf('stream'),ob={dict:si>=0?body.slice(0,si):body};
+  if(si>=0){var p=st+si+6;if(txt.charCodeAt(p)===13)p++;if(txt.charCodeAt(p)===10)p++;var L=/\/Length\s+(\d+)(\s+0\s+R)?/.exec(ob.dict),len=null;if(L&&!L[2])len=+L[1];if(len==null){var es=txt.indexOf('endstream',p);len=es-p;}ob.raw=u8.subarray(p,p+len);ob.flate=/\/FlateDecode/.test(ob.dict);}
+  o[m[1]]=ob;re.lastIndex=en;}
+ return o;}
+function fnStream(ob){return ob.flate?fnInflate(ob.raw):Promise.resolve(ob.raw);}
+function fnCMap(s){var map={},m,re1=/beginbfchar([\s\S]*?)endbfchar/g,re2=/beginbfrange([\s\S]*?)endbfrange/g,h2s=function(h){var r='';for(var i=0;i+3<h.length;i+=4)r+=String.fromCharCode(parseInt(h.substr(i,4),16));return r;};
+ while((m=re1.exec(s))){var r=/<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]+)>/g,x;while((x=r.exec(m[1])))map[parseInt(x[1],16)]=h2s(x[2]);}
+ while((m=re2.exec(s))){var r2=/<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]+)>\s*(\[[^\]]*\]|<[0-9a-fA-F]+>)/g,y;while((y=r2.exec(m[1]))){var a=parseInt(y[1],16),b=parseInt(y[2],16);
+  if(y[3].charAt(0)==='['){var L=y[3].match(/<([0-9a-fA-F]+)>/g)||[];for(var i=0;i<=b-a&&i<L.length;i++)map[a+i]=h2s(L[i].slice(1,-1));}else{var d=parseInt(y[3].slice(1,-1),16);for(var j=0;j<=b-a;j++)map[a+j]=String.fromCharCode(d+j);}}}
+ return map;}
+function fnLerPdf(buf){var u8=new Uint8Array(buf),O=fnObjs(u8),fontes={},prom=[];
+ Object.keys(O).forEach(function(n){var d=O[n].dict,m=/\/Font\s*<<([^>]*)>>/.exec(d);if(m){var r=/\/(\w+)\s+(\d+)\s+0\s+R/g,x;while((x=r.exec(m[1])))fontes[x[1]]=x[2];}});
+ var cmaps={};Object.keys(fontes).forEach(function(f){var fo=O[fontes[f]],t=fo&&/\/ToUnicode\s+(\d+)\s+0\s+R/.exec(fo.dict);if(t&&O[t[1]])prom.push(fnStream(O[t[1]]).then(function(b){cmaps[f]=fnCMap(fnLat(b));}));});
+ var pags=[];Object.keys(O).forEach(function(n){var d=O[n].dict;if(/\/Type\s*\/Page\b/.test(d)){var c=/\/Contents\s+(\d+)\s+0\s+R/.exec(d);if(c)pags.push(+c[1]);}});pags.sort(function(a,b){return a-b;});
+ var conts={};pags.forEach(function(c){if(O[c])prom.push(fnStream(O[c]).then(function(b){conts[c]=fnLat(b);}));});
+ var imgs=[];Object.keys(O).forEach(function(n){var d=O[n].dict;if(/\/Subtype\s*\/Image/.test(d)&&/\/DeviceRGB/.test(d)){var w=+(/\/Width\s+(\d+)/.exec(d)||[0,0])[1],h=+(/\/Height\s+(\d+)/.exec(d)||[0,0])[1];if(w>=600&&h>=200)imgs.push({n:n,w:w,h:h});}});
+ var cd=/\/CreationDate\s*(?:\((D:[^)]*)\)|(\d+)\s+0\s+R)/.exec(fnLat(u8)),cri=null;if(cd){var cs=cd[1]||(O[cd[2]]?(/\((D:[^)]*)\)/.exec(O[cd[2]].dict)||[])[1]:null);cri=cs||null;}
+ return Promise.all(prom).then(function(){var toks=[];
+  pags.forEach(function(c,pi){var s=conts[c]||'',re=/BT([\s\S]*?)ET/g,m;while((m=re.exec(s))){var b=m[1],tm=/([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+Tm/.exec(b),tf=/\/(\w+)\s+([\d.]+)\s+Tf/.exec(b),f=tf?tf[1]:null,cm=cmaps[f]||{},txt='',hx=/<([0-9a-fA-F]*)>/g,h;
+   while((h=hx.exec(b))){for(var i=0;i+3<h[1].length;i+=4){var cc=parseInt(h[1].substr(i,4),16);txt+=cm[cc]!=null?cm[cc]:'';}}
+   if(txt)toks.push({p:pi,x:tm?+tm[5]:0,y:tm?+tm[6]:0,s:tf?+tf[2]:0,t:txt});}});
+  return {toks:toks,imgs:imgs,O:O,cri:cri};});}
+function fnPdfData(cri){var m=/D:(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)(Z|[+-]\d\d'?\d\d'?)?/.exec(cri||'');if(!m)return null;var iso=m[1]+'-'+m[2]+'-'+m[3]+'T'+m[4]+':'+m[5]+':'+m[6]+(m[7]&&m[7]!=='Z'?m[7].replace(/'/g,'').replace(/(\d\d)(\d\d)$/,'$1:$2'):'Z');var t=Date.parse(iso);return isNaN(t)?null:t;}
+// tabela e título
+function fnTabela(r){var all=r.toks.map(function(t){return t.t;}).join(' '),mp=/Piv[oô]\s*0*(\d+)/i.exec(all),mpe=/(\d{4}-\d\d-\d\d)\s*a\s*(\d{4}-\d\d-\d\d)/.exec(all);
+ if(!mp||!mpe)return null;var de=mpe[1],ate=mpe[2],linhas={};
+ r.toks.forEach(function(t){if(t.x<120)return;var v=t.t.trim();if(!/^(-?\d+(\.\d+)?|---)$/.test(v))return;var k=t.p+'|'+t.y.toFixed(1);(linhas[k]=linhas[k]||[]).push({x:t.x,v:v==='---'?null:+v});});
+ var ks=Object.keys(linhas).filter(function(k){return linhas[k].length===5;}).sort(function(a,b){var A=a.split('|'),B=b.split('|');return (+A[0]-+B[0])||(+B[1]-+A[1]);}),dias={},d=de;
+ ks.forEach(function(k){var L=linhas[k].sort(function(a,b){return a.x-b.x;});if(d<=ate)dias[d]={h:L[0].v,a:L[1].v,q:L[3].v};d=fnMaisDia(d,1);});
+ return {num:+mp[1],de:de,ate:ate,dias:dias,n:ks.length};}
+function fnMaisDia(iso,n){var t=new Date(iso+'T12:00:00');t.setDate(t.getDate()+n);return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);}
+// gráfico "Pressão e posição": lê a linha azul pelos pixels
+function fnGrafico(r){var cand=r.imgs.filter(function(i){return i.w===1920&&i.h===600;});if(!cand.length)cand=r.imgs;
+ return Promise.all(cand.map(function(i){return fnStream(r.O[i.n]).then(function(px){var br=0,n=0;for(var k=0;k<px.length;k+=3*97){n++;if(px[k]>245&&px[k+1]>245&&px[k+2]>245)br++;}return {i:i,px:px,br:br/n};});})).then(function(L){
+  L.sort(function(a,b){return b.br-a.br;});var g=L[0];if(!g||g.br<0.5)return null;return fnDigit(g.px,g.i.w,g.i.h);});}
+function fnDigit(px,W,H){var P=function(x,y){var k=(y*W+x)*3;return [px[k],px[k+1],px[k+2]];},cinza=function(c){return Math.abs(c[0]-c[1])<6&&Math.abs(c[1]-c[2])<8&&c[0]>200&&c[0]<236;};
+ // linhas de grade horizontais e verticais
+ var lin=[];for(var y=40;y<H-40;y++){var n=0;for(var x=200;x<W-200;x+=7)if(cinza(P(x,y)))n++;if(n>(W-400)/7*0.5)lin.push(y);}
+ var grp=function(a){var o=[];a.forEach(function(v){if(o.length&&v-o[o.length-1][1]<=2)o[o.length-1][1]=v;else o.push([v,v]);});return o.map(function(z){return (z[0]+z[1])/2;});};
+ lin=grp(lin);if(lin.length<3)return null;var dfs=[];for(var i=1;i<lin.length;i++)dfs.push(lin[i]-lin[i-1]);var dl=fnPerc(dfs,0.5),y1=lin[0],ul=lin[lin.length-1];dl=(ul-y1)/Math.max(1,Math.round((ul-y1)/dl));var y0=y1+12*dl;// eixo da esquerda: 0 a 360 em 12 faixas
+ var ini0=[],fim0=[];lin.forEach(function(yc){var y=Math.round(yc),best=null,ini=null,ulx=-99;for(var x=0;x<=W;x++){var c=x<W?P(x,y):[255,255,255],nb=!(c[0]>246&&c[1]>246&&c[2]>246);if(nb){if(ini==null||x-ulx>6){if(ini!=null&&(!best||ulx-ini>best[1]-best[0]))best=[ini,ulx];ini=x;}ulx=x;}}if(ini!=null&&(!best||ulx-ini>best[1]-best[0]))best=[ini,ulx];if(best&&best[1]-best[0]>W*0.5){ini0.push(best[0]);fim0.push(best[1]);}});
+ var xL=fnPerc(ini0,0.5),xR=fnPerc(fim0,0.5);
+ if(xL==null)return null;
+ // datas do eixo de baixo: o centro de cada rótulo fica sobre a linha de grade da meia-noite
+ var vg=[],ib=false,a0=0,ult=-99,escuro0=function(c){return c[0]<170&&c[1]<170&&c[2]<170;};
+ for(var x=Math.max(0,xL-40);x<Math.min(W,xR+40);x++){var on=false;for(var y=Math.round(y0)+12;y<Math.min(H,Math.round(y0)+50);y++)if(escuro0(P(x,y))){on=true;break;}
+  if(on){if(!ib){if(vg.length&&x-ult<14){a0=vg.pop()[0];}else a0=x;ib=true;}ult=x;}else if(ib&&x-ult>=1){ib=false;vg.push([a0,ult]);}}
+ if(ib)vg.push([a0,ult]);vg=vg.map(function(z){var c=(z[0]+z[1])/2,bx=c,bn=-1;for(var x=Math.round(c)-16;x<=Math.round(c)+16;x++){if(x<0||x>=W)continue;var n=0;for(var y=Math.round(y1)+3;y<y0-3;y+=3)if(cinza(P(x,y)))n++;if(n>bn){bn=n;bx=x;}}return bx;});// encaixa o rótulo na linha de grade mais próxima
+ // escala da direita: rótulos de texto à direita do gráfico
+ var rot=[],inb=false,s0=0,escuro=function(c){return c[0]<150&&c[1]<150&&c[2]<150;};
+ for(var yy=Math.round(y1)-15;yy<=Math.min(H-1,Math.round(y0)+15);yy++){var tem=false;for(var xx=Math.round(xR)+6;xx<Math.min(W,Math.round(xR)+62);xx++)if(escuro(P(xx,yy))){tem=true;break;}if(tem&&!inb){s0=yy;inb=true;}if(!tem&&inb){if(yy-s0>=10)rot.push([s0,yy-1]);inb=false;}}
+ if(rot.length<2)return null;var cs=rot.map(function(r){return (r[0]+r[1])/2;}),esps=[];for(var k2=1;k2<cs.length;k2++)esps.push(cs[k2]-cs[k2-1]);var esp=fnPerc(esps,0.5),passos=Math.round((y0-y1)/esp);
+ var g1=0,inG=false,gw=[];for(var x2=Math.round(xR)+6;x2<Math.min(W,Math.round(xR)+66);x2++){var on=false;for(var y2=rot[0][0];y2<=rot[0][1];y2++)if(escuro(P(x2,y2))){on=true;break;}if(on&&!inG){g1=x2;inG=true;}if(!on&&inG){gw.push(x2-g1);inG=false;}}
+ var estreito=gw.length&&gw[0]<=7,esc=passos*0.5;if(estreito){esc=[0.1,0.2,0.5,1].map(function(st){return passos*st;}).filter(function(v){return String(Math.floor(v)).charAt(0)==='1';})[0]||passos*0.1;}
+ // série azul
+ var az=function(c){return c[2]>170&&c[0]<110&&c[1]>95&&c[1]<175&&c[2]-c[0]>90;},serie=[];
+ var RN={};for(var x3=Math.ceil(xL)+1;x3<xR;x3++){var ini=null,L3=[];for(var y3=Math.round(y1)-4;y3<=Math.round(y0)+3;y3++){var on=y3<=Math.round(y0)+2&&az(P(x3,y3));if(on&&ini==null)ini=y3;if(!on&&ini!=null){if(y3-ini<=20)L3.push((ini+y3-1)/2);ini=null;}}RN[x3]=L3;}
+ var perto3=function(L,y){return (L||[]).some(function(v){return Math.abs(v-y)<=6;});};
+ Object.keys(RN).forEach(function(k){var x=+k;RN[x].forEach(function(y){if(perto3(RN[x-1],y)&&perto3(RN[x+1],y))serie.push([x,(y0-y)/(y0-y1)]);});});// só trechos quase horizontais: subidas, descidas e rampas ficam de fora
+ return {xL:xL,xR:xR,vg:vg,y0:y0,y1:y1,passos:passos,esc:esc,estreito:!!estreito,serie:serie};}
+// junta tabela + gráfico: datas das colunas pela grade vertical (meia-noite) e pela hora de criação do PDF
+function fnTempo(G,fim,ini,prim){if(!G||G.vg.length<2||!fim)return null;var sp=(G.vg[G.vg.length-1]-G.vg[0])/(G.vg.length-1),best=null,ul=G.vg[G.vg.length-1];
+ [1,2,3,4,5,6,7,10,14].forEach(function(k){var ppd=sp/k,tl=fim-(G.xR-ul)/ppd*864e5,t0k=tl-(ul-G.xL)/ppd*864e5;if(ini&&t0k<ini-1.5*864e5)return;if(prim&&t0k>prim+1.5*864e5)return;var dt=new Date(tl),fr=(dt.getHours()*60+dt.getMinutes())/1440,dd=Math.min(fr,1-fr);if(!best||dd<best.dd)best={k:k,ppd:ppd,dd:dd,tl:tl};});
+ if(!best)return null;var m=new Date(best.tl);if(m.getHours()>=12)m.setDate(m.getDate()+1);m.setHours(0,0,0,0);// a linha da grade é meia-noite
+ var tl0=m.getTime(),ppd=best.ppd;return {ppd:ppd,t:function(x){return tl0+(x-ul)/ppd*864e5;},k:best.k,ok:best.dd<0.25};}
+function fnIso(t){var d=new Date(t);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function fnPerc(a,p){if(!a.length)return null;var s=a.slice().sort(function(x,y){return x-y;}),i=(s.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return s[lo]+(s[hi]-s[lo])*(i-lo);}
+function fnPressaoDias(G,esc,T,lim){var o={},op=[],pa=[];if(!G||!T)return {dias:o,op:op,pa:pa};var por={};
+ G.serie.forEach(function(z){var v=z[1]*esc,d=fnIso(T.t(z[0]));(por[d]=por[d]||{op:[],pa:[]})[v>lim?'op':'pa'].push(v);if(v>lim)op.push(v);else pa.push(v);});
+ Object.keys(por).forEach(function(d){var q=por[d],r2=function(v){return v==null?null:Math.round(v*100)/100;};o[d]={pm:r2(fnPerc(q.op,0.5)),pmin:r2(fnPerc(q.op,0.1)),pmax:r2(fnPerc(q.op,0.9)),nop:q.op.length,pp:r2(fnPerc(q.pa,0.5))};});
+ return {dias:o,op:op,pa:pa};}
+function fnLimOp(pid){var pj=prProjeto(pid);return pj?pj*0.5:1.0;}// em operação: acima de metade da pressão de projeto
+function fnImportar(file){return file.arrayBuffer().then(function(buf){return fnLerPdf(buf);}).then(function(r){var T=fnTabela(r);if(!T)throw new Error('Não parece um relatório “Irrigação diária” do FieldNet.');
+  var p=PALL.filter(function(q){var m=/(\d+)/.exec(q.nome||'');return m&&+m[1]===T.num;})[0];
+  return fnGrafico(r).then(function(G){return {arq:file.name,T:T,G:G,pid:p?p.id:null,pnome:p?p.nome:'Pivô '+T.num,fim:fnPdfData(r.cri)||Date.parse(T.ate+'T12:00:00'),esc:G?G.esc:null};});});}
+function fnCalcula(R){var pd=Object.keys(R.T.dias).sort().filter(function(d){return +R.T.dias[d].h>0;})[0],T=fnTempo(R.G,R.fim,Date.parse(R.T.de+'T00:00:00'),pd?Date.parse(pd+'T00:00:00'):null),lim=R.pid?fnLimOp(R.pid):1.0,P=fnPressaoDias(R.G,R.esc||0,T,lim),dias={};
+ Object.keys(R.T.dias).forEach(function(d){var t=R.T.dias[d],p=P.dias[d]||{};dias[d]={h:t.h,a:t.a,q:t.q,pm:p.pm==null?null:p.pm,pmin:p.pmin==null?null:p.pmin,pmax:p.pmax==null?null:p.pmax,pp:p.pp==null?null:p.pp};});
+ var r2=function(v){return v==null?null:Math.round(v*100)/100;};
+ return {dias:dias,tempoOk:!!(T&&T.ok),resumo:{pm:r2(fnPerc(P.op,0.5)),p10:r2(fnPerc(P.op,0.1)),p90:r2(fnPerc(P.op,0.9)),pp:r2(fnPerc(P.pa,0.5)),nop:P.op.length,sem:P.op.length<10}};}
+// ---------- dados salvos, situação e telas ----------
+function prCfg(){var c=(D.cfg&&D.cfg.pressao)||{};return {tol:+c.tol>0?+c.tol:10,dias:+c.dias>0?+c.dias:30};}
+function prProjeto(pid){var a=(D.aspersores||{})[pid];return a&&a.meta&&+a.meta.pPivo>0?+a.meta.pPivo:null;}
+function prDoc(pid){return (D.pressao||{})[pid]||null;}
+function prDias(pid){var d=prDoc(pid);return d&&d.dias?Object.keys(d.dias).sort().map(function(k){return Object.assign({d:k},d.dias[k]);}):[];}
+function prSit(pid){var L=prDias(pid);if(!L.length)return null;var f=prCfg(),pj=prProjeto(pid),ult=L[L.length-1].d,com=L.filter(function(x){return x.pm!=null;}),r={ult:ult,de:L[0].d,pj:pj,tol:f.tol};
+ var h30=L.filter(function(x){return dias(x.d,ult)<30;});r.h=h30.reduce(function(s,x){return s+(+x.h||0);},0);r.a=h30.reduce(function(s,x){return s+(+x.a||0);},0);var qq=h30.filter(function(x){return +x.h>0&&+x.q>0;});r.q=qq.length?qq.reduce(function(s,x){return s+(+x.q);},0)/qq.length:null;r.parados=h30.filter(function(x){return !(+x.h>0);}).length;r.ndias=h30.length;
+ r.sem=!com.length;r.desat=dias(ult,today())>f.dias;
+ if(r.sem)return r;var base=com.slice(-7);// últimos 7 dias com o pivô funcionando
+ r.atual=fnPerc(base.map(function(x){return x.pm;}),0.5);r.atualDe=base[0].d;r.atualAte=base[base.length-1].d;
+ var c30=com.filter(function(x){return dias(x.d,ult)<30;});r.med30=fnPerc(c30.map(function(x){return x.pm;}),0.5);r.min30=fnPerc(c30.map(function(x){return x.pmin!=null?x.pmin:x.pm;}),0.1);r.max30=fnPerc(c30.map(function(x){return x.pmax!=null?x.pmax:x.pm;}),0.9);
+ var ant=com.filter(function(x){var n=dias(x.d,r.atualDe);return n>0&&n<=28;});r.ant=ant.length>=3?fnPerc(ant.map(function(x){return x.pm;}),0.5):null;r.var=r.ant?(r.atual/r.ant-1)*100:null;
+ if(pj){r.dif=(r.atual/pj-1)*100;r.st=Math.abs(r.dif)<=f.tol?'ok':Math.abs(r.dif)<=2*f.tol?'warn':'crit';}else r.st='mut';
+ return r;}
+function prPill(r){if(!r)return '<span class="pill mut np">Sem relatório</span>';if(r.sem)return '<span class="pill mut np">Sem leitura de pressão</span>';if(r.st==='mut')return '<span class="pill mut np">Sem carta</span>';return '<span class="pill '+r.st+' np">'+(r.st==='ok'?'Dentro da faixa':(r.dif>0?'Acima':'Abaixo')+' '+(r.dif>0?'+':'−')+nf(Math.abs(r.dif),0)+'%')+'</span>';}
+function pb(v){return v==null?'—':nf(v,2)+' bar';}
+function cardPressao(){var rows=P.map(function(p){return [p,prSit(p.id)];}),com=rows.filter(function(z){return z[1];}),f=prCfg();
+ var h='<div class="card" id="cardPres"><div class="xhd"><h3 style="margin:0">Pressão de funcionamento<small>relatórios “Irrigação diária” do FieldNet · faixa: pressão de projeto da carta Senninger ±'+f.tol+'%</small></h3><div class="acts"><button class="b1" data-act="prImp">'+ic('ga','')+'Importar relatório FieldNet (PDF)</button>'+(com.length?'<button class="b2" data-act="prXls">Excel</button>':'')+'</div></div>';
+ if(!com.length)return h+'<p class="note" style="margin:0">Nenhum relatório importado. Exporte no FieldNet o relatório “Irrigação diária” de 30 dias de cada pivô (PDF) e importe aqui; dá para escolher vários arquivos de uma vez.</p></div>';
+ h+='<div class="tw"><table class="t"><thead><tr><th>Pivô</th><th class="n">Pressão em operação<br><small>7 dias de uso · projeto</small></th><th>Situação</th><th class="n">Variação<br><small>mês · × semanas ant.</small></th><th class="n">Horas<br><small>30 dias</small></th><th class="n">Área irrigada<br><small>30 dias</small></th><th class="n">Vazão<br><small>média</small></th><th class="n">Dias<br><small>parados</small></th></tr></thead><tbody>'+
+  rows.map(function(z){var p=z[0],r=z[1];if(!r)return '<tr class="slinfo"><td>'+esc(pnm(p))+'</td><td colspan="7" class="crumb">sem relatório importado</td></tr>';
+   return '<tr'+(p.id===S.prP?' class="sel"':'')+'><td><button class="lk" data-act="prVer" data-id="'+esc(p.id)+'">'+esc(pnm(p))+'</button><br><small class="crumb">'+fd(r.de).slice(0,5)+' a '+fd(r.ult).slice(0,5)+'</small>'+(r.desat?' <span class="pill warn np">Desatualizado</span>':'')+'</td><td class="n"><b>'+(r.sem?'—':pb(r.atual))+'</b><br><small class="crumb">projeto '+(r.pj?nf(r.pj,2):'—')+'</small></td><td>'+prPill(r)+'</td><td class="n">'+(r.sem?'—':nf(r.min30,1)+' a '+nf(r.max30,1))+'<br><small class="crumb">'+(r.var==null?'—':(r.var>0?'+':'−')+nf(Math.abs(r.var),0)+'%')+'</small></td><td class="n">'+nf(r.h,1)+' h</td><td class="n">'+nf(r.a,1)+' ha</td><td class="n">'+(r.q!=null?nf(r.q,1)+' L/s':'—')+'</td><td class="n">'+r.parados+' de '+r.ndias+'</td></tr>';}).join('')+'</tbody></table></div>';
+ h+='<p class="crumb" style="margin:8px 0 0">Clique no nome do pivô para ver o gráfico e os dias. A pressão é lida no gráfico “Pressão e posição” do PDF (linha azul), em operação: acima de metade da pressão de projeto. Horas, área irrigada e vazão vêm da tabela do relatório; volume e profundidade não entram. A vazão do FieldNet é a cadastrada na plataforma (igual à da carta), não medida.</p></div>';
+ var sp=S.prP&&P.some(function(p){return p.id===S.prP;})?S.prP:null;if(sp)h+=cardPressaoPivo(sp);
+ return h;}
+function cardPressaoPivo(pid){var p=pv(pid),r=prSit(pid),L=prDias(pid).slice(-62),f=prCfg(),av=avalsDe(pid).filter(function(a){return !a.teste&&a.pressao!=null;}),ua=av[av.length-1];if(!r)return '';
+ var h='<div class="card" id="cardPresP"><div class="xhd"><h3 style="margin:0">Pressão · '+esc(pnm(p))+'<small>'+fd(r.de)+' a '+fd(r.ult)+'</small></h3><button class="lk" data-act="prFecha">Fechar</button></div>';
+ if(r.sem)h+=prFunc(r);if(r.sem)h+='<p class="note warn">O relatório deste pivô não tem leitura de pressão (a linha azul do gráfico fica vazia). Por enquanto fica “sem leitura”.</p>';
+ else{h+='<div class="agk"><div class="agt'+(r.st==='crit'||r.st==='warn'?' warn':'')+'"><span class="agl1">Pressão em operação · últimos 7 dias de uso</span><b>'+nf(r.atual,2)+' <small>bar</small></b><span class="agl2">'+prPill(r)+' '+fd(r.atualDe).slice(0,5)+' a '+fd(r.atualAte).slice(0,5)+'</span></div>'+
+  '<div class="agt"><span class="agl1">Projeto (carta Senninger)</span><b>'+(r.pj?nf(r.pj,2)+' <small>bar</small>':'—')+'</b><span class="agl2">'+(r.pj?'faixa '+nf(r.pj*(1-f.tol/100),2)+' a '+nf(r.pj*(1+f.tol/100),2)+' bar':'sem carta de aspersores')+'</span></div>'+
+  '<div class="agt"><span class="agl1">Variação no mês (p10 a p90)</span><b>'+nf(r.min30,2)+' – '+nf(r.max30,2)+'</b><span class="agl2">'+(r.var==null?'sem semanas anteriores para comparar':'últimos 7 dias × 3 semanas anteriores: '+(r.var>0?'+':'−')+nf(Math.abs(r.var),0)+'%')+'</span></div>'+
+  '<div class="agt"><span class="agl1">Última uniformidade</span><b>'+(ua?nf(ua.pressao,2)+' <small>bar</small>':'—')+'</b><span class="agl2">'+(ua?'pressão final anotada em '+fd(ua.data):'nenhuma avaliação com pressão anotada')+'</span></div></div>';
+  h+=prFunc(r);h+=L.filter(function(x){return x.pm!=null;}).length>=2?prChart(pid,L,r):'<p class="note">Poucos dias com pressão para desenhar o gráfico.</p>';}
+ h+='<div class="tw" style="margin-top:12px"><table class="t"><thead><tr><th>Data</th><th class="n">Horas</th><th class="n">Área irrigada</th><th class="n">Vazão média</th><th class="n">Pressão mediana</th><th class="n">Mín. a máx. (p10 a p90)</th><th class="n">Parado</th><th>Situação</th></tr></thead><tbody>'+
+  L.slice().reverse().map(function(x){var st=null;if(x.pm!=null&&r.pj){var d=(x.pm/r.pj-1)*100;st=Math.abs(d)<=f.tol?'ok':Math.abs(d)<=2*f.tol?'warn':'crit';}
+   return '<tr'+(+x.h>0?'':' class="slinfo"')+'><td>'+fd(x.d)+'</td><td class="n">'+(x.h!=null?nf(x.h,1)+' h':'—')+'</td><td class="n">'+(x.a!=null?nf(x.a,2)+' ha':'—')+'</td><td class="n">'+(+x.q>0?nf(x.q,1)+' L/s':'—')+'</td><td class="n"><b>'+pb(x.pm)+'</b></td><td class="n">'+(x.pm!=null?nf(x.pmin,2)+' a '+nf(x.pmax,2):'—')+'</td><td class="n">'+(x.pp!=null&&!(x.pm!=null&&+x.h>20)?nf(x.pp,2):'—')+'</td><td>'+(st?'<span class="pill '+st+' np">'+(st==='ok'?'Na faixa':x.pm>r.pj?'Acima':'Abaixo')+'</span>':+x.h>0?'<span class="crumb">sem pressão lida</span>':'<span class="crumb">parado</span>')+'</td></tr>';}).join('')+'</tbody></table></div>';
+ return h+'<p class="crumb" style="margin:8px 0 0">“Parado”: pressão lida com o pivô desligado (linha ainda pressurizada). Importações: '+((prDoc(pid).imp||[]).slice(-3).map(function(i){return esc(i.arq)+' ('+fd(String(i.em).slice(0,10))+')';}).join(' · '))+'</p></div>';}
+function prFunc(r){return '<div class="prfun"><b>Funcionamento nos últimos 30 dias</b><span><em>'+nf(r.h,1)+' h</em> de funcionamento</span><span><em>'+nf(r.a,1)+' ha</em> irrigados</span><span>vazão média <em>'+(r.q!=null?nf(r.q,1)+' L/s':'—')+'</em></span><span><em>'+r.parados+'</em> de '+r.ndias+' dias parados</span></div>';}
+function prChart(pid,L,r){var cel=(window.innerWidth||1280)<700,W=cel?380:760,H=cel?220:240,ml=cel?30:40,mr=cel?40:56,mt=10,mb=24,f=prCfg(),pj=r.pj;
+ var vals=[];L.forEach(function(x){if(x.pm!=null){vals.push(x.pmin!=null?x.pmin:x.pm,x.pmax!=null?x.pmax:x.pm);}});if(pj)vals.push(pj*(1-f.tol/100),pj*(1+f.tol/100));
+ var lo=Math.max(0,Math.floor((Math.min.apply(0,vals)-0.2)*2)/2),hi=Math.ceil((Math.max.apply(0,vals)+0.2)*2)/2,st=hi-lo>3?1:0.5,n=L.length;
+ var X=function(i){return ml+(n>1?i/(n-1):0.5)*(W-ml-mr);},Y=function(v){return mt+(hi-v)/(hi-lo)*(H-mt-mb);},r1=function(v){return v.toFixed(1);};
+ var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Pressão diária em operação de '+fd(L[0].d)+' a '+fd(L[n-1].d)+'">';
+ if(pj){var b0=Math.max(lo,pj*(1-f.tol/100)),b1=Math.min(hi,pj*(1+f.tol/100));s+='<rect class="agband" x="'+ml+'" y="'+r1(Y(b1))+'" width="'+(W-ml-mr)+'" height="'+r1(Y(b0)-Y(b1))+'"/><line class="prpj" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+r1(Y(pj))+'" y2="'+r1(Y(pj))+'"/><text class="agbt" x="'+(W-mr-6)+'" y="'+r1(Y(b0)-6)+'" text-anchor="end">projeto '+nf(pj,2)+' bar ±'+f.tol+'%</text>';}
+ for(var v=Math.ceil(lo/st-1e-9)*st;v<=hi+1e-9;v+=st){var vv=Math.round(v*100)/100;s+='<line class="aggr" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+r1(Y(vv))+'" y2="'+r1(Y(vv))+'"/><text class="agyt" x="'+(ml-6)+'" y="'+r1(Y(vv)+4)+'" text-anchor="end">'+nf(vv,st<1?1:0)+'</text>';}
+ var MS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],passo=n>40?14:7,ult=-99;L.forEach(function(x,i){if(i===0||i===n-1||(i%passo===0&&n-1-i>=passo/2)){var xx=X(i);if(xx-ult<34)return;s+='<text class="agyt" x="'+r1(xx)+'" y="'+(H-6)+'" text-anchor="'+(i===0?'start':i===n-1?'end':'middle')+'">'+(+x.d.slice(8))+' '+MS[+x.d.slice(5,7)-1]+'</text>';ult=xx;}});
+ // faixa p10–p90 e mediana (quebra nos dias sem pressão)
+ var seg=[],cur=[];L.forEach(function(x,i){if(x.pm!=null)cur.push(i);else if(cur.length){seg.push(cur);cur=[];}});if(cur.length)seg.push(cur);
+ seg.forEach(function(sg){if(sg.length>1)s+='<path class="prbd" d="M'+sg.map(function(i){return r1(X(i))+' '+r1(Y(L[i].pmax!=null?L[i].pmax:L[i].pm));}).join('L')+'L'+sg.slice().reverse().map(function(i){return r1(X(i))+' '+r1(Y(L[i].pmin!=null?L[i].pmin:L[i].pm));}).join('L')+'Z"/>';
+  s+='<path class="prln" d="M'+sg.map(function(i){return r1(X(i))+' '+r1(Y(L[i].pm));}).join('L')+'"/>';});
+ L.forEach(function(x,i){if(x.pm!=null)s+='<circle class="prpt" cx="'+r1(X(i))+'" cy="'+r1(Y(x.pm))+'" r="3.2"/>';});
+ s+='<line class="agx" x1="0" x2="0" y1="'+mt+'" y2="'+(H-mb)+'" style="display:none"/></svg>';
+ AGCH['pr']={W:W,xs:L.map(function(x,i){return X(i);}),rows:L,tip:function(x){return '<b>'+fd(x.d)+'</b><span><i class="prsw"></i>Mediana<em>'+pb(x.pm)+'</em></span>'+(x.pm!=null?'<span><i class="prsw2"></i>p10 a p90<em>'+nf(x.pmin,2)+' a '+nf(x.pmax,2)+'</em></span>':'')+'<span><i></i>Horas<em>'+(x.h!=null?nf(x.h,1)+' h':'—')+'</em></span>';}};
+ return '<div class="agleg"><span class="agli agmd"><i class="prsw"></i>Pressão mediana em operação</span><span class="agli agmd"><i class="prsw2"></i>p10 a p90 do dia</span>'+(pj?'<span class="agli agmd"><i class="prsw3"></i>Faixa de projeto</span>':'')+'</div><div class="agch" data-agch="pr">'+s+'<div class="agtip" hidden></div></div>';}
+// importação: prévia para conferir antes de salvar
+var PR_ESC=[1,1.5,2,2.5,3,3.5,4,4.5,5,6,7,8,10];
+function prImportarArquivos(files){files=[].slice.call(files||[]).filter(function(f){return /\.pdf$/i.test(f.name)||f.type==='application/pdf';});if(!files.length){toast('Escolha os PDFs do FieldNet.','warn');return;}
+ S.prPrev={lendo:files.length,itens:[]};prPrevRender();var seq=Promise.resolve();
+ files.forEach(function(f){seq=seq.then(function(){return fnImportar(f).then(function(R){R.C=fnCalcula(R);S.prPrev.itens.push(R);},function(e){S.prPrev.itens.push({arq:f.name,erro:e&&e.message||'não foi possível ler'});}).then(function(){S.prPrev.lendo--;prPrevRender();});});});}
+function prPrevRender(){var V=S.prPrev;if(!V)return;
+ var b=V.lendo>0?'<p class="note">Lendo '+V.lendo+' arquivo'+(V.lendo>1?'s':'')+'…</p>':'';
+ b+='<div class="tw"><table class="t"><thead><tr><th>Arquivo</th><th>Pivô</th><th>Período</th><th class="n">Escala do gráfico</th><th class="n">Pressão em operação</th><th class="n">Dias com pressão</th><th></th></tr></thead><tbody>'+V.itens.map(function(R,i){
+  if(R.erro)return '<tr><td>'+esc(R.arq)+'</td><td colspan="6"><span class="pill crit np">Erro</span> '+esc(R.erro)+'</td></tr>';
+  var nd=Object.keys(R.C.dias).filter(function(d){return R.C.dias[d].pm!=null;}).length,pj=R.pid?prProjeto(R.pid):null;
+  return '<tr><td class="prarq">'+esc(R.arq)+'</td><td><select data-prp="'+i+'">'+(R.pid?'':'<option value="">— escolha —</option>')+PALL.map(function(q){return '<option value="'+esc(q.id)+'"'+(q.id===R.pid?' selected':'')+'>'+esc(pnm(q))+'</option>';}).join('')+'</select></td><td>'+fd(R.T.de)+' a '+fd(R.T.ate)+'</td><td class="n"><select data-pre="'+i+'" aria-label="Escala do eixo de pressão">'+(R.esc==null?'<option value="">?</option>':'')+PR_ESC.map(function(v){return '<option value="'+v+'"'+(v===R.esc?' selected':'')+'>0 a '+nf(v,1)+' bar</option>';}).join('')+'</select></td><td class="n"><b>'+(R.C.resumo.sem?'sem leitura':pb(R.C.resumo.pm))+'</b>'+(pj&&!R.C.resumo.sem?'<br><small class="crumb">projeto '+nf(pj,2)+'</small>':'')+'</td><td class="n">'+nd+' de '+Object.keys(R.C.dias).length+'</td><td>'+(R.pid?'':'<span class="pill warn np">Pivô?</span>')+(R.G?'':'<span class="pill warn np">Gráfico não lido</span>')+(R.G&&!R.C.tempoOk&&!R.C.resumo.sem?'<span class="pill warn np">Confira as datas</span>':'')+'</td></tr>';}).join('')+'</tbody></table></div>';
+ b+='<p class="crumb">Confira a escala do eixo de pressão (à direita do gráfico, no PDF): o app detecta sozinho, mas dá para corrigir. Dias já importados são substituídos pelos novos.</p>';
+ var ok=V.lendo===0&&V.itens.some(function(R){return !R.erro&&R.pid;});
+ modal('Importar relatórios do FieldNet',b,'<button class="b2" data-close="1">Cancelar</button><button class="b1" id="prOk"'+(ok?'':' disabled')+'>Salvar '+V.itens.filter(function(R){return !R.erro&&R.pid;}).length+' relatório(s)</button>');
+ var dg=document.querySelector('#modal .dlg');if(dg)dg.classList.add('dlgW');var bt=$('prOk');if(bt)bt.onclick=prSalvarPrev;}
+function prSalvarPrev(){var V=S.prPrev;if(!V||!S.canEdit&&S.mode==='db')return;var it=V.itens.filter(function(R){return !R.erro&&R.pid;}),seq=Promise.resolve(),n=0,bt=$('prOk');if(bt){bt.disabled=true;bt.textContent='Salvando…';}
+ var porPiv={};it.forEach(function(R){(porPiv[R.pid]=porPiv[R.pid]||[]).push(R);});
+ Object.keys(porPiv).forEach(function(pid){seq=seq.then(function(){var old=prDoc(pid)||{},doc={dias:Object.assign({},old.dias||{}),imp:(old.imp||[]).slice(-11)};
+  porPiv[pid].forEach(function(R){Object.keys(R.C.dias).forEach(function(d){doc.dias[d]=R.C.dias[d];});doc.imp.push({arq:R.arq,de:R.T.de,ate:R.T.ate,em:new Date().toISOString(),esc:R.esc,pm:R.C.resumo.pm,por:S.userId||null});});
+  var ks=Object.keys(doc.dias).sort();if(ks.length>400)ks.slice(0,ks.length-400).forEach(function(k){delete doc.dias[k];});doc.ult=ks[ks.length-1];
+  return put('pressao',pid,doc).then(function(){n++;});});});
+ seq.then(function(){closeModal();S.prPrev=null;var p1=Object.keys(porPiv)[0];if(p1)S.prP=p1;toast(n+' pivô'+(n>1?'s':'')+' com pressão atualizada.','ok');schedule();},function(e){if(bt){bt.disabled=false;bt.textContent='Tentar de novo';}toast(errMsg(e),'crit');});}
+function prAbrirArquivo(){var i=document.createElement('input');i.type='file';i.accept='application/pdf,.pdf';i.multiple=true;i.style.display='none';i.onchange=function(){prImportarArquivos(i.files);i.remove();};document.body.appendChild(i);i.click();}
+// Excel, Relatórios, X-IA, avisos
+function xlsxPres(){var f=prCfg(),s1=[{b:1,c:['Pivô','Fazenda','Relatório (de)','Relatório (até)','Pressão em operação · últimos 7 dias de uso (bar)','Projeto · carta (bar)','Diferença (%)','Situação','p10 no mês (bar)','p90 no mês (bar)','× 3 semanas anteriores (%)','Horas em 30 dias','Área irrigada em 30 dias (ha)','Vazão média cadastrada (L/s)','Dias parados']}],s2=[{b:1,c:['Pivô','Data','Horas de funcionamento (h)','Área irrigada (ha)','Vazão média cadastrada (L/s)','Pressão mediana em operação (bar)','Pressão p10 (bar)','Pressão p90 (bar)','Pressão parado (bar)']}];
+ P.forEach(function(p){var r=prSit(p.id);if(!r)return;s1.push([pnm(p),pivFz(p),fd(r.de),fd(r.ult),r.sem?null:rd(r.atual,2),r.pj,r.dif!=null?rd(r.dif,1):null,r.sem?'Sem leitura de pressão':r.st==='ok'?'Dentro da faixa':r.st==='mut'?'Sem carta':(r.dif>0?'Acima':'Abaixo'),r.sem?null:rd(r.min30,2),r.sem?null:rd(r.max30,2),r.var!=null?rd(r.var,1):null,rd(r.h,1),rd(r.a,2),r.q!=null?rd(r.q,1):null,r.parados]);
+  prDias(p.id).forEach(function(x){s2.push([pnm(p),fd(x.d),x.h,x.a,x.q,x.pm,x.pmin,x.pmax,x.pp]);});});
+ s1.push([]);s1.push(['Faixa: pressão de projeto da carta Senninger ±'+f.tol+'%. Pressão lida no gráfico “Pressão e posição” do relatório Irrigação diária (FieldNet).']);
+ return buildXLSX([{name:'Pressão por pivô',rows:s1,widths:[18,18,12,12,18,14,12,18,12,12,16,12,16,16,12]},{name:'Diário',rows:s2,widths:[18,12,14,14,16,18,14,14,14]}]);}
+function rlPres(){var c=cardPressao();return c.replace('id="cardPres"','id="cardPresR"');}
+function prAvisos(){var o=[];PALL.forEach(function(p){if(p.ativo===false)return;var r=prSit(p.id);if(r)o.push([p,r]);});return o;}
+function xiaPresItens(){var o=[],L=prAvisos(),sem=[],fora=[],bt=function(id){return '<button class="b2" data-act="prGo" data-id="'+esc(id)+'">Ver</button>';};
+ L.forEach(function(z){var p=z[0],r=z[1];if(r.sem){sem.push(pnm(p));return;}
+  if(r.st==='warn'||r.st==='crit')o.push({st:r.st,ic:'ga',t:pnm(p)+': pressão '+(r.dif>0?'acima':'abaixo')+' da faixa ('+nf(r.atual,2)+' bar × projeto '+nf(r.pj,2)+')',x:(r.dif>0?'+':'−')+nf(Math.abs(r.dif),0)+'% · últimos 7 dias de uso ('+fd(r.atualDe).slice(0,5)+' a '+fd(r.atualAte).slice(0,5)+') · faixa ±'+prCfg().tol+'%',btn:bt(p.id)});
+  if(r.var!=null&&Math.abs(r.var)>=10)o.push({st:'warn',ic:'ga',t:pnm(p)+': pressão '+(r.var>0?'subiu':'caiu')+' '+nf(Math.abs(r.var),0)+'% em relação às semanas anteriores',x:nf(r.ant,2)+' → '+nf(r.atual,2)+' bar · verificar '+(r.var<0?'vazamento, bocais gastos ou a bomba':'entupimento, válvula ou regulagem'),btn:bt(p.id)});});
+ if(sem.length)o.push({st:'mut',ic:'ga',t:sem.length+' pivô'+(sem.length>1?'s':'')+' sem leitura de pressão no FieldNet',x:sem.join(' · '),btn:'<button class="b2" data-act="prGo" data-id="">Ver</button>'});
+ return o;}
+function prDesatualizados(){return prAvisos().filter(function(z){return z[1].desat;});}
+function xiaPressao(a){var q=xiaPivo(a&&a.pivo),ps=q?[q]:PALL,f=prCfg();return {faixa:'pressão de projeto da carta Senninger ±'+f.tol+'%',fonte:'relatório Irrigação diária do FieldNet (pressão lida no gráfico, em operação)',pivos:ps.map(function(p){var r=prSit(p.id);if(!r)return {pivo:pnm(p),relatorio:null};
+ return {pivo:pnm(p),fazenda:pivFz(p),relatorio:{de:r.de,ate:r.ult,desatualizado:r.desat},sem_leitura_de_pressao:r.sem,pressao_ultimos_7_dias_de_uso_bar:r.sem?null:rd(r.atual,2),projeto_bar:r.pj,diferenca_pct:r.dif!=null?rd(r.dif,1):null,situacao:r.sem?'sem leitura':r.st==='ok'?'dentro da faixa':r.st==='mut'?'sem carta':(r.dif>0?'acima':'abaixo'),p10_p90_mes_bar:r.sem?null:[rd(r.min30,2),rd(r.max30,2)],variacao_x_semanas_anteriores_pct:r.var!=null?rd(r.var,1):null,horas_30_dias:rd(r.h,1),area_irrigada_30_dias_ha:rd(r.a,2),vazao_media_cadastrada_L_s:r.q!=null?rd(r.q,1):null,dias_parados:r.parados,
+  dias:prDias(p.id).slice(-31).map(function(x){return {data:x.d,horas:x.h,area_ha:x.a,vazao_L_s:x.q,pressao_bar:x.pm,p10:x.pmin,p90:x.pmax};})};})};}
+
 // ---------- menu "Mais" do celular ----------
 function maisSheet(){return '<div class="msheet" role="menu" aria-label="Mais">'+Object.keys(VIEWS).filter(function(k){return MFIX.indexOf(k)<0;}).map(function(k){var v=VIEWS[k];return '<button type="button" role="menuitem" data-go="'+k+'" class="'+(S.view===k?'on':'')+'">'+ic(v[0],'')+'<span>'+v[1]+'</span></button>';}).join('')+'</div>';}
 
@@ -670,16 +1297,17 @@ function xiaItens(){var N=notifs(),o=[],hj=today();
   if(r.cuh!=null&&c[0]!=='ok')o.push({st:c[0],ic:'drop',t:pnm(q)+': CUC '+f1(r.cuh)+'% ('+c[1]+')',x:'última avaliação de uniformidade em '+fd(u.data),btn:bt});
   if(r.mean!=null&&r.rec&&Math.abs(r.mean/r.rec-1)>0.15){var dv=(r.mean/r.rec-1)*100;o.push({st:'warn',ic:'drop',t:pnm(q)+': lâmina média '+f1(r.mean)+' mm, recomendada '+f1(r.rec)+' mm',x:(dv>0?'+':'−')+nf(Math.abs(dv),0)+'% · fora da faixa de ±15% · avaliação de '+fd(u.data),btn:bt});}});
  if(sem.length)o.push({st:'mut',ic:'drop',t:sem.length+' pivô'+(sem.length>1?'s':'')+' sem avaliação de uniformidade',x:sem.join(' · '),btn:'<button class="b2" data-go="unif">Ver</button>'});
+ o=o.concat(xiaPresItens()).concat(xiaSoloItens()).concat(xiaAguaItens());
  var ord={crit:0,warn:1,mut:2,ok:3};o.sort(function(a,b){return ord[a.st]-ord[b.st];});return o;}
 function xiaTxt(t){// texto da IA: escapado; só **negrito** e listas com "- "
  return esc(t).split(/\n/).map(function(l){var b=l.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');if(/^\s*[-•]\s+/.test(l))return '<li>'+b.replace(/^\s*[-•]\s+/,'')+'</li>';if(/^\s*#+\s*/.test(l))return '<p><b>'+b.replace(/^\s*#+\s*/,'')+'</b></p>';return b.trim()?'<p>'+b+'</p>':'';}).join('').replace(/(<li>[\s\S]*?<\/li>)(?!<li>)/g,'$1</ul>').replace(/(^|<\/p>|<\/ul>)(<li>)/g,'$1<ul>$2');}
-var XSUG=['Qual pivô gastou mais água em novembro?','Quais bocais estão errados no pivô 03?','Como está a uniformidade dos pivôs?','Quais tarefas de manutenção estão vencidas?','Compare o consumo de Limoeiro do Norte e Jaguaruana em 2025.'];
+var XSUG=['Qual pivô gastou mais água em novembro?','Quais talhões precisam irrigar pela análise de solo?','Como está o pH da água nas casas de bomba?','Algum pivô está com a pressão fora da faixa?','Quais bocais estão errados no pivô 03?','Como está a uniformidade dos pivôs?','Quais tarefas de manutenção estão vencidas?','Compare o consumo de Limoeiro do Norte e Jaguaruana em 2025.'];
 function vXia(){var X=xiaSt(),it=xiaItens(),n={crit:0,warn:0,mut:0};it.forEach(function(x){n[x.st]=(n[x.st]||0)+1;});var ia=!!SAMPLE;
  var h='<div class="xgrid"><div class="card"><div class="xhd"><h3>Painel de recomendações<small>Limoeiro do Norte e Jaguaruana · '+fd(today())+'</small></h3><div class="xcnt"><span class="pill '+(n.crit?'crit':'mut')+' np">'+n.crit+' urgente'+(n.crit===1?'':'s')+'</span><span class="pill '+(n.warn?'warn':'mut')+' np">'+n.warn+' atenção</span><span class="pill mut np">'+n.mut+' informativo'+(n.mut===1?'':'s')+'</span></div></div>';
  h+=it.length?'<div class="xlist">'+it.map(function(x){return '<div class="xit"><span class="nic '+x.st+'">'+ic(x.ic,'')+'</span><div class="ntx"><b>'+esc(x.t)+'</b><small>'+esc(x.x)+'</small></div><div class="xbt">'+x.btn+'</div></div>';}).join('')+'</div>':'<p class="note">Nada pedindo atenção hoje.</p>';
  h+='<div class="xana">'+(X.ana&&X.ana.text?'<div class="xia-txt" id="xiaAna">'+xiaTxt(X.ana.text)+'</div><p class="crumb">Análise gerada pela IA em '+esc(X.ana.em||'')+' · confira os números antes de agir.</p>':X.ana&&X.ana.loading?'<div class="xia-txt" id="xiaAna"><p class="crumb">Pensando…</p></div>':'')+(X.ana&&X.ana.err?'<p class="note warn">'+esc(X.ana.err)+'</p>':'')+
   '<button class="b1" data-act="xiaAna"'+(ia&&!(X.ana&&X.ana.loading)?'':' disabled')+'>'+ic('ia','')+(X.ana&&X.ana.text?' Gerar de novo':' Gerar análise da IA')+'</button>'+(ia?'':'<p class="crumb" style="margin-top:6px">A análise e o assistente funcionam no app publicado no Claude.</p>')+'</div></div>';
- h+='<div class="card xchat"><h3>Assistente<small>pergunte sobre os dados do app</small></h3><div class="xmsgs" id="xiaMsgs">'+(X.msgs.length?X.msgs.map(function(m){return '<div class="xm '+(m.role==='user'?'xu':'xa')+'">'+(m.role==='user'?esc(m.content):xiaTxt(m.content))+'</div>';}).join(''):'<div class="xvazio">'+ic('ia','')+'<p>Pergunte em português sobre consumo, pivôs, uniformidade, bocais, checklist ou manutenção, das duas fazendas.</p></div>')+(X.busy?'<div class="xm xa" id="xiaStream">'+(X.stream?xiaTxt(X.stream):'<p class="crumb">Consultando os dados…</p>')+'</div>':'')+'</div>';
+ h+='<div class="card xchat"><h3>Assistente<small>pergunte sobre os dados do app</small></h3><div class="xmsgs" id="xiaMsgs">'+(X.msgs.length?X.msgs.map(function(m){return '<div class="xm '+(m.role==='user'?'xu':'xa')+'">'+(m.role==='user'?esc(m.content):xiaTxt(m.content))+'</div>';}).join(''):'<div class="xvazio">'+ic('ia','')+'<p>Pergunte em português sobre consumo, pivôs, uniformidade, bocais, checklist, manutenção, pressão, umidade do solo ou pH e CE da água, das duas fazendas.</p></div>')+(X.busy?'<div class="xm xa" id="xiaStream">'+(X.stream?xiaTxt(X.stream):'<p class="crumb">Consultando os dados…</p>')+'</div>':'')+'</div>';
  if(!X.msgs.length)h+='<div class="xsug">'+XSUG.map(function(q){return '<button type="button" class="chip" data-act="xiaSug" data-q="'+esc(q)+'"'+(ia?'':' disabled')+'>'+esc(q)+'</button>';}).join('')+'</div>';
  h+='<form class="xform" id="xiaForm"><textarea id="xiaQ" rows="2" placeholder="'+(ia?'Ex.: qual pivô gastou mais água em novembro?':'Disponível no app publicado no Claude')+'"'+(ia&&!X.busy?'':' disabled')+'>'+esc(X.q||'')+'</textarea><button class="b1" type="submit"'+(ia&&!X.busy?'':' disabled')+'>Enviar</button></form>'+(X.msgs.length&&!X.busy?'<button class="lk" data-act="xiaLimpar">Nova conversa</button>':'')+'</div></div>';
  return h;}
@@ -703,8 +1331,11 @@ function xiaTools(){var piv={type:'object',properties:{pivo:{type:'string',descr
  {name:'bocais',description:'Conferências de bocais de um pivô ou de todos, com a lista de saídas a trocar da última conferência.',inputSchema:piv,execute:xiaBocais},
  {name:'checklist',description:'Última inspeção (checklist) e pendências abertas de um pivô ou de todos.',inputSchema:piv,execute:xiaCk},
  {name:'manutencao',description:'Horímetro e tarefas da cartilha de manutenção vencidas e próximas de um pivô ou de todos.',inputSchema:piv,execute:xiaMan},
+ {name:'umidade_solo',description:'Última análise de umidade do solo (método da estufa) de cada talhão: umidade de 0 a 60 cm, CC, PMP, água disponível, déficit p/ CC, margem p/ trigger, consumo, autonomia e recomendação.',inputSchema:{type:'object',properties:{talhao:{type:'string',description:'ex.: RU36; vazio = todos com análise'}}},execute:xiaSolo},
+ {name:'agua_irrigacao',description:'Qualidade da água de irrigação: leituras semanais de pH e condutividade elétrica (CE, em mS/cm = dS/m) por casa de bomba (CBR01, CBR02, CBR03, CBR05, CBR11 e CBR12, em Limoeiro do Norte), com as faixas da FAO, a última coleta, o resumo do período e as médias por mês. Datas AAAA-MM-DD.',inputSchema:{type:'object',properties:{casa:{type:'string',description:'ex.: CBR03; vazio = todas'},de:{type:'string'},ate:{type:'string'}}},execute:xiaAgua},
+ {name:'pressao',description:'Pressão de funcionamento dos pivôs lida nos relatórios Irrigação diária do FieldNet: pressão em operação dos últimos 7 dias, pressão de projeto da carta Senninger, diferença, faixa do mês, variação, horas e os dias (horas, área irrigada, pressão mediana, p10 e p90).',inputSchema:piv,execute:xiaPressao},
  {name:'alertas',description:'Itens do painel de recomendações de hoje.',inputSchema:{type:'object',properties:{}},execute:function(){return xiaItens().map(function(x){return {nivel:x.st==='crit'?'urgente':x.st==='warn'?'atenção':'informativo',titulo:x.t,detalhe:x.x};});}}];}
-var XINSTR='Você é a X-IA do IrrigaManager, app de gestão de irrigação de duas fazendas no Ceará: Limoeiro do Norte (pivôs centrais 01 a 06, 09 e 10, áreas RU e JD) e Jaguaruana (pivô 07 e projetos de gotejo por casa de bomba). Hoje é '+'%HOJE%'+'. Responda em português do Brasil, curto e direto, para um gestor de irrigação. Use as ferramentas para buscar os números; nunca invente dados. Se a ferramenta não trouxer o dado, diga que o app não tem essa informação. Números no padrão brasileiro (1.234,5 m³). Use listas curtas com "- " quando ajudar e **negrito** só no essencial.';
+var XINSTR='Você é a X-IA do IrrigaManager, app de gestão de irrigação de duas fazendas no Ceará: Limoeiro do Norte (pivôs centrais 01 a 06, 09 e 10, áreas RU e JD) e Jaguaruana (pivô 07 e projetos de gotejo por casa de bomba). O app também acompanha a pressão de funcionamento dos pivôs (FieldNet), a umidade do solo por talhão e o pH e a CE da água de irrigação nas casas de bomba. Hoje é '+'%HOJE%'+'. Responda em português do Brasil, curto e direto, para um gestor de irrigação. Use as ferramentas para buscar os números; nunca invente dados. Se a ferramenta não trouxer o dado, diga que o app não tem essa informação. Números no padrão brasileiro (1.234,5 m³). Use listas curtas com "- " quando ajudar e **negrito** só no essencial.';
 function xiaErro(e){var c=e&&e.code;return c==='not_granted'?'O uso da IA não foi autorizado neste app. Você pode autorizar em Permissões, no menu do artefato.':c==='rate_limited'?'Muitos pedidos à IA agora. Tente de novo em alguns minutos.':'A IA não respondeu ('+(c||'erro')+'). Tente de novo.';}
 function xiaAnalise(){var X=xiaSt();if(!SAMPLE||(X.ana&&X.ana.loading))return;X.ana={loading:true};schedule();
  var it=xiaItens().map(function(x){return '- ['+(x.st==='crit'?'urgente':x.st==='warn'?'atenção':'info')+'] '+x.t+' — '+x.x;}).join('\n'),m=today().slice(0,7),mp=addMeses(m+'-01',-1).slice(0,7),cm=xiaConsumo({de:mp+'-01',ate:today(),agrupar:'fazenda'});
@@ -715,14 +1346,14 @@ function xiaPergunta(q){var X=xiaSt();q=String(q||'').trim();if(!q||!SAMPLE||X.b
  SAMPLE(msgs,{tools:xiaTools(),cache:false,modelTier:'default',onText:function(o){X.stream=o.text;var el=document.getElementById('xiaStream');if(el)el.innerHTML=xiaTxt(o.text);var b=document.getElementById('xiaMsgs');if(b)b.scrollTop=b.scrollHeight;}}).then(function(r){X.msgs.push({role:'assistant',content:r.text||'(sem resposta)'});X.busy=false;X.stream='';schedule();setTimeout(function(){var b=document.getElementById('xiaMsgs');if(b)b.scrollTop=b.scrollHeight;},60);},function(e){X.msgs.push({role:'assistant',content:(e&&e.text?e.text+'\n\n':'')+xiaErro(e)});X.busy=false;X.stream='';schedule();});}
 
 // ---------- Relatórios (central) ----------
-var RLS=[['res','Resumo do mês'],['irr','Irrigação'],['unif','Uniformidade'],['boc','Bocais'],['ck','Checklist'],['man','Horímetros e manutenção']];
+var RLS=[['res','Resumo do mês'],['irr','Irrigação'],['unif','Uniformidade'],['solo','Umidade do solo'],['agua','Água de irrigação'],['pres','Pressão dos pivôs'],['boc','Bocais'],['ck','Checklist'],['man','Horímetros e manutenção']];
 function rlPids(){var o={};P.forEach(function(q){o[q.id]=1;});return o;}
 function rlAbrir(v,id,txt){return '<button type="button" class="lk" data-go="'+v+'" data-id="'+esc(id)+'">'+(txt||'Abrir')+'</button>';}
 function vRel(){var sub=S.rlS||'res';
  var h='<div class="utabs" role="group" aria-label="Relatório">'+RLS.map(function(x){return '<button type="button" data-rls="'+x[0]+'" aria-pressed="'+(sub===x[0])+'">'+x[1]+'</button>';}).join('')+'</div>';
  if(sub==='irr')return h+'<p class="crumb" style="margin:-4px 0 12px">Os mesmos relatórios de Gestão de irrigação → Relatórios.</p>'+irrRel();
  if(!P.length&&sub!=='res')return h+'<div class="card empty">Nenhum pivô nesta fazenda.</div>';
- return h+(sub==='unif'?rlUnif():sub==='boc'?rlBoc():sub==='ck'?rlCk():sub==='man'?rlMan():rlRes());}
+ return h+(sub==='pres'?rlPres():sub==='agua'?rlAgua():sub==='solo'?rlSolo():sub==='unif'?rlUnif():sub==='boc'?rlBoc():sub==='ck'?rlCk():sub==='man'?rlMan():rlRes());}
 function rlTab(cab,linhas,cls){return '<div class="tw"><table class="t'+(cls?' '+cls:'')+'"><thead><tr>'+cab.map(function(c){return '<th'+(c.charAt(0)==='#'?' class="n">'+c.slice(1):'>'+c)+'</th>';}).join('')+'</tr></thead><tbody>'+linhas.join('')+'</tbody></table></div>';}
 function haDias(iso){if(!iso)return '';var n=dias(iso,today());return n<=0?'hoje':n===1?'há 1 dia':'há '+n+' dias';}
 function rlUnif(){var rows=[],bars=[];
@@ -732,6 +1363,9 @@ function rlUnif(){var rows=[],bars=[];
  var h='<div class="card"><h3>Uniformidade por pivô<small>última avaliação de cada pivô (sem as de teste)</small></h3>'+rlTab(['Pivô','Fazenda','Última avaliação','#CUC','#CUD','#Lâmina média / recomendada','#Avaliações',''],rows)+'</div>';
  if(bars.length)h+='<div class="card"><h3>CUC da última avaliação<small>%</small></h3><div class="hb">'+bars.map(function(b){return '<div class="hbr2"><span class="hbl">'+esc(b[0])+'</span><span class="hbt"><i style="width:'+Math.max(0.5,Math.min(100,b[1]))+'%"></i></span><span class="hbv">'+f1(b[1])+'%</span></div>';}).join('')+'</div></div>';
  return h;}
+function rlSolo(){var rows=[];slTals().forEach(function(t){var r=slTalSit(t.k);if(!r)return;rows.push('<tr><td>'+esc(t.tal)+'</td><td>'+esc(t.sisNome)+'</td><td>'+fd(r.x.data)+' <span class="crumb">'+haDias(r.x.data)+'</span></td><td>'+(r.ok?slStPill(r.st):'—')+'</td><td class="n v-agua">'+(r.ok?pc1(r.th):'—')+'</td><td class="n">'+(r.ok?mm1(r.ad)+' ('+nf(r.adp||0,0)+'%)':'—')+'</td><td class="n">'+(r.ok?mm1(r.def):'—')+'</td><td class="n">'+(r.aut!=null?nf(r.aut,1)+' d':'—')+'</td><td><button type="button" class="lk" data-go="solo" data-slt="'+esc(t.k)+'">Abrir</button></td></tr>');});
+ if(!rows.length)return '<div class="card empty">Nenhuma análise de umidade do solo concluída nesta fazenda.</div>';
+ return '<div class="card"><h3>Umidade do solo por talhão<small>última análise concluída · 0 a 60 cm</small></h3>'+rlTab(['Talhão','Pivô / projeto','Coleta','Situação','#Umidade','#Água disponível','#Déficit p/ CC','#Autonomia',''],rows)+'</div>';}
 function rlBoc(){var rows=[];
  P.forEach(function(q){var d=aspDe(q.id);if(!d)return;var cs=confDe(q.id).filter(cfAtiva),u=cs[0],fin=cs.filter(function(c){return c.status==='finalizada';})[0],ab=0;
   cs.forEach(function(c){ab+=cfResumo(c).ab;});
@@ -792,7 +1426,7 @@ function buildPDFres(){var M=S.rlM||today().slice(0,7),o=rlDados(M),pdf=PDF().pa
  sec('Manutenções registradas');if(!o.mt.length)lin(['Nenhuma manutenção registrada no mês.'],[46]);o.mt.forEach(function(x){var q=pv(x.pivo);lin([q?q.nome:x.pivo,fd(x.data),(x.tarefas||[]).length+' tarefa(s)',x.resp||''],[46,200,300,400]);});
  return pdf.build();}
 
-function vCfg(){return vCfg0()+(unAtual()==='lim'?'':cardJag());}
+function vCfg(){return vCfg0()+prCfgCard()+agCfgCard()+(unAtual()==='lim'?'':cardJag());}
 function vCfg0(){
  var c=CFG;function f(id,l,v,u,h){return '<label class="fl"><span>'+l+(u?' ('+u+')':'')+'</span><input id="'+id+'" inputmode="decimal" value="'+esc(nf(v,v%1?1:0))+'">'+(h?'<small>'+h+'</small>':'')+'</label>';}
  return '<div class="card" style="max-width:720px"><h3>Parâmetros<small>valem para toda a equipe</small></h3><div class="form"><div class="fg">'+
@@ -804,7 +1438,7 @@ function vCfg0(){
 }
 
 // ---------- render ----------
-var VIEWS={xia:['ia','X-IA · Irrigação inteligente','X-IA'],mapa:['map','Mapa'],pivos:['list','Pivôs'],unif:['drop','Uniformidade de irrigação','Uniform.'],irr:['irr','Gestão de irrigação','Gestão'],ck:['ck','Checklist'],asp:['spr','Aspersores','Aspers.'],ct:['wr','Cartilha de manutenção','Cartilha'],rel:['rep','Relatórios'],cfg:['gear','Configurações','Config.']};
+var VIEWS={xia:['ia','X-IA · Irrigação inteligente','X-IA'],mapa:['map','Mapa'],pivos:['list','Pivôs'],unif:['drop','Uniformidade de irrigação','Uniform.'],solo:['solo','Monitoramento','Monitor.'],irr:['irr','Gestão de irrigação','Gestão'],ck:['ck','Checklist'],asp:['spr','Aspersores','Aspers.'],ct:['wr','Cartilha de manutenção','Cartilha'],rel:['rep','Relatórios'],cfg:['gear','Configurações','Config.']};
 // no celular a barra de baixo mostra estes; os outros ficam em "Mais"
 var MFIX=['irr','mapa','pivos','xia','rel'];
 var rq=false;
@@ -821,7 +1455,7 @@ function render(){
  if(S.stale)bn+='<div class="banner warn">Os dados ainda não chegaram do servidor ou podem estar desatualizados.</div>';
  if(S.ro)bn+='<div class="banner warn">Seu acesso a esta página é só de leitura: você vê tudo, mas não salva.</div>';
  if(S.pend.length)bn+='<div class="banner warn"><b>'+S.pend.length+' registro(s) guardado(s) no aparelho</b> aguardando conexão.<button class="b2" data-act="enviarPend">Enviar agora</button></div>';
- var body=(S.view==='xia'?vXia():S.view==='rel'?vRel():S.view==='mapa'?vMapa():S.view==='pivos'?vPivos():S.view==='unif'?vUnif():S.view==='ck'?vCk():S.view==='asp'?vAsp():S.view==='ct'?vCt():S.view==='irr'?vIrr():vCfg());
+ var body=(S.view==='xia'?vXia():S.view==='solo'?vSolo():S.view==='rel'?vRel():S.view==='mapa'?vMapa():S.view==='pivos'?vPivos():S.view==='unif'?vUnif():S.view==='ck'?vCk():S.view==='asp'?vAsp():S.view==='ct'?vCt():S.view==='irr'?vIrr():vCfg());
  $('main').innerHTML=top+bn+body;
  if(S.view==='mapa'){var mb=$('mapbox');if(mb){mb.insertBefore(mapImg(S.area),mb.firstChild);overlay();}}
  if(fid&&$(fid)){var e=$(fid);e.focus();if(sel)try{e.setSelectionRange(sel[0],sel[1]);}catch(x){}}
@@ -851,6 +1485,9 @@ function notifs(){var a=[],p=[],hj=today(),dis=nDis();
  if(S.canEdit){var am=irArqPend(),ms=Object.keys(am).sort();if(ms.length)p.push({k:'arq|'+ms.join(','),ic:'irr',st:'mut',t:'Mês fechado sem arquivar',x:ms.map(function(m){return nomeMes(m)+' ('+am[m]+' apontamentos)';}).join(' · '),go:'nIr',gid:'irra'});}
  var pe=Object.keys(D.pendencias||{}).map(function(id){return D.pendencias[id];}).filter(function(x){return x.status!=='resolvida';}),pa2=pe.filter(function(x){return x.prazo&&x.prazo<hj;}).length;
  if(pe.length)p.push({k:'pck|'+pe.length+'|'+pa2,ic:'ck',st:pa2?'crit':'warn',t:pe.length+' pendência'+(pe.length>1?'s':'')+' de checklist em aberto',x:pa2?pa2+' com prazo vencido':'nenhuma com prazo vencido',go:'nIr',gid:'ck'});
+ var se=slEstufaAtras();if(se.length)p.push({k:'solo|'+se.length,ic:'solo',st:'warn',t:se.length+' análise'+(se.length>1?'s':'')+' de solo na estufa há mais de 24 h',x:'pesar o seco: '+se.map(function(x){return x.tal+' ('+fd(x.data)+')';}).join(' · '),go:'nIr',gid:'solo'});
+ var pdz=prDesatualizados();if(pdz.length)p.push({k:'pres|'+pdz.map(function(z){return z[0].id+z[1].ult;}).join(','),ic:'ga',st:'warn',t:'Relatório de pressão do FieldNet desatualizado',x:pdz.map(function(z){return pnm(z[0])+' (até '+fd(z[1].ult)+')';}).join(' · ')+' · importar a cada '+prCfg().dias+' dias',go:'nIr',gid:'pres'});
+ agAtrasos().forEach(function(z){p.push({k:'agua|'+z.un+'|'+z.data,ic:'agua',st:'warn',t:'Coleta de pH e CE da água atrasada',x:FZN[z.un]+' · última em '+fd(z.data)+', há '+z.d+' dias · rotina a cada '+agCfg().freq+' dias',go:'nIr',gid:'agua'});});
  p.forEach(function(x){x.dis=dis[x.k]===hj;});
  return {and:a,pend:p,n:a.length+p.filter(function(x){return !x.dis;}).length};}
 var TEMAS=[['dark','Escuro','lua','fundo escuro'],['light','Claro','sol','fundo claro'],['auto','Auto','auto','segue o aparelho']];
@@ -871,6 +1508,9 @@ function nIr(g){S.nOpen=false;
  else if(g==='irrc'){S.view='irr';S.irS='apo';var f=irFiltro();f.de=addDias(today(),-30);f.ate=today();f.s='';f.q='';}
  else if(g==='irra'){S.view='irr';S.irS='apo';}
  else if(g==='ck'){S.view='ck';}
+ else if(g==='solo'){S.view='solo';S.moA='solo';S.soS='an';S.soF=null;}
+ else if(g==='pres'){S.view='pivos';setTimeout(function(){var e=$('cardPres');if(e)e.scrollIntoView({block:'start'});},80);}
+ else if(g==='agua'){S.view='solo';S.moA='agua';S.agS='pain';S.agF=null;}
  schedule();window.scrollTo(0,0);}
 
 // ---------- tema ----------
@@ -900,6 +1540,13 @@ document.addEventListener('click',function(e){
  if(t.hasAttribute('data-un')){S.pop=null;S.un=t.getAttribute('data-un');S.irjOpen=null;if(S.irF)S.irF.s='';derive();schedule();return;}
  if(t.hasAttribute('data-irs')){S.irS=t.getAttribute('data-irs');S.cfmDel=null;schedule();return;}
  if(t.hasAttribute('data-irr')){S.irR=t.getAttribute('data-irr');schedule();return;}
+ if(t.hasAttribute('data-sls')){S.soS=t.getAttribute('data-sls');S.soF=null;schedule();return;}
+ if(t.hasAttribute('data-moa')&&!t.hasAttribute('data-go')){S.moA=t.getAttribute('data-moa');S.soF=null;S.agF=null;schedule();return;}
+ if(t.hasAttribute('data-ags')){S.agS=t.getAttribute('data-ags');S.agF=null;schedule();return;}
+ if(t.hasAttribute('data-agp')){S.agP=t.getAttribute('data-agp');schedule();return;}
+ if(t.hasAttribute('data-agl')){var hz=S.agHide=S.agHide||{},cz=t.getAttribute('data-agl');if(hz[cz])delete hz[cz];else hz[cz]=1;schedule();return;}
+ if(t.hasAttribute('data-slt')){S.soT=t.getAttribute('data-slt');schedule();return;}
+ if(t.hasAttribute('data-sll')){S.mapL=t.getAttribute('data-sll');schedule();return;}
  if(t.hasAttribute('data-rls')){S.rlS=t.getAttribute('data-rls');schedule();return;}
  if(t.hasAttribute('data-iry')){S.irY=t.getAttribute('data-iry');if(S.irR==='lam')S.irR='mes';schedule();return;}
  if(t.hasAttribute('data-irp')){var ip=t.getAttribute('data-irp'),F=irFiltro(),hj=today();if(ip==='7'){F.de=addDias(hj,-6);F.ate=hj;}else if(ip==='mes'){F.de=hj.slice(0,8)+'01';F.ate=hj;}else if(ip==='ant'){var pm=addDias(hj.slice(0,8)+'01',-1);F.de=pm.slice(0,8)+'01';F.ate=pm;}else{F.de='2023-01-01';F.ate=hj;}S.irLim=300;schedule();return;}
@@ -916,7 +1563,7 @@ document.addEventListener('click',function(e){
  if(t.hasAttribute('data-ev')){S.uA=t.getAttribute('data-ev');S.cfmDel=null;schedule();return;}
  if(t.tagName==='TR'&&t.hasAttribute('data-go')&&S.view==='unif'){S.uA=t.getAttribute('data-go');S.cfmDel=null;schedule();return;}
  if(t.hasAttribute('data-sel')){S.sel=t.getAttribute('data-sel');schedule();return;}
- if(t.hasAttribute('data-go')&&t.tagName==='BUTTON'){S.mais=false;S.view=t.getAttribute('data-go');if(t.getAttribute('data-id')){S.sel=S.uP=S.cP=S.aP=S.tP=t.getAttribute('data-id');if(S.view==='ct')S.tMode='p';S.uA=null;S.cA=null;S.aspS=null;S.aspIn='';}if(S.view==='mapa'){var q=pv(S.sel);if(q)S.area=q.area||1;}S.cfmDel=null;schedule();window.scrollTo(0,0);return;}
+ if(t.hasAttribute('data-go')&&t.tagName==='BUTTON'){S.mais=false;S.view=t.getAttribute('data-go');if(S.view==='solo'){S.soF=null;S.agF=null;S.moA=t.getAttribute('data-moa')||(t.getAttribute('data-slt')?'solo':S.moA||'solo');if(t.getAttribute('data-slt')){S.soT=t.getAttribute('data-slt');S.soS='res';}}if(t.getAttribute('data-id')){S.sel=S.uP=S.cP=S.aP=S.tP=t.getAttribute('data-id');if(S.view==='ct')S.tMode='p';S.uA=null;S.cA=null;S.aspS=null;S.aspIn='';}if(S.view==='mapa'){var q=pv(S.sel);if(q)S.area=q.area||1;}S.cfmDel=null;schedule();window.scrollTo(0,0);return;}
  if(t.hasAttribute('data-p')&&!S.ed){var pid=t.getAttribute('data-p'),tt=+t.getAttribute('data-t')||0;S.selT=(pid===S.sel&&tt&&S.selT===tt)?0:tt;S.sel=pid;schedule();return;}
  var act=t.getAttribute('data-act');if(!act)return;var id=t.getAttribute('data-id');
  if(act==='horimetro')dlgHorimetro(id||S.sel);
@@ -924,6 +1571,32 @@ document.addEventListener('click',function(e){
  else if(act==='novoPivo')dlgPivo(null);
  else if(act==='editPivo')dlgPivo(id);
  else if(act==='novaAval')abrirWizard(id||S.sel);
+ else if(act==='agNova'){S.agF=agNovo();S.moA='agua';S.view='solo';S.cfmAg=null;schedule();window.scrollTo(0,0);}
+ else if(act==='agEdit'){var ax=D.agua[id];if(ax){var al={};Object.keys(ax.l||{}).forEach(function(c){al[c]={ph:ax.l[c].ph==null?'':ax.l[c].ph,ce:ax.l[c].ce==null?'':ax.l[c].ce};});S.agF={id:id,un:ax.un||'lim',data:ax.data,resp:ax.resp||'',obs:ax.obs||'',l:al,fotos:JSON.parse(JSON.stringify(ax.fotos||{}))};S.moA='agua';S.view='solo';S.cfmAg=null;schedule();window.scrollTo(0,0);}}
+ else if(act==='agSalvar'){if(!S.agSalv)agSalvar();}
+ else if(act==='agFoto'){FOTO={tipo:'ag',casa:t.getAttribute('data-casa')};$('fotoIn').value='';$('fotoIn').click();}
+ else if(act==='agFdel'){var fq=String(t.getAttribute('data-casa')),fi=+t.getAttribute('data-i');if(S.agF&&S.agF.fotos&&S.agF.fotos[fq]){S.agF.fotos[fq].splice(fi,1);if(!S.agF.fotos[fq].length)delete S.agF.fotos[fq];schedule();}}
+ else if(act==='agFver'){agVerFotos(id,t.getAttribute('data-casa'));}
+ else if(act==='agCancela'){S.agF=null;schedule();}
+ else if(act==='agDel'){var ad=S.agF&&S.agF.id;if(!ad||!S.isOwner)return;if(S.cfmAg!==ad){S.cfmAg=ad;schedule();setTimeout(function(){if(S.cfmAg===ad){S.cfmAg=null;schedule();}},5000);return;}S.cfmAg=null;del('agua',ad).then(function(){S.agF=null;toast('Coleta excluída.','ok');schedule();});}
+ else if(act==='agXls'){try{salvarArquivo('pH e CE da agua de irrigacao '+today()+'.xlsx',xlsxAgua());}catch(e){toast('Erro ao gerar o Excel.','crit');}}
+ else if(act==='agImp'){agImportar();}
+ else if(act==='agGo'){S.view='solo';S.moA='agua';S.agS='pain';S.agF=null;schedule();window.scrollTo(0,0);}
+ else if(act==='agCfgSalvar'){agCfgSalvar();}
+ else if(act==='prImp'){if(S.mode==='db'&&!S.canEdit&&S.ro){toast('Seu acesso é só de leitura.','warn');return;}prAbrirArquivo();}
+ else if(act==='prVer'){S.prP=id;schedule();setTimeout(function(){var e=$('cardPresP');if(e)e.scrollIntoView({block:'start',behavior:'smooth'});},80);}
+ else if(act==='prFecha'){S.prP=null;schedule();}
+ else if(act==='prXls'){try{salvarArquivo('Pressao dos pivos '+today()+'.xlsx',xlsxPres());}catch(e){toast('Erro ao gerar o Excel.','crit');}}
+ else if(act==='prGo'){S.view='pivos';S.prP=id||null;schedule();setTimeout(function(){var e=$(id?'cardPresP':'cardPres');if(e)e.scrollIntoView({block:'start'});},100);}
+ else if(act==='prCfgSalvar'){prCfgSalvar();}
+ else if(act==='slNova'){var rr=slRasc();S.soF=rr&&!rr.id?rr:slNovo(S.soT);S.view='solo';S.moA='solo';schedule();window.scrollTo(0,0);}
+ else if(act==='slEdit'||act==='slVer'){var sx=D.solo[id];if(sx){S.soF={id:id,sis:sx.sis,tal:sx.tal,data:sx.data,resp:sx.resp||'',vol:sx.vol||100,obs:sx.obs||'',am:SL_CAM.map(function(c,i){var a=(sx.am||[])[i]||{};return {cam:c[0],prof:c[1],anel:a.anel||'',pa:a.pa==null?'':a.pa,pu:a.pu==null?'':a.pu,ps:a.ps==null?'':a.ps,psat:a.psat==null?'':a.psat,pdr:a.pdr==null?'':a.pdr};})};S.view='solo';schedule();window.scrollTo(0,0);}}
+ else if(act==='slSalvar'){slSalvar();}
+ else if(act==='slCancela'){if(!S.soF.id)slRasc(null);S.soF=null;schedule();}
+ else if(act==='slDel'){var sd=S.soF&&S.soF.id;if(!sd||!S.isOwner)return;if(S.cfmSl!==sd){S.cfmSl=sd;schedule();setTimeout(function(){if(S.cfmSl===sd){S.cfmSl=null;schedule();}},5000);return;}S.cfmSl=null;del('solo',sd).then(function(){S.soF=null;toast('Análise excluída.','ok');schedule();});}
+ else if(act==='slXls'){try{salvarArquivo('Analises de umidade do solo '+today()+'.xlsx',xlsxSolo());}catch(e){toast('Erro ao gerar o Excel.','crit');}}
+ else if(act==='slFisSalvar'){slFisSalvar(id);}
+ else if(act==='slFisPad'){var cfs=JSON.parse(JSON.stringify(slCfg()));if(cfs.tal)delete cfs.tal[id];put('cfg','solo',cfs).then(function(){toast('Talhão voltou ao padrão da fazenda.','ok');});}
  else if(act==='xiaAna'){xiaAnalise();}
  else if(act==='xiaSug'){xiaPergunta(t.getAttribute('data-q'));}
  else if(act==='xiaLimpar'){var X0=xiaSt();X0.msgs=[];X0.q='';schedule();}
@@ -1020,6 +1693,12 @@ document.addEventListener('change',function(e){var t=e.target;
 document.addEventListener('submit',function(e){if(e.target&&e.target.id==='xiaForm'){e.preventDefault();var ta=document.getElementById('xiaQ');xiaPergunta(ta?ta.value:'');}});
 document.addEventListener('keydown',function(e){if(e.target&&e.target.id==='xiaQ'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();xiaPergunta(e.target.value);}});
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='xiaQ'){xiaSt().q=e.target.value;}});
+document.addEventListener('input',function(e){var t=e.target,F=S.agF;if(!t||!F)return;var g=t.getAttribute&&t.getAttribute('data-ag');if(g){var q=g.split(':');F.l[q[0]]=F.l[q[0]]||{};F.l[q[0]][q[1]]=t.value;var i=agCasas(F.un).indexOf(q[0]),el=document.getElementById('agS'+i);if(el)el.innerHTML=agFormSt(q[0]);return;}if(t.id==='agData')F.data=t.value;else if(t.id==='agResp')F.resp=t.value;else if(t.id==='agObs')F.obs=t.value;});
+document.addEventListener('change',function(e){var t=e.target,V=S.prPrev;if(!t||!V||!t.getAttribute)return;var ip=t.getAttribute('data-prp'),ie=t.getAttribute('data-pre');if(ip!=null){var R=V.itens[+ip];R.pid=t.value||null;R.C=fnCalcula(R);prPrevRender();}else if(ie!=null){var R2=V.itens[+ie];R2.esc=+t.value||null;R2.C=fnCalcula(R2);prPrevRender();}});
+document.addEventListener('pointermove',agHover);document.addEventListener('pointerdown',agHover);
+document.addEventListener('input',function(e){var t=e.target,F=S.soF;if(!t||!F)return;var ds=t.getAttribute&&t.getAttribute('data-sl');if(ds){var q=ds.split(':');F.am[+q[0]][q[1]]=t.value;slAtualiza();return;}
+ var m={slData:'data',slResp:'resp',slVol:'vol',slObs:'obs'};if(m[t.id]){F[m[t.id]]=t.value;if(t.id==='slVol')slAtualiza();else slRasc(F);}});
+document.addEventListener('change',function(e){var t=e.target;if(!t)return;if(t.id==='slSis'&&S.soF){S.soF.sis=t.value;var tl=slTals().filter(function(x){return x.sis===t.value;});S.soF.tal=tl[0]?tl[0].tal:'';slRasc(S.soF);schedule();}else if(t.id==='slTal'&&S.soF){S.soF.tal=t.value;slRasc(S.soF);}else if(t.id==='slPsel'){S.soP=t.value;schedule();}else if(t.closest&&t.closest('[data-slf]')&&t.getAttribute('data-k')==='modo'){var w=t.closest('[data-slf]');S.slModo=S.slModo||{};S.slModo[w.getAttribute('data-slf')]=t.value;slFisColeta(w.getAttribute('data-slf'),true);}});
 document.addEventListener('input',function(e){var t=e.target;if(t&&(t.id==='irjHi'||t.id==='irjHf'||t.id==='irjObs'||t.id==='irjR')){var sj=irjEstado();sj[{irjHi:'hi',irjHf:'hf',irjObs:'obs',irjR:'resp'}[t.id]]=t.value;irjSalvaRasc();if(t.id==='irjHi'||t.id==='irjHf')irjAtualiza();return;}var jl=t&&t.getAttribute&&t.getAttribute('data-jl');if(jl){var qj=jl.split('|'),sj4=irjEstado();sj4.li.forEach(function(l){if(l.k===qj[0])l[qj[1]]=t.value;});irjSalvaRasc();irjAtualiza();return;}var irk=t.getAttribute&&t.getAttribute('data-ir');if(irk&&t.tagName==='INPUT'&&t.type!=='date'){var q6=irk.split('|'),r6=irlEstado().rows.filter(function(r){return r.k===q6[0];})[0];if(r6){r6[q6[1]]=t.value;irlSalvaRasc();irlAtualiza();}return;}if(t.id==='irZap'){irlEstado().txt=t.value;irlSalvaRasc();return;}if(t.id==='irResp'){irlEstado().resp=t.value;irlSalvaRasc();return;}if(t.id==='irQ'){irFiltro().q=t.value.trim();clearTimeout(S.irQt);S.irQt=setTimeout(function(){schedule();setTimeout(function(){var e2=$('irQ');if(e2){e2.focus();e2.setSelectionRange(e2.value.length,e2.value.length);}},30);},350);return;}var te=t.getAttribute&&t.getAttribute('data-te');if(te&&t.type!=='checkbox'){var q5=te.split('|');S.ctEdit[+q5[0]][q5[1]]=t.value;var sv5=document.querySelector('[data-act="ctSave"]');if(sv5&&!S.ro)sv5.disabled=false;return;}if(t.id==='aspQ'){S.aspIn=String(t.value).replace(/\D/g,'');aspResolve();schedule();return;}var ce=t.getAttribute&&t.getAttribute('data-ce');if(ce&&t.type!=='checkbox'){var q=ce.split('|');S.ckEdit[+q[0]][q[1]]=t.value;var sv=document.querySelector('[data-act="ckSave"]');if(sv&&!S.ro)sv.disabled=false;return;}if(t.id==='eR'){var p=pv(S.sel);if(!p)return;D.pivos[p.id]=Object.assign({},D.pivos[p.id],{r:+t.value});derive();overlay();}});
 var drag=null;
 document.addEventListener('pointerdown',function(e){if(!S.ed)return;var el=e.target.closest&&e.target.closest('#ovl [data-p]');if(!el)return;e.preventDefault();S.sel=el.getAttribute('data-p');S.selT=0;drag=S.sel;schedule();});
@@ -1175,10 +1854,10 @@ function wclick(e){
  if(a==='limpar'){W.sig=[];saveDraft();sigInit();return;}
  if(a==='fim')finalizar();
 }
-$('fotoIn').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;var alvo=FOTO;FOTO={tipo:'aval'};if(alvo.tipo==='mt'){if(!MTF)return;}else if(alvo.tipo==='ck'){if(!K)return;}else if(!W)return;var k=W?W.k:0,gp=alvo.tipo==='ck'?K.gps:alvo.tipo==='mt'?null:W.gps,rot=alvo.tipo==='mt'?(pv(MTF.pivo)||{nome:''}).nome+' · manutenção':alvo.tipo==='ck'?(pv(K.pivo)||{nome:''}).nome+' · '+alvo.item:'C'+k;
+$('fotoIn').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;var alvo=FOTO;FOTO={tipo:'aval'};if(alvo.tipo==='mt'){if(!MTF)return;}else if(alvo.tipo==='ck'){if(!K)return;}else if(alvo.tipo==='ag'){if(!S.agF)return;}else if(!W)return;var k=W?W.k:0,gp=alvo.tipo==='ck'?K.gps:(alvo.tipo==='mt'||alvo.tipo==='ag')?null:W.gps,rot=alvo.tipo==='ag'?(alvo.casa==='_g'?'Coleta de pH e CE':alvo.casa+' · pH e CE'):alvo.tipo==='mt'?(pv(MTF.pivo)||{nome:''}).nome+' · manutenção':alvo.tipo==='ck'?(pv(K.pivo)||{nome:''}).nome+' · '+alvo.item:'C'+k;
  var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var mx=960,s=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);var x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);
   var hm=nowHM(),tx=fd(today())+' '+hm+' · '+rot+(gp?' · '+gp.lat.toFixed(5)+', '+gp.lon.toFixed(5):''),fs=Math.max(14,Math.round(c.width/34));x.fillStyle='rgba(0,0,0,.6)';x.fillRect(0,c.height-fs*1.8,c.width,fs*1.8);x.fillStyle='#fff';x.font='600 '+fs+'px sans-serif';x.fillText(tx,fs*.6,c.height-fs*.6);
-  var qy=.7,u=c.toDataURL('image/jpeg',qy);while(u.length>230000&&qy>.3){qy-=.1;u=c.toDataURL('image/jpeg',qy);}if(u.length>230000){var c2=document.createElement('canvas');c2.width=Math.round(c.width*.6);c2.height=Math.round(c.height*.6);c2.getContext('2d').drawImage(c,0,0,c2.width,c2.height);u=c2.toDataURL('image/jpeg',.6);}if(alvo.tipo==='mt'){if(MTF){MTF.fotos=MTF.fotos.concat([u]).slice(0,3);mrender(true);}return;}if(alvo.tipo==='ck'){var it=kit(alvo.item);if(it){it.fotos=(it.fotos||[]).concat([u]).slice(0,3);saveKDraft();krender(true);}return;}W.col[k-1]=Object.assign({},W.col[k-1]||{},{foto:u,fh:hm});saveDraft();if(W.step===3&&W.k===k)wrender();};im.onerror=function(){toast('Não foi possível abrir a foto.','crit');};im.src=rd.result;};rd.readAsDataURL(f);});
+  var qy=.7,u=c.toDataURL('image/jpeg',qy);while(u.length>230000&&qy>.3){qy-=.1;u=c.toDataURL('image/jpeg',qy);}if(u.length>230000){var c2=document.createElement('canvas');c2.width=Math.round(c.width*.6);c2.height=Math.round(c.height*.6);c2.getContext('2d').drawImage(c,0,0,c2.width,c2.height);u=c2.toDataURL('image/jpeg',.6);}if(alvo.tipo==='ag'){var AF=S.agF;if(AF){AF.fotos=AF.fotos||{};AF.fotos[alvo.casa]=(AF.fotos[alvo.casa]||[]).concat([u]).slice(0,3);schedule();}return;}if(alvo.tipo==='mt'){if(MTF){MTF.fotos=MTF.fotos.concat([u]).slice(0,3);mrender(true);}return;}if(alvo.tipo==='ck'){var it=kit(alvo.item);if(it){it.fotos=(it.fotos||[]).concat([u]).slice(0,3);saveKDraft();krender(true);}return;}W.col[k-1]=Object.assign({},W.col[k-1]||{},{foto:u,fh:hm});saveDraft();if(W.step===3&&W.k===k)wrender();};im.onerror=function(){toast('Não foi possível abrir a foto.','crit');};im.src=rd.result;};rd.readAsDataURL(f);});
 function tryGPS(){return new Promise(function(res){if(!navigator.geolocation)return res(null);var done=false,t=setTimeout(function(){if(!done){done=true;res(null);}},8000);
  try{navigator.geolocation.getCurrentPosition(function(p){if(done)return;done=true;clearTimeout(t);res({lat:p.coords.latitude,lon:p.coords.longitude,acc:Math.round(p.coords.accuracy)});},function(){if(done)return;done=true;clearTimeout(t);res(null);},{enableHighAccuracy:true,timeout:7500,maximumAge:60000});}catch(e){done=true;clearTimeout(t);res(null);}});}
 // assinatura
@@ -3560,7 +4239,7 @@ function nomeArq(a,ext){var p=pv(a.pivo);return 'Uniformidade '+(p?p.nome:'pivo'
 function exportPDF(id){var a=D.avaliacoes[id];if(!a)return;var o=Object.assign({id:id},a);try{salvarArquivo(nomeArq(o,'pdf'),new Blob([buildPDF(o)],{type:'application/pdf'}));}catch(e){toast('Erro ao gerar o PDF.','crit');}}
 function exportXLSX(id){var a=D.avaliacoes[id];if(!a)return;var o=Object.assign({id:id},a);try{salvarArquivo(nomeArq(o,'xlsx'),xlsxAval(o));}catch(e){toast('Erro ao gerar o Excel.','crit');}}
 
-window.__im={sisLanc:function(){return sisLanc();},kvSet:kvSet,kvGet:kvGet,refreshDraftBanner:refreshDraftBanner,notifs:notifs,anot:anot,aspDe:aspDe,saidaDe:saidaDe,mm64:mm64,ckRes:ckRes,buildPDFck:buildPDFck,xlsxCk:xlsxCk,CK0:CK0,calc:calc,buildPDF:buildPDF,xlsxAval:xlsxAval,D:D,S:S,derive:derive,parseZap:parseZap,irrCons:irrCons,irrDia:irrDia,irrItens:irrItens,agrega:agrega,isoSem:isoSem,sisCb:sisCb,areaTal:areaTal,stPivo:stPivo,stTarefa:stTarefa,CTM:CTM,CT0:CT0,horAtual:horAtual,addMeses:addMeses,buildPDFct:buildPDFct,xlsxCt:xlsxCt,put:put};
+window.__im={fnLerPdf:fnLerPdf,fnImportar:fnImportar,fnCalcula:fnCalcula,prSit:prSit,xiaPressao:xiaPressao,xiaPresItens:xiaPresItens,prImportarArquivos:prImportarArquivos,xiaAgua:xiaAgua,agColetas:agColetas,agCfg:agCfg,agMed:agMed,xiaAguaItens:xiaAguaItens,sisLanc:function(){return sisLanc();},slCalc:slCalc,slSaxton:slSaxton,slTalSit:slTalSit,slPerfil:slPerfil,xiaSolo:xiaSolo,kvSet:kvSet,kvGet:kvGet,refreshDraftBanner:refreshDraftBanner,notifs:notifs,anot:anot,aspDe:aspDe,saidaDe:saidaDe,mm64:mm64,ckRes:ckRes,buildPDFck:buildPDFck,xlsxCk:xlsxCk,CK0:CK0,calc:calc,buildPDF:buildPDF,xlsxAval:xlsxAval,D:D,S:S,derive:derive,parseZap:parseZap,irrCons:irrCons,irrDia:irrDia,irrItens:irrItens,agrega:agrega,isoSem:isoSem,sisCb:sisCb,areaTal:areaTal,stPivo:stPivo,stTarefa:stTarefa,CTM:CTM,CT0:CT0,horAtual:horAtual,addMeses:addMeses,buildPDFct:buildPDFct,xlsxCt:xlsxCt,put:put};
 boot();refreshDraftBanner();schedule();
 })();
 </script>

@@ -37,7 +37,7 @@ function dia(n) { const d = new Date(Date.now() + n * 864e5); return d.getFullYe
   confere('clicar fora fecha o menu do tema', !(await pg.$('.pmen')));
 
   const menu = await pg.$$eval('.rail>button:not(.mais)', x => x.map(b => [b.getAttribute('data-go'), b.querySelector('.lg') && getComputedStyle(b.querySelector('.lg')).display !== 'none' ? b.querySelector('.lg').textContent : '']));
-  confere('menu lateral com o nome por extenso ao lado do ícone e Configurações no fim', menu.map(m => m[1]).join(',') === 'X-IA · Irrigação inteligente,Mapa,Pivôs,Uniformidade de irrigação,Gestão de irrigação,Checklist,Aspersores,Cartilha de manutenção,Relatórios,Configurações' && menu[menu.length - 1][0] === 'cfg', menu.map(m => m[1]).join(','));
+  confere('menu lateral com o nome por extenso ao lado do ícone e Configurações no fim', menu.map(m => m[1]).join(',') === 'X-IA · Irrigação inteligente,Mapa,Pivôs,Uniformidade de irrigação,Monitoramento,Gestão de irrigação,Checklist,Aspersores,Cartilha de manutenção,Relatórios,Configurações' && menu[menu.length - 1][0] === 'cfg', menu.map(m => m[1]).join(','));
   const ativo = await pg.$eval('.rail button.on', b => [getComputedStyle(b).backgroundColor, getComputedStyle(document.documentElement).getPropertyValue('--ac').trim()]);
   confere('aba ativa num bloco preenchido com a cor de destaque', ativo[0] === 'rgb(245, 165, 36)', ativo.join(' '));
   const lin = await pg.$$eval('.k5 .bn', x => x.every(e => e.getBoundingClientRect().height < 48));

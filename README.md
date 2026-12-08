@@ -2,7 +2,7 @@
 
 App para gestão de pivôs centrais: mapa das áreas com a situação da manutenção, controle de horímetro, irrigação aplicada (consumo de água), cartilha de manutenção preventiva, checklist de inspeção diária e avaliação de uniformidade de irrigação (CUC e CUD), feitos no celular, no campo.
 
-**Versão 0.9.1 · X-IA · Irrigação inteligente** (0.1.0 aprovada em 23/11/2026; 0.2.0 com ajustes em 24/11/2026; 0.3.0 em 25/11/2026; 0.3.1 a 0.5.1 em 26/11/2026; 0.5.2 em 27/11/2026; 0.6.0 em 30/11/2026; 0.6.1 em 01/12/2026; 0.6.2 em 01/12/2026; 0.7.0 em 01/12/2026; 0.7.2 em 01/12/2026; 0.7.3 substituída; 0.7.4 e 0.7.5 em 01/12/2026; 0.7.6 em 01/12/2026; 0.7.7 em 01/12/2026; 0.8.0 em 07/12/2026, exceto o item 111; 0.8.1 em 07/12/2026; 0.8.2 entregue; 0.8.3 entregue; 0.8.4 entregue; 0.8.5 entregue; 0.9.0 em 07/12/2026; 0.9.1 em 07/12/2026).
+**Versão 0.12.0 · Pressão de funcionamento dos pivôs (FieldNet)** (0.1.0 aprovada em 23/11/2026; 0.2.0 com ajustes em 24/11/2026; 0.3.0 em 25/11/2026; 0.3.1 a 0.5.1 em 26/11/2026; 0.5.2 em 27/11/2026; 0.6.0 em 30/11/2026; 0.6.1 em 01/12/2026; 0.6.2 em 01/12/2026; 0.7.0 em 01/12/2026; 0.7.2 em 01/12/2026; 0.7.3 substituída; 0.7.4 e 0.7.5 em 01/12/2026; 0.7.6 em 01/12/2026; 0.7.7 em 01/12/2026; 0.8.0 em 07/12/2026, exceto o item 111; 0.8.1 em 07/12/2026; 0.8.2 entregue; 0.8.3 entregue; 0.8.4 entregue; 0.8.5 entregue; 0.9.0 em 07/12/2026; 0.9.1 em 07/12/2026; 0.10.0 entregue; 0.11.0 em 08/12/2026; 0.11.1 em 08/12/2026; 0.12.0 aguardando aprovação).
 
 ## O que o app faz
 
@@ -43,6 +43,11 @@ dados/irrigacao-historico-jaguaruana.json  histórico de volume de Jaguaruana (2
   - ocorrências e peças substituídas com custo e total por pivô;
   - PDF para imprimir e Excel com plano, situação, registros e ocorrências; tarefas editáveis em Configurações.
 - **Aba Uniformidade**: CUC, CUD, lâmina média comparada à recomendada, coeficiente de variação, coletores fora da faixa, gráfico da lâmina por distância, histórico, tabela de avaliações e leitura do resultado.
+- **Pressão de funcionamento** (aba Pivôs): importa o relatório "Irrigação diária" do FieldNet (PDF) e mostra, por pivô, a pressão em operação × pressão de projeto da carta Senninger (±10%), as horas de funcionamento, a área irrigada e a vazão média, com o gráfico diário e os avisos na X-IA e no sininho.
+- **Monitoramento**:
+  - **Umidade do solo**: análise pelo método da estufa e perfil hídrico por talhão.
+  - **Água de irrigação (pH e CE)**: coletas semanais por casa de bomba, com fotos, e painel com cartões e gráficos com as faixas da FAO.
+  - Avisos no sininho e na X-IA, Relatórios e Excel no formato da planilha.
 - **Exportação** em PDF e Excel da avaliação de uniformidade, da inspeção e da cartilha, geradas dentro do próprio app.
 - **Modo escuro, claro e automático**. No celular, o menu vai para baixo da tela.
 
@@ -110,6 +115,10 @@ docs/aprovacao-v0.8.4.html página de aprovação da fazenda no menu e das abas 
 docs/aprovacao-v0.8.5.html página de aprovação dos nomes das fazendas
 docs/aprovacao-v0.9.0.html página de aprovação do menu novo e da central de Relatórios
 docs/aprovacao-v0.9.1.html página de aprovação da X-IA
+docs/aprovacao-v0.10.0.html página de aprovação da Análise de umidade do solo
+docs/aprovacao-v0.11.0.html página de aprovação do Monitoramento (pH e CE da água)
+docs/aprovacao-v0.11.1.html página de aprovação das fotos na coleta de pH e CE
+docs/aprovacao-v0.12.0.html página de aprovação da pressão dos pivôs (FieldNet)
 docs/aprovacao-v0.7.4.html página de aprovação da paleta Esmeralda
 docs/padrao-pagina-aprovacao.md  padrão das páginas de aprovação
 tools/build.py             gera index.html (ou dist/ para publicar no Claude)
@@ -125,6 +134,9 @@ tools/testes/t_jaguaruana.js teste da unidade Jaguaruana (lançamento conjugado,
 tools/testes/t_fazendas.js teste da fazenda como filtro de todas as abas e do pivô 07
 tools/testes/t_relatorios.js teste do menu novo, da central de Relatórios e do Resumo do mês
 tools/testes/t_xia.js teste da X-IA (painel, análise e assistente com uma IA simulada)
+tools/testes/t_solo.js teste da Análise de umidade do solo (contas, perfil hídrico, perfil físico, mapa, sino, Excel)
+tools/testes/t_pressao.js teste da pressão dos pivôs (importação do PDF do FieldNet, situação × carta, gráfico, avisos, Excel); PDFs de exemplo em tools/testes/dados
+tools/testes/t_agua.js teste da água de irrigação (histórico, médias, painel, gráficos, coleta, sino, X-IA, Relatórios, Configurações, Excel)
 tools/testes/t_irrigacao.js teste da irrigação aplicada (histórico contra a TDin, WhatsApp, relatórios)
 ```
 
