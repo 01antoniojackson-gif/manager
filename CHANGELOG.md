@@ -1,5 +1,27 @@
 # Histórico de versões
 
+## 0.18.1 · 10/12/2026 · Faturas de energia faltando (aprovada em 10/12/2026, itens 160 e 161)
+
+Plano aprovado em 10/12 ("está faltando algumas faturas… CBR05 falta bastante, em janeiro também faltam umas 3").
+
+- Painel: quadro "Faturas do ano", grade casa × mês com ✓ importada, "falta" (com o kWh que a Enel registrou no mês, pelo histórico de 13 meses) e "—" sem consumo; conta do 1º mês conhecido da UC até o mês esperado.
+- Atenção e sininho: "CBR05: faltam 7 faturas de 2026" por casa; UC sem nenhum dado há mais de 3 meses vira aviso à parte ("nenhuma fatura desde …", ex.: UC 56302615).
+- Casa de bomba × mês: "falta" no lugar do valor em R$, R$/kWh, Encargos e Potencial e "incompleto · faltam N" no total do ano; página da casa com a lista dos meses faltando.
+- Excel de energia com a aba "Faturas faltando".
+- t_energia_casas.js com 60 verificações.
+
+## 0.18.0 · 10/12/2026 · Análise física do solo (textura por camada)
+
+Plano aprovado em 10/12: importar a análise física (granulometria) dos talhões para determinar a classe textural.
+
+- Perfil físico do solo: botão "Importar análise física" (PDF com texto, .xlsx e .csv; vários arquivos e talhões de uma vez) e "Baixar modelo (Excel)" com os talhões e camadas para preencher.
+- Leitura pelo cabeçalho da tabela: areia (total ou grossa + fina), silte, argila (ignora argila dispersa em água), MO ou carbono orgânico (MO = C × 1,724), densidade de partículas; g/kg ou %; talhão e profundidade reconhecidos no texto, com prévia para escolher o que faltar.
+- Classe textural pelo triângulo da SBCS e grupamento textural do SiBCS (arenosa, média, argilosa, muito argilosa, siltosa).
+- Textura por camada: CC, PMP e SAT da camada pela areia, argila e MO do laudo (Saxton & Rawls 2006), CC a 10 kPa nas texturas arenosa e média (argila < 35%) e a 33 kPa nas argilosas; SAT com a densidade de partículas do laudo. Medidos nas análises de umidade continuam com prioridade.
+- Quadro "Análise física · textura por talhão", coluna Textura no perfil do talhão, apagar laudo do talhão, aba "Textura por talhão" no Excel do solo e textura na X-IA.
+- PDF com fluxo ASCII85 passa a ser lido. Corrigido o plural "talhãoões" nos avisos do solo.
+- Teste novo t_solo_textura.js (26 verificações) com laudos de exemplo em tools/testes/dados/solo.
+
 ## 0.17.2 · 10/12/2026 · Fatura lançada na casa de bomba pela UC (aprovada em 10/12/2026, item 156)
 
 Feita a partir do print de 10/12 ("não veio a casa de bomba escrita"): as faturas importadas numa cópia sem cadastro apareciam pela UC.

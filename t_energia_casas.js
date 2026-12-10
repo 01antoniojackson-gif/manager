@@ -168,6 +168,29 @@ async function carrega(pg) { await pg.evaluate(d => { const E = window.__im.D.en
   confere('celular: ranking abre', (await cel.$$eval('.enrk > li', l => l.length)) >= 6);
   await foto(cel, 'ec_cel', { fullPage: true });
 
+  // v0.18.1: faturas faltando no ano (até outubro, como na conferência de 10/12)
+  const FA = await pg.evaluate(() => { const o = {}; window.__im.enFaltaGrupos('2026', undefined, '2026-10').forEach(x => { o[x.g] = x.f.map(z => z.ref.slice(5)).join(','); }); return o; });
+  confere('faltando até out/2026: CBR05 jan,fev,mar,mai,jul,ago,out; CBR09 jan,set; CBR01, CBR13 e SEDE jan; CBR12 set; CBR03 e CBR11 completas',
+    FA.CBR05 === '01,02,03,05,07,08,10' && FA.CBR09 === '01,09' && FA.CBR01 === '01' && FA.CBR13 === '01' && FA.SEDE === '01' && FA.CBR12 === '09' && FA.CBR03 === '' && FA.CBR11 === '', JSON.stringify(FA));
+  const k5 = await pg.evaluate(() => window.__im.enFaltam(window.__im.D.energia['6354197'], '2026', '2026-10').find(z => z.ref === '2026-01'));
+  confere('mês faltando mostra o consumo registrado pela Enel (CBR05 jan/2026: 28.859 kWh)', k5 && k5.kwh === 28859, k5 && k5.kwh);
+  const fav = await pg.evaluate(() => window.__im.enFaltaAvisos('2026').map(a => a.t));
+  confere('aviso por casa: "CBR05: faltam N faturas de 2026" em 1º; UC 56302615 parada desde 05/2025 à parte', fav[0] && fav[0].startsWith('CBR05: faltam ') && fav.some(t => t.startsWith('UC 56302615 (sem casa de bomba): nenhuma fatura desde 05/2025')), fav.join(' | '));
+  await vai(pg, 'en'); await pg.waitForTimeout(150); await pg.click('[data-act="enSub"][data-id="pain"]').catch(() => {}); await pg.waitForTimeout(200);
+  const pf = await pg.textContent('main');
+  confere('Painel: quadro "Faturas de 2026" com "falta" e o aviso da CBR05 no Atenção', pf.includes('Faturas de 2026') && pf.includes('faltando até') && pf.includes('CBR05: faltam'));
+  await foto(pg, 'ef_painel', { fullPage: true });
+  await pg.click('[data-act="enSub"][data-id="casa"]'); await pg.waitForTimeout(200);
+  await pg.click('[data-act="enMet"][data-id="rs"]').catch(() => {}); await pg.waitForTimeout(200);
+  const cm = await pg.textContent('main');
+  confere('Casa × mês em R$: "falta" no lugar do valor e "incompleto" no total do ano', cm.includes('incompleto · faltam 8') && (await pg.$$eval('.card .pill.warn', e => e.filter(x => x.textContent === 'falta').length)) >= 10);
+  await foto(pg, 'ef_casames', { fullPage: true });
+  await pg.evaluate(() => { const b = document.createElement('button'); b.setAttribute('data-act', 'enCasaPerd'); b.setAttribute('data-id', 'CBR05'); b.id = 'tC5'; document.querySelector('main').appendChild(b); }); await pg.click('#tC5'); await pg.waitForTimeout(300);
+  const c5 = await pg.textContent('main');
+  confere('página da CBR05: "Faltam N faturas" com os meses e o consumo da Enel', /Faltam \d+ faturas/.test(c5) && c5.includes('a Enel registrou 28.859 kWh'), (c5.match(/Faltam \d+ faturas/) || [''])[0]);
+  await foto(pg, 'ef_cbr05', { fullPage: true });
+  await vai(pg, 'en'); await pg.click('[data-act="enSub"][data-id="pain"]').catch(() => {}); await pg.waitForTimeout(150);
+
   // v0.17.2: faturas importadas sem o cadastro (ex.: arquivo do zip aberto no computador) — o app liga cada UC à casa sozinho
   const sc = await ctx.newPage(); sc.on('pageerror', e => erros.push(e.message));
   await sc.goto(APP); await sc.waitForTimeout(600);
