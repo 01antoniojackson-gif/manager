@@ -168,6 +168,19 @@ async function carrega(pg) { await pg.evaluate(d => { const E = window.__im.D.en
   confere('celular: ranking abre', (await cel.$$eval('.enrk > li', l => l.length)) >= 6);
   await foto(cel, 'ec_cel', { fullPage: true });
 
+  // v0.17.2: faturas importadas sem o cadastro (ex.: arquivo do zip aberto no computador) — o app liga cada UC à casa sozinho
+  const sc = await ctx.newPage(); sc.on('pageerror', e => erros.push(e.message));
+  await sc.goto(APP); await sc.waitForTimeout(600);
+  await sc.evaluate(d => { const E = window.__im.D.energia; Object.keys(d).forEach(k => { const o = JSON.parse(JSON.stringify(d[k])); delete o.casa; delete o.uso; delete o.fora; delete o.desatMan; if (k === '58255715') o.desat = false; E[k] = o; }); }, DADOS);
+  const SC = await sc.evaluate(() => window.__im.enCasaAno('2026').L.map(x => x.g));
+  confere('sem cadastro salvo: as faturas caem nas casas (CBR01, CBR03, CBR05, CBR09, CBR11, CBR12, CBR13), sem "UC 9008165"', ['CBR01','CBR03','CBR05','CBR09','CBR11','CBR12','CBR13'].every(c => SC.includes(c)) && !SC.includes('UC 9008165') && !SC.includes('SEDE') && SC.filter(g => g === 'CBR12').length === 1, SC.join(', '));
+  const sx = await sc.evaluate(() => { const E = window.__im.D.energia; return { sede: E['9009173'].uso + '|' + E['9009173'].fora, m2: E['58255715'].desat, fo: window.__im.enFora().map(d => d.uso).join(',') }; });
+  confere('sem cadastro salvo: SEDE fora da irrigação e o 2º medidor da CBR12 desativado', sx.sede === 'SEDE|true' && sx.m2 === true && sx.fo === 'SEDE', JSON.stringify(sx));
+  const al = await sc.evaluate(() => { const F = { uc: '9007508' }; window.__im.enApelido(F); const n = window.__im.enMerge(null, { uc: '9008165', ref: '2026-11', total: 100, kwh: { p: 0, fp: 500, r: 0 }, grupo: 'A4', itens: [], cat: {}, hist: {} }, 'x.pdf'); const m = window.__im.enCadastro({ uc: '9008166', casa: '', uso: '', cadMan: true }); return F.uc + '|' + n.casa + '|' + (m.casa || '-'); });
+  confere('fatura antiga 9007508 vai para a CBR09; UC nova importada já recebe a casa; ajuste manual é respeitado', al === '61330354|CBR03|-', al);
+  await sc.click('.rail > [data-go="en"]').catch(() => {}); await sc.waitForTimeout(200);
+  await foto(sc, 'ec_sem_cadastro', { fullPage: true });
+
   confere('sem erros de JavaScript', erros.length === 0, erros.join(' | '));
   await nav.close();
   console.log(falhas ? '\n' + falhas + ' verificação(ões) falharam' : '\nTudo certo');

@@ -62,7 +62,7 @@ async function foto(pg, nome, op) { if (SH) await pg.screenshot(Object.assign({ 
 
   await pg.waitForTimeout(100);
   const kp = await pg.textContent('.enk');
-  confere('painel: total de 10/2026 das 5 UCs ativas R$ 58.073,78 e ultrapassagem R$ 6.261,97', kp.includes('58.073,78') && kp.includes('6.261,97'), kp.slice(0, 120));
+  confere('painel: total de 10/2026 das casas de bomba (SEDE à parte pelo cadastro) R$ 53.281,37 e ultrapassagem R$ 6.261,97', kp.includes('53.281,37') && kp.includes('6.261,97'), kp.slice(0, 120));
   const linhas = await pg.$$eval('table.enuc tbody tr', r => r.length);
   confere('tabela da irrigação com 4 linhas (SEDE e desativada à parte)', linhas === 5 || linhas === 4, linhas);
   confere('desativadas ocultas, com o botão "Ver desativadas (1)"', (await pg.textContent('[data-act="enDesTog"]')).includes('Ver desativadas (1)') && !(await pg.$('.endesc')));
@@ -104,7 +104,8 @@ async function foto(pg, nome, op) { if (SH) await pg.screenshot(Object.assign({ 
   confere('emissão mais antiga depois da nova: "Já importada", não volta', (await pg.textContent('#modal')).includes('Já importada'));
   await pg.click('[data-close="1"]'); await pg.waitForTimeout(80);
   // detalhe da UC e cadastro
-  await pg.click('[data-act="enVer"][data-id="9008165"]'); await pg.waitForTimeout(200);
+  // a 9008165 já é a CBR03 pelo cadastro (o botão do painel abre a casa); o detalhe da UC abre pelo link da UC
+  await pg.evaluate(() => { const b = document.createElement('button'); b.setAttribute('data-act', 'enVer'); b.setAttribute('data-id', '9008165'); b.id = 'tVer'; document.querySelector('main').appendChild(b); }); await pg.click('#tVer'); await pg.waitForTimeout(200);
   const dt = await pg.textContent('main');
   confere('detalhe da UC: fatura, custo por categoria, consumo, demanda × contratada e mês a mês', dt.includes('Custo por categoria') && dt.includes('Ultrapassagem de demanda') && dt.includes('Demanda medida × contratada') && dt.includes('Mês a mês') && !!(await pg.$('.agch[data-agch="enU"] svg')) && !!(await pg.$('.agch[data-agch="enD"] .endc')));
   const sv = await pg.$('.agch[data-agch="enD"] svg'); await sv.scrollIntoViewIfNeeded(); const bb = await sv.boundingBox();

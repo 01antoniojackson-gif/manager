@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 0.17.2 · 10/12/2026 · Fatura lançada na casa de bomba pela UC (aprovada em 10/12/2026, item 156)
+
+Feita a partir do print de 10/12 ("não veio a casa de bomba escrita"): as faturas importadas numa cópia sem cadastro apareciam pela UC.
+
+- Cadastro das casas confirmado pelo usuário embutido no app (CBR01 9008166, CBR03 9008165, CBR05 6354197, CBR09 61330354 / antiga 9007508, CBR11 58105320, CBR12 59165018, CBR13 59155104, SEDE 9009173 fora da irrigação, 58255715 desativada).
+- Aplicado sozinho ao abrir o app e a cada importação, a toda UC sem casa; a fatura antiga 9007508 vai para a UC 61330354 (CBR09); a prévia mostra a casa de UC nova; ajuste manual no cadastro da UC é respeitado.
+- Testes: t_energia_casas.js com 54 verificações (faturas sem cadastro caem nas casas); t_energia.js ajustado (SEDE à parte pelo cadastro).
+
 ## 0.17.1 · 10/12/2026 · Gestão de energia por casa de bomba (aprovada em 10/12/2026, itens 154 e 155)
 
 Feita a partir da observação de 10/12: "está tudo voltado para UC e não casa de bomba CBR".

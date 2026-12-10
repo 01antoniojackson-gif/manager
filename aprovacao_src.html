@@ -1,4 +1,4 @@
-<title>IrrigaManager v0.17.1 · Casa de bomba em primeiro lugar (ITENS 154 e 155)</title>
+<title>IrrigaManager v0.17.2 · Cadastro das casas embutido (ITEM 156)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>/* Página de aprovação no padrão de docs/padrao-pagina-aprovacao.md: marfim e ouro (Claro), azul-noite e ouro (Escuro),
@@ -88,10 +88,10 @@ textarea{width:100%;min-height:44px;border:1px solid var(--bd);border-radius:var
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<div class="topo"><div class="topo-in"><b>IrrigaManager · v0.17.1</b><span id="cont">0 de 0 respondidos</span><span class="sp"></span><button type="button" class="bt pr" id="copiar">Copiar respostas</button></div></div>
+<div class="topo"><div class="topo-in"><b>IrrigaManager · v0.17.2</b><span id="cont">0 de 0 respondidos</span><span class="sp"></span><button type="button" class="bt pr" id="copiar">Copiar respostas</button></div></div>
 <main>
-<h1>IrrigaManager v0.17.1 · Gestão de energia por casa de bomba</h1>
-<p class="sub">Feita a partir da sua observação de 10/12 (“está tudo voltado para UC e não casa de bomba CBR”). <b>PROPOSTA</b> é o app de verdade (modo de teste com as 120 faturas); <b>HOJE</b> é a versão 0.17.0.</p>
+<h1>IrrigaManager v0.17.2 · Fatura lançada na casa de bomba pela UC</h1>
+<p class="sub">Feita a partir do seu print de 10/12 (“não veio a casa de bomba escrita”). <b>HOJE</b> é o seu print; <b>PROPOSTA</b> é o app de verdade com as mesmas faturas importadas sem cadastro.</p>
 <ul class="como"><li>Toque numa imagem para ampliar. Na imagem ampliada, toque de novo para alternar entre HOJE e PROPOSTA.</li><li>As respostas ficam guardadas neste aparelho até você copiar.</li></ul>
 <div id="itens" style="display:contents"></div>
 <section class="fim" aria-labelledby="fimT">
@@ -108,7 +108,7 @@ textarea{width:100%;min-height:44px;border:1px solid var(--bd);border-radius:var
   <li>Jaguaruana: modelo do WhatsApp, lâmina nos relatórios e campos de bomba e válvula (guardados para depois).</li>
   <li>Firebase: acesso em vários aparelhos e perfis.</li>
  </ul>
- <p>Testes: <b>tools/testes/t_energia_casas.js</b> (51 verificações) e os outros 16, todos passando (598 no total).</p>
+ <p>Testes: <b>tools/testes/t_energia_casas.js</b> (54 verificações) e os outros 16, todos passando (601 no total).</p>
  <button type="button" class="bt pr gr" id="copiar2">Copiar respostas</button><span id="copiado" role="status"></span><pre id="saida" hidden></pre>
 </section>
 </main>
@@ -119,12 +119,11 @@ var IM=/*SHOTS*/;
 var S=IM.src,DM=IM.dim;
 var REF='tools/testes/t_energia_casas.js';
 var G=[
-{g:'Casa de bomba em primeiro lugar',it:[
- {t:'Painel por casa de bomba',p:['A tabela do Painel virou <b>Irrigação · casas de bomba</b>: uma linha por casa (CBR03, CBR11, CBR09, CBR01, CBR12, CBR13, CBR05), somando as UCs da casa; a UC e a tarifa ficam embaixo, em letra menor. Clicar na casa abre a página da casa.','O topo mostra “6 de 8 casas de bomba com fatura neste mês” e a fatura que falta importar é listada pela casa (ex.: “falta importar 11/2026 de: CBR03, CBR11…”).','UC ainda sem casa aparece pelo número, com “sem casa de bomba”, para lembrar de ligar.'],r:'uma linha por casa com a UC embaixo; clicar abre a casa',par:[['Painel','h_painel','ec_painel_casa']]},
- {t:'Avisos, detalhe, importação, desativadas, Excel e X-IA pela casa',p:['<b>Avisos</b> (Atenção, X-IA e sininho) começam pela casa: “CBR03 (UC 9008165): ultrapassagem de demanda…”, com o botão <b>Ver CBR03</b>, que abre a página da casa.','<b>Detalhe</b>: título “CBR03 · UC 9008165” e o atalho para a casa.','<b>Importação</b>: a prévia mostra a casa de bomba primeiro e a UC embaixo.','<b>Desativadas</b> e <b>Fora da irrigação</b>: casa ou uso na 1ª coluna (CBR12, SEDE). <b>Excel</b>: a coluna Casa de bomba vem primeiro nas abas Faturas, Itens e Histórico, em ordem de casa. <b>X-IA</b>: casa antes da UC.'],r:'“Ver CBR03” abre a casa; aviso “CBR03 (UC 9008165): …”; 598 verificações passando',par:[['Avisos pela casa (no Painel)',null,'ec_painel_casa']]}
+{g:'Fatura lançada na casa de bomba pela UC',it:[
+ {t:'Cadastro das casas embutido no app',p:['O app já vem com o cadastro que você confirmou: CBR01 = 9008166, CBR03 = 9008165, CBR05 = 6354197, CBR09 = 61330354 (fatura antiga 9007508), CBR11 = 58105320, CBR12 = 59165018, CBR13 = 59155104, SEDE = 9009173 (fora da irrigação) e 58255715 desativada (2º medidor da CBR12).','Ao abrir o app e a cada importação, a fatura cai na casa de bomba pela UC, em qualquer cópia (link publicado, arquivo do zip ou celular), sem refazer nada. As faturas que você já importou passam a aparecer pela casa.','A prévia da importação já mostra a casa da UC nova. O que você mudar à mão no cadastro da UC continua valendo. UC fora do cadastro aparece como “sem casa de bomba”.','A SEDE e o medidor desativado saem das casas e dos totais da irrigação (no seu print estavam misturados): total de 2026 até outubro R$ 467.650.'],r:'7 casas no lugar de 9 UCs; 601 verificações passando',par:[['Casa de bomba × mês (R$)','h_casames','p_casames']]}
 ]}];
-(function(){var n=154;G.forEach(function(g){g.it.forEach(function(it){it.n=n++;});});})();
-var host=document.getElementById('itens'),KEY='im-aprov-v0171',sv={};try{sv=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){sv={};}
+(function(){var n=156;G.forEach(function(g){g.it.forEach(function(it){it.n=n++;});});})();
+var host=document.getElementById('itens'),KEY='im-aprov-v0172',sv={};try{sv=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){sv={};}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(sv));}catch(e){}}
 var TOT=0,PARES={};
 function fig(lado,k,par,leg,cel,cap){if(!k)return '<figure class="'+lado+(cel?' cel':'')+'"><figcaption>'+(lado==='hoje'?'HOJE':'PROPOSTA')+'</figcaption><div class="vazio">'+(lado==='hoje'?'Não existe hoje.':'')+'</div></figure>';
@@ -142,7 +141,7 @@ G.forEach(function(gr){var h=document.createElement('h2');h.className='grupo';h.
  });});
 function cont(){var n=0;Object.keys(sv).forEach(function(k){if(sv[k].v)n++;});document.getElementById('cont').textContent=n+' de '+TOT+' respondidos';}
 cont();
-function texto(){var o=['IrrigaManager v0.17.1 · Casa de bomba em primeiro lugar · respostas',''];G.forEach(function(gr){o.push(gr.g);gr.it.forEach(function(it){var s=sv[it.n]||{};o.push('ITEM '+it.n+' · '+it.t.replace(/<[^>]+>/g,'')+': '+(s.v||'Sem resposta'));if(s.c&&s.c.trim())o.push('  Comentário: '+s.c.trim());});o.push('');});return o.join('\n');}
+function texto(){var o=['IrrigaManager v0.17.2 · Cadastro das casas embutido · respostas',''];G.forEach(function(gr){o.push(gr.g);gr.it.forEach(function(it){var s=sv[it.n]||{};o.push('ITEM '+it.n+' · '+it.t.replace(/<[^>]+>/g,'')+': '+(s.v||'Sem resposta'));if(s.c&&s.c.trim())o.push('  Comentário: '+s.c.trim());});o.push('');});return o.join('\n');}
 function copiar(){var t=texto(),out=document.getElementById('saida'),ok=document.getElementById('copiado');out.textContent=t;out.hidden=false;
  function done(){ok.textContent='Copiado. Cole na conversa.';}
  function fb(){var r=document.createRange();r.selectNodeContents(out);var s=window.getSelection();s.removeAllRanges();s.addRange(r);try{if(document.execCommand('copy'))done();else ok.textContent='Selecionei o texto abaixo: copie com Ctrl+C ou segurando o dedo.';}catch(e){ok.textContent='Selecionei o texto abaixo: copie com Ctrl+C ou segurando o dedo.';}}
