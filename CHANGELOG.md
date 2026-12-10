@@ -1,6 +1,16 @@
 # Histórico de versões
 
-## 0.17.0 · 10/12/2026 · Custo de energia por pivô e por mm irrigado
+## 0.17.1 · 10/12/2026 · Gestão de energia por casa de bomba (aprovada em 10/12/2026, itens 154 e 155)
+
+Feita a partir da observação de 10/12: "está tudo voltado para UC e não casa de bomba CBR".
+
+- Painel: tabela "Irrigação · casas de bomba", uma linha por casa somando as UCs dela (UC e tarifa embaixo); clicar abre a página da casa. Topo com "N de M casas de bomba com fatura" e a fatura que falta importar listada pela casa.
+- Avisos (Atenção, X-IA, sininho) começam pela casa ("CBR03 (UC 9008165): …") com o botão "Ver CBR03"; UC sem casa aparece como "UC … (sem casa de bomba)".
+- Detalhe da UC com título "CBR03 · UC 9008165" e atalho para a casa; prévia da importação, desativadas e fora da irrigação com a casa ou o uso primeiro.
+- Excel: Casa de bomba como 1ª coluna nas abas Faturas, Itens das faturas e Histórico 13 meses, em ordem de casa; X-IA com a casa antes da UC.
+- Teste t_energia_casas.js com 51 verificações.
+
+## 0.17.0 · 10/12/2026 · Custo de energia por pivô e por mm irrigado (aprovada em 10/12/2026, itens 150 a 153)
 
 Plano aprovado em 10/12: ligar a energia ao bombeamento para ter o custo por pivô, por talhão e por mm irrigado.
 

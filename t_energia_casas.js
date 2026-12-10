@@ -135,6 +135,20 @@ async function carrega(pg) { await pg.evaluate(d => { const E = window.__im.D.en
   confere('detalhe da desativada com aviso "fora dos totais" e Reativar', (await pg.textContent('.enaviso')).includes('fora dos totais') && !!(await pg.$('[data-act="enReativar"]')));
   await pg.click('[data-act="enVolta"]'); await pg.waitForTimeout(100);
 
+  // casa de bomba em primeiro lugar (v0.17.1)
+  await pg.click('[data-act="enSub"][data-id="pain"]'); await pg.waitForTimeout(150);
+  const ln = await pg.$$eval('table.enuc tbody tr', r => r.map(x => x.cells[0].textContent));
+  confere('painel: uma linha por casa de bomba, com a UC embaixo', ln.length >= 6 && ln.some(t => t.startsWith('CBR03') && t.includes('UC 9008165')) && !ln.some(t => /^UC \d/.test(t) && !t.includes('sem casa')), ln.join(' | '));
+  const at1 = await pg.evaluate(() => window.__im.enAvisos().map(a => a.t));
+  confere('avisos começam pela casa de bomba: "CBR03 (UC 9008165): ..."', at1.some(t => t.startsWith('CBR03 (UC 9008165):')) && !at1.some(t => /^UC \d+ ·/.test(t)), at1[0]);
+  await pg.click('.enav [data-act="enCasaPerd"][data-id="CBR03"]'); await pg.waitForTimeout(200);
+  confere('"Ver CBR03" no aviso abre a página da casa', (await pg.textContent('main h2')).includes('CBR03 · '));
+  await pg.click('[data-act="enSub"][data-id="pain"]'); await pg.waitForTimeout(150);
+  await foto(pg, 'ec_painel_casa', { fullPage: true });
+  await pg.evaluate(() => { window.__im.S.enU = '9008165'; }); await vai(pg, 'en'); await pg.waitForTimeout(150);
+  confere('detalhe da UC com a casa primeiro: "CBR03 · UC 9008165"', (await pg.textContent('main h2')).startsWith('CBR03 · UC 9008165'));
+  await pg.click('[data-act="enVolta"]'); await pg.waitForTimeout(100);
+
   // X-IA, relatórios, Excel
   const x = await pg.evaluate(() => window.__im.xiaEnergia({ ano: '2026' }).por_casa);
   confere('X-IA: resumo por casa e ranking de 2026', x.ano === '2026' && x.ranking[0].casa_ou_uso === 'CBR03' && x.mes_a_mes.length >= 6 && x.encargos_por_tipo_R$['Demanda complementar'] > 16000 && x.potencial_de_economia.casas[0].casa_ou_uso === 'CBR03' && x.potencial_de_economia.casas[0].contratos[0].ideal_kW === 195);
