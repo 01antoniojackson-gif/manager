@@ -2,7 +2,7 @@
 
 App para gestão de pivôs centrais: mapa das áreas com a situação da manutenção, controle de horímetro, irrigação aplicada (consumo de água), cartilha de manutenção preventiva, checklist de inspeção diária e avaliação de uniformidade de irrigação (CUC e CUD), feitos no celular, no campo.
 
-**Versão 0.14.0 · Energia por casa de bomba e ranking de perdas** (0.1.0 aprovada em 23/11/2026; 0.2.0 com ajustes em 24/11/2026; 0.3.0 em 25/11/2026; 0.3.1 a 0.5.1 em 26/11/2026; 0.5.2 em 27/11/2026; 0.6.0 em 30/11/2026; 0.6.1 em 01/12/2026; 0.6.2 em 01/12/2026; 0.7.0 em 01/12/2026; 0.7.2 em 01/12/2026; 0.7.3 substituída; 0.7.4 e 0.7.5 em 01/12/2026; 0.7.6 em 01/12/2026; 0.7.7 em 01/12/2026; 0.8.0 em 07/12/2026, exceto o item 111; 0.8.1 em 07/12/2026; 0.8.2 entregue; 0.8.3 entregue; 0.8.4 entregue; 0.8.5 entregue; 0.9.0 em 07/12/2026; 0.9.1 em 07/12/2026; 0.10.0 entregue; 0.11.0 em 08/12/2026; 0.11.1 em 08/12/2026; 0.12.0 em 08/12/2026; 0.13.0 em 08/12/2026; 0.13.1 entregue; 0.14.0 entregue).
+**Versão 0.17.0 · Custo de energia por pivô e por mm irrigado** (0.1.0 aprovada em 23/11/2026; 0.2.0 com ajustes em 24/11/2026; 0.3.0 em 25/11/2026; 0.3.1 a 0.5.1 em 26/11/2026; 0.5.2 em 27/11/2026; 0.6.0 em 30/11/2026; 0.6.1 em 01/12/2026; 0.6.2 em 01/12/2026; 0.7.0 em 01/12/2026; 0.7.2 em 01/12/2026; 0.7.3 substituída; 0.7.4 e 0.7.5 em 01/12/2026; 0.7.6 em 01/12/2026; 0.7.7 em 01/12/2026; 0.8.0 em 07/12/2026, exceto o item 111; 0.8.1 em 07/12/2026; 0.8.2 entregue; 0.8.3 entregue; 0.8.4 entregue; 0.8.5 entregue; 0.9.0 em 07/12/2026; 0.9.1 em 07/12/2026; 0.10.0 entregue; 0.11.0 em 08/12/2026; 0.11.1 em 08/12/2026; 0.12.0 em 08/12/2026; 0.13.0 em 08/12/2026; 0.13.1 e 0.14.0 em 09/12/2026; 0.15.0 em 10/12/2026; 0.16.0 em 10/12/2026; 0.17.0 entregue).
 
 ## O que o app faz
 
@@ -44,7 +44,7 @@ dados/irrigacao-historico-jaguaruana.json  histórico de volume de Jaguaruana (2
   - PDF para imprimir e Excel com plano, situação, registros e ocorrências; tarefas editáveis em Configurações.
 - **Aba Uniformidade**: CUC, CUD, lâmina média comparada à recomendada, coeficiente de variação, coletores fora da faixa, gráfico da lâmina por distância, histórico, tabela de avaliações e leitura do resultado.
 - **Pressão de funcionamento** (aba Pivôs): importa o relatório "Irrigação diária" do FieldNet (PDF) e mostra, por pivô, a pressão em operação × pressão de projeto da carta Senninger (±10%), as horas de funcionamento, a área irrigada e a vazão média, com o gráfico diário e os avisos na X-IA e no sininho.
-- **Gestão de energia**: importa as faturas da Enel (PDF), guarda o histórico de 13 meses de cada UC, liga a UC à casa de bomba e mostra o custo por categoria, kWh/m³, demanda medida × contratada e os avisos de ultrapassagem, demanda complementar, reativo, ponta e multa; relatório por casa de bomba mês a mês e ranking das perdas.
+- **Gestão de energia**: importa as faturas da Enel (PDF), guarda o histórico de 13 meses de cada UC, liga a UC à casa de bomba e mostra o custo por categoria, kWh/m³, demanda medida × contratada e os avisos de ultrapassagem, demanda complementar, reativo, ponta e multa; relatório por casa de bomba mês a mês, encargos e penalidades cobrados e potencial de economia com simulação do contrato de demanda (só irrigação; SEDE e desativadas à parte), custo de energia por pivô e por talhão (R$ por mil m³ e por mm/ha), comparativo ano a ano, demanda contratada × medida, pagamentos em atraso e custo de bombeamento (R$ por mil m³).
 - **Monitoramento**:
   - **Umidade do solo**: análise pelo método da estufa e perfil hídrico por talhão.
   - **Água de irrigação (pH e CE)**: coletas semanais por casa de bomba, com fotos, e painel com cartões e gráficos com as faixas da FAO.
@@ -122,6 +122,9 @@ docs/aprovacao-v0.11.1.html página de aprovação das fotos na coleta de pH e C
 docs/aprovacao-v0.12.0.html página de aprovação da pressão dos pivôs (FieldNet)
 docs/aprovacao-v0.13.0.html página de aprovação da gestão de energia
 docs/aprovacao-v0.14.0.html página de aprovação da energia por casa de bomba e do ranking de perdas
+docs/aprovacao-v0.15.0.html página de aprovação da irrigação à parte, desativadas e novos relatórios de energia
+docs/aprovacao-v0.16.0.html página de aprovação dos encargos e do potencial de economia
+docs/aprovacao-v0.17.0.html página de aprovação do custo de energia por pivô
 docs/aprovacao-v0.7.4.html página de aprovação da paleta Esmeralda
 docs/padrao-pagina-aprovacao.md  padrão das páginas de aprovação
 tools/build.py             gera index.html (ou dist/ para publicar no Claude)

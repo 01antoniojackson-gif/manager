@@ -20,23 +20,48 @@ async function carrega(pg) { await pg.evaluate(d => { const E = window.__im.D.en
   const pg = await ctx.newPage(); pg.on('pageerror', e => erros.push(e.message));
   await pg.goto(APP); await pg.waitForTimeout(700); await carrega(pg);
   await vai(pg, 'en'); await pg.waitForTimeout(200);
-  confere('aba Energia com as seções Painel, Por casa de bomba e Ranking de perdas', (await pg.$$eval('.ensub button', b => b.map(x => x.textContent))).join('|') === 'Painel|Por casa de bomba|Ranking de perdas');
+  confere('aba Energia com as seções Painel, Por casa de bomba, Custo por pivô, Potencial de economia e Relatórios', (await pg.$$eval('.ensub button', b => b.map(x => x.textContent))).join('|') === 'Painel|Por casa de bomba|Custo por pivô|Potencial de economia|Relatórios');
 
   // números conferidos nas faturas
   const C = await pg.evaluate(() => { const c = window.__im.enCasaAno('2026'); return c.L.map(x => ({ g: x.g, rs: x.t.rs, nf: x.t.nf, perd: x.t.perd, P: x.t.P, kT: x.t.kT })); });
   const c3 = C.find(x => x.g === 'CBR03');
   confere('CBR03 em 2026: 10 faturas (jan a out), ultrapassagem somada R$ 51.066,71', c3 && c3.nf === 10 && perto(c3.P.ultr, 51066.71), c3 && c3.nf + ' · ' + c3.P.ultr.toFixed(2));
-  const u66 = C.find(x => x.g === 'UC 9008166'), u20 = C.find(x => x.g === 'UC 58105320');
+  const u66 = C.find(x => x.g === 'CBR01'), u20 = C.find(x => x.g === 'CBR11');
   confere('demanda complementar: UC 9008166 R$ 10.510,55 (abr) e UC 58105320 R$ 5.566,50 (mai)', u66 && perto(u66.P.comp, 10510.55) && u20 && perto(u20.P.comp, 5566.5), [u66 && u66.P.comp, u20 && u20.P.comp].join(' · '));
   const R = await pg.evaluate(() => { const r = window.__im.enRanking('2026'); return { L: r.L.map(x => x.g + ':' + x.P.tot.toFixed(2)), T: r.T, TF: r.TF, nm: r.nm }; });
-  confere('ranking 2026: CBR03 em 1º, depois UC 9008166', R.L[0].startsWith('CBR03:') && R.L[1].startsWith('UC 9008166:'), R.L.slice(0, 4).join(' | '));
+  confere('ranking 2026: CBR03 em 1º, depois CBR01 (UC 9008166)', R.L[0].startsWith('CBR03:') && R.L[1].startsWith('CBR01:'), R.L.slice(0, 4).join(' | '));
   const soma = R.T.ultr + R.T.comp + R.T.reat + R.T.multa + R.T.ponta;
   confere('total de perdas = soma dos tipos e menor que o total das faturas', perto(soma, R.T.tot) && R.T.tot < R.TF && R.nm === 10, R.T.tot.toFixed(2) + ' de ' + R.TF.toFixed(2));
-  confere('6354165 (desativada) fora da análise por casa', !C.some(x => x.g === 'UC 6354165'));
+  confere('desativadas (6354165, CBR12 2º medidor) e SEDE fora da análise da irrigação', !C.some(x => x.g === 'UC 6354165' || x.g === 'SEDE') && C.filter(x => x.g === 'CBR12').length === 1);
+
+  const P = await pg.evaluate(() => { const p = window.__im.enPotencial('2026'); return { T: p.T, c3: p.L[0] && p.L[0].sims[0] }; });
+  confere('potencial 2026: gestão + investimento = total, menor que os encargos cobrados', perto(P.T.g_ + P.T.i_, P.T.tot) && P.T.tot < P.T.enc && perto(P.T.multa, 9663.06) && perto(P.T.reat, 39287.83), P.T.tot.toFixed(2) + ' de ' + P.T.enc.toFixed(2));
+  confere('ponta: só a diferença de preço para fora da ponta (R$ 17.326 de R$ 22.282 cobrados)', Math.round(P.T.ponta) === 17326, P.T.ponta.toFixed(2));
+  confere('simulação do contrato da CBR03: 70 → ~195 kW, economia = pago − simulado', P.c3 && P.c3.ideal === 195 && perto(P.c3.eco, P.c3.real - P.c3.sim), P.c3 && (P.c3.real.toFixed(0) + ' → ' + P.c3.sim.toFixed(0)));
+  const s13 = await pg.evaluate(() => window.__im.enSimDem(window.__im.D.energia['59155104']));
+  confere('CBR13 (0,84 kW de 150 kW): simulação não inventa economia quando a Enel já fatura pela medida', s13 && s13.eco === 0, s13 && (s13.real.toFixed(2) + ' × ' + s13.sim.toFixed(2)));
+  // custo de energia por pivô e talhão (v0.17.0)
+  const RT = await pg.evaluate(() => { const r = window.__im.enRateio(['2026-01','2026-02','2026-03','2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10']); const tl = r.TL.reduce((a, t) => a + t.rs, 0), pv = r.L.reduce((a, z) => a + z.rs, 0); return { tot: r.tot, n: r.L.length, pv, tl, p1: r.L.find(z => z.nome === 'Pivô 01'), sem: r.sem.length, av: r.av.map(a => a.casa + ':' + a.t) }; });
+  confere('rateio 2026: soma dos pivôs = rateado; rateado + sem rateio = faturas das casas de bomba', perto(RT.pv, RT.tot.rs, 0.05) && RT.n >= 9, RT.tot.rs.toFixed(2) + ' + ' + RT.tot.sem.toFixed(2));
+  confere('Pivô 01 (CBR01): R$/mm/ha = R$ por mil m³ ÷ 100', RT.p1 && perto(RT.p1.rs / RT.p1.m3 * 10, RT.p1.rsMil / 100, 1e-6) && RT.p1.ha > 39, RT.p1 && (RT.p1.rsMil / 100).toFixed(3));
+  confere('talhões não passam do custo do pivô (rateio pelo volume)', RT.tl <= RT.pv + 0.05, RT.tl.toFixed(2) + ' ≤ ' + RT.pv.toFixed(2));
+  confere('para conferir: CBR13 sem volume apontado agrupado numa linha', RT.av.filter(a => a.startsWith('CBR13:')).length === 1 && RT.av.some(a => a.startsWith('CBR13:') && a.includes('9 fatura(s)')));
+  await pg.click('[data-act="enSub"][data-id="piv"]'); await pg.waitForTimeout(200);
+  const pvT = await pg.textContent('main');
+  confere('tela Custo por pivô: pivôs do mais barato ao mais caro, mês a mês, 2026 × 2025, talhões e o que conferir', pvT.includes('Custo de energia por pivô · 2026') && pvT.includes('Pivôs do mais barato ao mais caro') && pvT.includes('R$ por mm/ha, mês a mês') && pvT.includes('2026 × 2025') && pvT.includes('Por talhão') && pvT.includes('Para conferir'));
+  await foto(pg, 'ec_pivo', { fullPage: true });
+  const xp2 = await pg.evaluate(() => window.__im.xiaEnPivos({ ano: '2026', talhao: 'RU38' }));
+  confere('X-IA: ferramenta energia_pivos com o talhão RU38', xp2.pivos.length >= 9 && xp2.talhoes.length === 1 && xp2.talhoes[0].talhao === 'RU38' && xp2.talhoes[0].total_R$ > 0, JSON.stringify(xp2.talhoes[0]));
+  await vai(pg, 'pivos'); await pg.waitForTimeout(200);
+  confere('aba Pivôs: quadro "Energia do bombeamento" com R$/mm/ha', (await pg.textContent('main')).includes('Energia do bombeamento') && (await pg.textContent('main')).includes('R$/mm/ha'));
+  await foto(pg, 'ec_pivos_aba', { fullPage: true });
+  await pg.click('[data-act="enPivGo"]'); await pg.waitForTimeout(150);
+  confere('"Ver na Gestão de energia" abre o custo por pivô', (await pg.textContent('main')).includes('Custo de energia por pivô'));
+  await vai(pg, 'en');
 
   // por casa de bomba
   await pg.click('[data-act="enSub"][data-id="casa"]'); await pg.waitForTimeout(200);
-  const th = await pg.$$eval('table.encm thead th', t => t.map(x => x.textContent));
+  const th = await pg.$eval('table.encm', t => [...t.querySelectorAll('thead th')].map(x => x.textContent));
   confere('tabela casa × mês com jan a dez e o ano', th.length === 14 && th[1] === 'jan' && th[12] === 'dez' && th[13] === 'Ano', th.join(','));
   confere('valor padrão em R$: CBR03 no topo com total do ano', (await pg.$eval('table.encm tbody tr', r => r.textContent)).includes('CBR03'));
   for (const m of ['kwh', 'rskwh', 'kwhm3', 'perd']) { await pg.click('[data-act="enMet"][data-id="' + m + '"]'); await pg.waitForTimeout(120); }
@@ -53,15 +78,15 @@ async function carrega(pg) { await pg.evaluate(d => { const E = window.__im.D.en
   await pg.click('[data-act="enAno"][data-id="2026"]'); await pg.waitForTimeout(150);
   await pg.click('[data-act="enCasaVer"][data-id="CBR03"]'); await pg.waitForTimeout(200);
   const dc = await pg.textContent('main');
-  confere('detalhe da casa: KPIs, consumo, perdas por mês e UCs', dc.includes('CBR03 · 2026') && dc.includes('Perdas por mês') && !!(await pg.$('.agch[data-agch="enCP"] svg')) && dc.includes('UC 9008165'));
+  confere('detalhe da casa: KPIs, consumo, encargos por mês, potencial e UCs', dc.includes('CBR03 · 2026') && dc.includes('Encargos e penalidades por mês') && dc.includes('Potencial de economia') && !!(await pg.$('.agch[data-agch="enCP"] svg')) && dc.includes('UC 9008165'));
   await foto(pg, 'ec_casa', { fullPage: true });
   await pg.click('[data-act="enCasaVolta"]'); await pg.waitForTimeout(120);
 
   // ranking
   await pg.click('[data-act="enSub"][data-id="perd"]'); await pg.waitForTimeout(200);
-  const rk = await pg.$$eval('.enrk > li', l => l.map(x => x.textContent));
-  confere('ranking na tela: CBR03 em 1º com a ação "rever a demanda contratada"', rk.length >= 6 && rk[0].includes('CBR03') && rk[0].includes('rever a demanda contratada'), rk.length);
-  confere('quadro com perdas, total, ritmo anual e por tipo', (await pg.textContent('main')).includes('No ritmo atual, por ano') && (await pg.textContent('.enpl')).includes('Demanda complementar'));
+  const rk = await pg.$eval('.enrk', o => [...o.children].map(x => x.textContent));
+  confere('potencial de economia na tela: CBR03 em 1º, sem a SEDE, com a ação de contrato 70 → ~195 kW', rk.length >= 6 && rk.length <= 8 && rk[0].includes('CBR03') && rk[0].includes('Contrato da UC 9008165: de 70 para ~195 kW') && !rk.some(t => t.includes('SEDE')), rk.length);
+  confere('quadro com perdas, total, ritmo anual e por tipo', (await pg.textContent('main')).includes('No ritmo atual, por ano') && (await pg.textContent('.enpl')).includes('Ajustar o contrato de demanda') && (await pg.textContent('main')).includes('Encargos e penalidades cobrados'));
   await foto(pg, 'ec_ranking', { fullPage: true });
   await pg.click('[data-act="enPer"][data-id="3m"]'); await pg.waitForTimeout(150);
   confere('período: últimos 3 meses (ago a out/2026)', (await pg.textContent('main')).includes('08/2026 a 10/2026'));
@@ -70,17 +95,57 @@ async function carrega(pg) { await pg.evaluate(d => { const E = window.__im.D.en
   await pg.click('.enrk li .lk'); await pg.waitForTimeout(150);
   confere('clicar na casa do ranking abre o detalhe da casa', (await pg.textContent('main h2')).includes('CBR03'));
 
+  // SEDE fora da irrigação, desativadas à parte e relatórios (v0.15.0)
+  await vai(pg, 'en'); await pg.click('[data-act="enSub"][data-id="pain"]'); await pg.waitForTimeout(150);
+  const pn = await pg.textContent('main');
+  confere('painel: quadro "Fora da irrigação" com a SEDE e tabela só da irrigação', pn.includes('Fora da irrigação') && !(await pg.$$eval('table.enuc tbody tr', r => r.map(x => x.textContent))).some(t => t.includes('SEDE')));
+  confere('desativadas ocultas por padrão, com botão "Ver desativadas"', (await pg.textContent('[data-act="enDesTog"]')).includes('Ver desativadas') && !(await pg.$('.endesc')));
+  await pg.click('[data-act="enDesTog"]'); await pg.waitForTimeout(150);
+  confere('"Ver desativadas" mostra o quadro à parte', !!(await pg.$('.endesc')) && (await pg.textContent('.endesc')).includes('6354165'));
+  await pg.click('[data-act="enSub"][data-id="casa"]'); await pg.waitForTimeout(150);
+  const cs = await pg.$$eval('.card h3', h => h.map(x => x.textContent));
+  confere('por casa: quadros "Fora da irrigação" e "UCs desativadas" à parte', cs.some(t => t.startsWith('Fora da irrigação')) && cs.some(t => t.startsWith('UCs desativadas')));
+  await pg.click('[data-act="enSub"][data-id="perd"]'); await pg.waitForTimeout(150);
+  const ps = await pg.$$eval('.card h3', h => h.map(x => x.textContent));
+  confere('custos evitáveis: SEDE e desativadas em quadros à parte', ps.some(t => t.startsWith('Fora da irrigação')) && ps.some(t => t.startsWith('UCs desativadas')));
+  await foto(pg, 'ec_ranking_v15', { fullPage: true });
+  await pg.click('[data-act="enDesTog"]'); await pg.waitForTimeout(100);
+  await pg.click('[data-act="enSub"][data-id="rel"]'); await pg.waitForTimeout(150);
+  confere('relatórios: comparativo 2026 × 2025 da irrigação', (await pg.textContent('main')).includes('Comparativo 2026 × 2025'));
+  await foto(pg, 'ec_rel_ano', { fullPage: true });
+  await pg.click('[data-act="enCmpG"][data-id="CBR03"]'); await pg.waitForTimeout(120);
+  confere('comparativo por casa (CBR03)', (await pg.textContent('main')).includes('Comparativo 2026 × 2025') && (await pg.textContent('main')).includes('CBR03 · mesmo mês'));
+  await pg.click('[data-act="enRel"][data-id="dem"]'); await pg.waitForTimeout(150);
+  const dl1 = await pg.evaluate(() => window.__im.enDemLinhas().map(x => x.g + ':' + x.dc + ':' + x.ac + ':' + x.sug));
+  confere('demanda: CBR03 70 kW acima em 12 de 12 meses, contrato ideal simulado ~195 kW', dl1.some(t => /^CBR03:70:12:195$/.test(t)), dl1.join(' | '));
+  await foto(pg, 'ec_rel_dem', { fullPage: true });
+  await pg.click('[data-act="enRel"][data-id="atr"]'); await pg.waitForTimeout(150);
+  const at = await pg.evaluate(() => { const L = window.__im.enAtrLinhas(); return { n: L.length, sede: L.some(x => x.g === 'SEDE') }; });
+  confere('pagamentos em atraso: faturas com multa, inclusive a SEDE', at.n > 30 && at.sede, at.n);
+  await pg.click('[data-act="enRel"][data-id="bomb"]'); await pg.waitForTimeout(150);
+  const bo = await pg.evaluate(() => window.__im.enBombLinhas('2026').filter(x => x.m3 > 0).map(x => x.g + ':' + (x.rsm3 ? Math.round(x.rs / x.rsm3 * 1000) : '-')));
+  confere('custo de bombeamento: R$ por mil m³ por casa (volume da Gestão de irrigação)', bo.length >= 1 && (await pg.textContent('main')).includes('R$ por mil m³'), bo.join(' | '));
+  await foto(pg, 'ec_rel_bomb', { fullPage: true });
+  // cadastro: fora da irrigação
+  await pg.click('[data-act="enSub"][data-id="pain"]'); await pg.waitForTimeout(120);
+  await pg.click('[data-act="enVer"][data-id="9009173"]'); await pg.waitForTimeout(150);
+  confere('detalhe da SEDE com "Fora da irrigação" marcado', await pg.isChecked('#enFora') && (await pg.textContent('main h2')).includes('Fora da irrigação'));
+  await pg.click('[data-act="enVolta"]'); await pg.waitForTimeout(100);
+  await pg.click('[data-act="enDesTog"]'); await pg.waitForTimeout(100); await pg.click('.endesc [data-act="enVer"][data-id="6354165"]'); await pg.waitForTimeout(150);
+  confere('detalhe da desativada com aviso "fora dos totais" e Reativar', (await pg.textContent('.enaviso')).includes('fora dos totais') && !!(await pg.$('[data-act="enReativar"]')));
+  await pg.click('[data-act="enVolta"]'); await pg.waitForTimeout(100);
+
   // X-IA, relatórios, Excel
   const x = await pg.evaluate(() => window.__im.xiaEnergia({ ano: '2026' }).por_casa);
-  confere('X-IA: resumo por casa e ranking de 2026', x.ano === '2026' && x.ranking[0].casa_ou_uso === 'CBR03' && x.mes_a_mes.length >= 6 && x.perdas_por_tipo_R$['Demanda complementar'] > 16000);
+  confere('X-IA: resumo por casa e ranking de 2026', x.ano === '2026' && x.ranking[0].casa_ou_uso === 'CBR03' && x.mes_a_mes.length >= 6 && x.encargos_por_tipo_R$['Demanda complementar'] > 16000 && x.potencial_de_economia.casas[0].casa_ou_uso === 'CBR03' && x.potencial_de_economia.casas[0].contratos[0].ideal_kW === 195);
   await vai(pg, 'rel'); await pg.waitForTimeout(150); await pg.click('[data-rls="en"]'); await pg.waitForTimeout(200);
   const rl = await pg.textContent('main');
-  confere('Relatórios → Gestão de energia: ranking de perdas e valor por casa de bomba', rl.includes('Ranking de perdas · 2026') && rl.includes('Valor das faturas por casa de bomba · 2026'));
+  confere('Relatórios → Gestão de energia: custos evitáveis, valor por casa, SEDE à parte e os novos relatórios', rl.includes('Encargos e penalidades · 2026') && rl.includes('Potencial de economia') && rl.includes('Fora da irrigação') && rl.includes('Custo de bombeamento') && rl.includes('Demanda contratada × medida') && rl.includes('Valor das faturas por casa de bomba · 2026'));
   await foto(pg, 'ec_rel', { fullPage: true });
   const [dl] = await Promise.all([pg.waitForEvent('download'), pg.click('main [data-act="enXls"]')]);
   const xp = path.join(__dirname, 'saida', 'energia_casas.xlsx'); fs.mkdirSync(path.dirname(xp), { recursive: true }); await dl.saveAs(xp);
   const zipTxt = require('child_process').execSync('unzip -p "' + xp + '" xl/workbook.xml').toString();
-  confere('Excel com as abas Casa × mês, Ranking de perdas e Perdas por fatura', zipTxt.includes('Casa × mês') && zipTxt.includes('Ranking de perdas') && zipTxt.includes('Perdas por fatura'));
+  confere('Excel com as abas Casa × mês, Custos evitáveis, Comparativo, Demanda, Pagamentos em atraso e Custo de bombeamento', zipTxt.includes('Casa × mês') && zipTxt.includes('Potencial de economia') && zipTxt.includes('Custo por pivô') && zipTxt.includes('Custo por talhão') && zipTxt.includes('Simulação de demanda') && zipTxt.includes('Encargos e penalidades') && zipTxt.includes('Comparativo ano a ano') && zipTxt.includes('Demanda contratada x medida') && zipTxt.includes('Pagamentos em atraso') && zipTxt.includes('Custo de bombeamento'));
 
   // celular
   const cel = await ctx.newPage(); cel.on('pageerror', e => erros.push(e.message));

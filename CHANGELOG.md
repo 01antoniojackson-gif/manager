@@ -1,6 +1,40 @@
 # Histórico de versões
 
-## 0.14.0 · 08/12/2026 · Energia por casa de bomba e ranking de perdas
+## 0.17.0 · 10/12/2026 · Custo de energia por pivô e por mm irrigado
+
+Plano aprovado em 10/12: ligar a energia ao bombeamento para ter o custo por pivô, por talhão e por mm irrigado.
+
+- Rateio: cada fatura da casa de bomba é dividida entre os pivôs pelo volume bombeado no período da leitura (apontamentos da Gestão de irrigação), separando energia (fatura sem ultrapassagem, complementar, reativo e multa) e encargos. Casa sem volume apontado no período fica sem rateio.
+- Nova seção Custo por pivô na Gestão de energia: pivôs do mais barato ao mais caro (área, m³, lâmina, kWh/m³, total = energia + encargos, R$ por mil m³, R$ por mm/ha e só energia), R$ por mm/ha mês a mês, comparação com o ano anterior, custo por talhão (pelos apontamentos de cada talhão) e "Para conferir" (kWh/m³ da casa 30% acima do padrão dela e energia cobrada sem volume apontado, agrupada por casa).
+- Aba Pivôs: quadro "Energia do bombeamento" (últimos 3 meses com fatura) com botão para a Gestão de energia.
+- Relatórios → Gestão de energia com o custo por pivô; Excel com as abas Custo por pivô, Custo por pivô mês a mês, Custo por talhão e Rateio a conferir; X-IA com a ferramenta energia_pivos.
+- Teste t_energia_casas.js com 47 verificações; t_xia.js com 12 ferramentas.
+
+## 0.16.0 · 10/12/2026 · Energia: encargos cobrados × potencial de economia (aprovada em 10/12/2026, itens 146 a 149)
+
+Feita a partir do comentário do item 142 ("não criar um relatório injusto") e das respostas de 10/12: nomes Encargos e penalidades e Potencial de economia; reativo no potencial como "com investimento"; ponta pela diferença para o preço fora da ponta.
+
+- Encargos e penalidades (cobrado): ultrapassagem, demanda complementar, reativo excedente, multa e juros e energia na ponta pelo valor total.
+- Potencial de economia (estimado), por gestão e com investimento: multa e juros (100%); diferença de preço da ponta para o fora da ponta, com os preços (TE + TUSD) de cada fatura; economia do contrato de demanda ideal; reativo excedente (banco de capacitores).
+- Simulação do contrato de demanda por UC A4: testa contratos de 5 em 5 kW com o preço do kW e da ultrapassagem das faturas da UC (abaixo do contrato paga o contrato; acima do contrato + folga paga a medida e a ultrapassagem); a economia é o que foi pago de demanda + ultrapassagem + complementar menos o custo com o contrato ideal (nunca negativa).
+- A seção "Custos evitáveis" virou "Potencial de economia" (total, por gestão, com investimento, ritmo anual, casas com as ações e o quanto cada uma rende) com o quadro dos encargos cobrados abaixo.
+- Por casa de bomba: métricas Encargos R$ e Potencial R$ (mês a mês, sem o ajuste de contrato); detalhe da casa com o potencial do ano.
+- Relatório Demanda contratada × medida com contrato ideal, pago, com o contrato ideal e economia.
+- Relatórios → Gestão de energia com o potencial de economia; Excel com as abas Potencial de economia, Simulação de demanda e Encargos e penalidades; X-IA com encargos, potencial, ações e simulação.
+- Teste t_energia_casas.js com 39 verificações.
+
+## 0.15.0 · 10/12/2026 · Energia: irrigação à parte, desativadas e novos relatórios (aprovada em 10/12/2026, itens 142 a 145; item 142 com pedido de rever o conceito de custo evitável)
+
+Plano aprovado em 10/12. Cadastro das casas de bomba passado pelo usuário: CBR01 = 9008166, CBR03 = 9008165, CBR05 = 6354197, CBR09 = 61330354 (antiga 9007508), CBR11 = 58105320, CBR12 = 59165018, CBR13 = 59155104 (lote 40, antiga "CBR10" nunca montada), SEDE = 9009173; 58255715 (2º medidor da CBR12) desativada.
+
+- "Prejuízo" e "perdas" viraram "custos evitáveis" (ultrapassagem, demanda complementar, reativo, multa e juros, energia na ponta) em todo o app, no Excel e na X-IA. A seção "Ranking de perdas" virou "Custos evitáveis".
+- Opção "Fora da irrigação" no cadastro da UC (marcada na SEDE): fica fora dos totais, dos gráficos, da tabela por casa e do ranking; valores num quadro à parte. Os avisos continuam.
+- UCs desativadas: botão "Ver desativadas" em todas as seções, com quadros à parte sem entrar nos totais; no detalhe, aviso "fora dos totais" e botão Reativar.
+- Nova seção Relatórios na aba (também em Relatórios → Gestão de energia e no Excel): comparativo ano a ano (irrigação ou por casa), demanda contratada × medida em 12 meses (máxima, média, meses acima e abaixo, faixa que atenderia, ultrapassagem + complementar), pagamentos em atraso (por casa, mês e fatura) e custo de bombeamento (m³ da Gestão de irrigação, kWh/m³, R$ por mil m³ e R$ por mm/ha).
+- Excel: coluna Situação (Irrigação, Fora da irrigação, Desativada) e as abas Comparativo ano a ano, Demanda contratada x medida, Pagamentos em atraso e Custo de bombeamento.
+- Teste t_energia_casas.js com 37 verificações.
+
+## 0.14.0 · 08/12/2026 · Energia por casa de bomba e ranking de perdas (aprovada em 09/12/2026, itens 138 a 141)
 
 Plano aprovado em 08/12: relatório por casa de bomba de todos os meses, gráficos de consumo e ranking das casas com prejuízo (multas, juros e as outras perdas).
 
@@ -13,7 +47,7 @@ Plano aprovado em 08/12: relatório por casa de bomba de todos os meses, gráfic
 - Correção: a altura das barras empilhadas do gráfico de consumo mensal (o segmento de cima ficava menor que o valor).
 - Teste tools/testes/t_energia_casas.js (23 verificações), com as 120 faturas de mar/2025 a out/2026 (texto já lido) em tools/testes/dados/energia/ano.
 
-## 0.13.1 · 08/12/2026 · Faturas da Enel no modelo de jan/2026
+## 0.13.1 · 08/12/2026 · Faturas da Enel no modelo de jan/2026 (aprovada junto com a 0.14.0, item 141)
 
 - Leitura do modelo de fatura sem "UC / UC" no cabeçalho (jan/2026): a UC vem do código de débito automático e as datas de leitura da linha de baixo.
 - Fatura com o número da instalação no lugar da UC entra na UC já cadastrada (ex.: 9007508 → UC 61330354).

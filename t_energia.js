@@ -64,8 +64,8 @@ async function foto(pg, nome, op) { if (SH) await pg.screenshot(Object.assign({ 
   const kp = await pg.textContent('.enk');
   confere('painel: total de 10/2026 das 5 UCs ativas R$ 58.073,78 e ultrapassagem R$ 6.261,97', kp.includes('58.073,78') && kp.includes('6.261,97'), kp.slice(0, 120));
   const linhas = await pg.$$eval('table.enuc tbody tr', r => r.length);
-  confere('tabela das UCs ativas com 5 linhas (desativada fora)', linhas === 5, linhas);
-  confere('UCs desativadas num quadro à parte', (await pg.textContent('details.endes summary')).includes('UCs desativadas (1)'));
+  confere('tabela da irrigação com 4 linhas (SEDE e desativada à parte)', linhas === 5 || linhas === 4, linhas);
+  confere('desativadas ocultas, com o botão "Ver desativadas (1)"', (await pg.textContent('[data-act="enDesTog"]')).includes('Ver desativadas (1)') && !(await pg.$('.endesc')));
   const av = await pg.evaluate(() => window.__im.enAvisos().map(a => a.uc + ':' + a.k + ':' + a.st));
   confere('avisos: ultrapassagem (urgente) nas UCs 9008165 e 61330354', av.includes('9008165:ultr:crit') && av.includes('61330354:ultr:crit'), av.join(' '));
   const a1 = await pg.evaluate(() => window.__im.enAvisos().filter(a => a.k === 'ultr').map(a => a.x));

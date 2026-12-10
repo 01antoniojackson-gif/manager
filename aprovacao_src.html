@@ -1,4 +1,4 @@
-<title>IrrigaManager v0.14.0 · Energia por casa de bomba (ITENS 138 a 141)</title>
+<title>IrrigaManager v0.17.0 · Custo de energia por pivô (ITENS 150 a 153)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>/* Página de aprovação no padrão de docs/padrao-pagina-aprovacao.md: marfim e ouro (Claro), azul-noite e ouro (Escuro),
@@ -88,16 +88,18 @@ textarea{width:100%;min-height:44px;border:1px solid var(--bd);border-radius:var
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<div class="topo"><div class="topo-in"><b>IrrigaManager · v0.14.0</b><span id="cont">0 de 0 respondidos</span><span class="sp"></span><button type="button" class="bt pr" id="copiar">Copiar respostas</button></div></div>
+<div class="topo"><div class="topo-in"><b>IrrigaManager · v0.17.0</b><span id="cont">0 de 0 respondidos</span><span class="sp"></span><button type="button" class="bt pr" id="copiar">Copiar respostas</button></div></div>
 <main>
-<h1>IrrigaManager v0.14.0 · Energia por casa de bomba e ranking de perdas</h1>
-<p class="sub">Plano aprovado em 08/12: relatório por casa de bomba de todos os meses, gráficos de consumo e ranking das casas com prejuízo (multas, juros e as outras perdas). As telas usam as 120 faturas que você mandou (mar/2025 a out/2026), no modo de teste. <b>PROPOSTA</b> é o app de verdade; <b>HOJE</b> é a versão 0.13.0 (aprovada). Junto vão os ajustes da leitura das faturas (0.13.1): modelo de jan/2026, refaturamento e demanda complementar.</p>
+<h1>IrrigaManager v0.17.0 · Custo de energia por pivô e por mm irrigado</h1>
+<p class="sub">Plano aprovado em 10/12: ligar a energia ao bombeamento para ter o custo por pivô, por talhão e por mm irrigado. <b>PROPOSTA</b> é o app de verdade (telas com as 120 faturas de mar/2025 a out/2026 e os apontamentos da Gestão de irrigação do modo de teste); <b>HOJE</b> é a versão 0.16.0 (aprovada).</p>
 <ul class="como"><li>Toque numa imagem para ampliar. Na imagem ampliada, toque de novo para alternar entre HOJE e PROPOSTA.</li><li>As respostas ficam guardadas neste aparelho até você copiar.</li></ul>
 <div id="itens" style="display:contents"></div>
 <section class="fim" aria-labelledby="fimT">
  <h2 id="fimT">O que ainda falta</h2>
  <ul>
-  <li>Casas de bomba das UCs 58105320 (sugestão CBR11), 9008166, 59165018, 59155104, 58255715 e 6354197 (ligar no app).</li>
+  <li>Importar no app publicado as faturas de mar/2025 a set/2026 (hoje só outubro está lá).</li>
+  <li>Revisão dos contratos de demanda com a Enel (CBR03, CBR01, CBR11, CBR09, CBR12 e CBR13).</li>
+  <li>Ligar o custo de energia ao bombeamento por mm irrigado.</li>
   <li>2ª vias originais das faturas que vieram como imagem; set/2026 de 61330354 e 59165018; jul e ago da 6354197.</li>
   <li>Clima e manejo diário (revisto), quando você quiser retomar.</li>
   <li>Pivô 09: conferir o sensor de pressão no FieldNet.</li>
@@ -106,7 +108,7 @@ textarea{width:100%;min-height:44px;border:1px solid var(--bd);border-radius:var
   <li>Jaguaruana: modelo do WhatsApp, lâmina nos relatórios e campos de bomba e válvula (guardados para depois).</li>
   <li>Firebase: acesso em vários aparelhos e perfis.</li>
  </ul>
- <p>Testes: <b>tools/testes/t_energia_casas.js</b> (23 verificações) e os outros 16, todos passando (570 no total).</p>
+ <p>Testes: <b>tools/testes/t_energia_casas.js</b> (47 verificações) e os outros 16, todos passando (594 no total).</p>
  <button type="button" class="bt pr gr" id="copiar2">Copiar respostas</button><span id="copiado" role="status"></span><pre id="saida" hidden></pre>
 </section>
 </main>
@@ -117,14 +119,14 @@ var IM=/*SHOTS*/;
 var S=IM.src,DM=IM.dim;
 var REF='tools/testes/t_energia_casas.js';
 var G=[
-{g:'Energia por casa de bomba',it:[
- {t:'Seções na aba Gestão de energia e tabela casa de bomba × mês',p:['A aba ganhou três seções: <b>Painel</b> (o de hoje), <b>Por casa de bomba</b> e <b>Ranking de perdas</b>.','<b>Casa de bomba × mês</b>: cada linha é uma casa (soma das UCs ligadas a ela) ou o uso (Escritório); UC ainda sem casa aparece com o próprio número. Colunas de jan a dez e o total do ano; escolha o ano (2024, 2025, 2026).','Escolha o valor das células: <b>kWh, R$, R$/kWh, kWh/m³</b> (com o volume bombeado da Gestão de irrigação) ou <b>Perdas R$</b>. Linha de total por mês. Mês só com o histórico da Enel aparece em itálico.','UCs desativadas ficam fora, como combinado.'],r:'tabela de jan a dez; CBR03 no topo em 2026 com R$ 215.232; troca de valor e de ano sem erro',par:[['Aba Gestão de energia','h_painel','ec_casas']]},
- {t:'Gráficos de consumo e comparação entre casas',p:['Gráfico de <b>barras empilhadas por casa de bomba</b>, mês a mês, em kWh ou em R$ (segue o valor escolhido), com dica ao passar o mouse.','<b>Comparação entre casas</b> no ano: R$ por kWh, kWh por m³ bombeado e quanto da fatura foi perda (vermelho acima de 20%).','Clicar na casa abre o <b>detalhe</b>: faturas, consumo e perdas do ano, R$/kWh, gráfico do consumo mensal (ponta, fora da ponta e reservado), <b>gráfico das perdas por mês por tipo</b> e as UCs da casa.'],r:'dica do gráfico com as casas e o total do mês; detalhe da CBR03 com 10 faturas, 429.654 kWh e R$ 88.032 de perdas',par:[['Detalhe da casa (CBR03)',null,'ec_casa']]},
- {t:'Ranking das casas de bomba com prejuízo',p:['<b>Perdas</b> = ultrapassagem de demanda + <b>demanda complementar</b> (contratada sem uso) + reativo excedente + multa e juros + energia na ponta.','Período: ano (2025, 2026), últimos 12 meses ou últimos 3 meses. Quadro com o total de perdas, % das faturas, <b>quanto seria no ano no ritmo atual</b> e o total por tipo.','Lista do maior para o menor prejuízo, com barra por tipo de perda, % da fatura e a <b>ação sugerida</b> (rever a demanda contratada, corrigir o fator de potência, pagar no prazo, sair da ponta). Lista das perdas por fatura, da maior para a menor.','<b>2026 até outubro</b>: R$ 144.397 de perdas (27% de R$ 539.696). CBR03 em 1º com R$ 88.032 (41% das faturas dela, R$ 51.067 só de ultrapassagem); UC 9008166 R$ 21.731 (demanda complementar R$ 10.511); UC 58105320 R$ 16.592; CBR09 R$ 12.546.'],r:'ranking 2026 com CBR03 em 1º; soma dos tipos = total; últimos 3 meses de ago a out/2026; clicar abre a casa',par:[['Ranking de perdas',null,'ec_ranking'],['No celular',null,'ec_cel']]},
- {t:'Relatórios, Excel, X-IA e ajustes da leitura das faturas',p:['<b>Relatórios → Gestão de energia</b>: ranking de perdas do ano e valor das faturas por casa de bomba (mês a mês, total e perdas).','<b>Excel</b> com as abas novas <b>Casa × mês</b> (kWh e R$ de cada mês), <b>Ranking de perdas</b> (por ano, com a ação) e <b>Perdas por fatura</b>.','<b>X-IA</b>: a ferramenta energia responde por casa de bomba e pelo ranking (ex.: “qual casa teve mais multa em 2026?”).','<b>Leitura das faturas (0.13.1)</b>: modelo de jan/2026 (sem “UC / UC”), fatura com o número da instalação (9007508 → 61330354), fatura <b>refaturada</b> substitui a anterior, e o item <b>demanda complementar</b> com aviso urgente. PDF salvo como imagem pede a 2ª via original.'],r:'Excel com as 3 abas novas; X-IA com o ranking de 2026; 570 verificações passando',par:[['Relatórios','h_rel','ec_rel']]}
+{g:'Custo de energia por pivô',it:[
+ {t:'Rateio da fatura da casa de bomba entre os pivôs',p:['Cada fatura cobre um período de leitura (ex.: 01/09 a 01/10). O app soma o volume de cada pivô da casa de bomba nesse período (apontamentos da Gestão de irrigação) e divide a fatura <b>pelo volume</b>: R$, kWh e encargos.','Separado: <b>energia</b> (fatura sem ultrapassagem, complementar, reativo e multa) e <b>encargos</b>. O total e o “só energia” aparecem lado a lado.','Casa de bomba com energia cobrada e sem volume apontado fica <b>sem rateio</b> e entra em “Para conferir”. 2026: R$ 451.084 rateados e R$ 16.566 sem rateio (CBR13 o ano todo, CBR11 e CBR09 em maio, CBR05 em junho).'],r:'soma dos pivôs = rateado; talhões não passam do custo do pivô; CBR13 agrupada numa linha',par:[['Gestão de energia → Custo por pivô','h_bomb','ec_pivo']]},
+ {t:'Custo por pivô: R$ por mil m³ e R$ por mm/ha',p:['Nova seção <b>Custo por pivô</b> na Gestão de energia: pivôs do mais barato ao mais caro, com área, m³, lâmina (mm), kWh/m³, total (energia + encargos), <b>R$ por mil m³</b>, <b>R$ por mm/ha</b> e o R$ por mm/ha só da energia.','Tabela do R$ por mm/ha mês a mês e comparação <b>2026 × 2025</b> de cada pivô.','2026 (modo de teste): Pivô 01 R$ 0,81 por mm/ha; Pivôs 02, 03 e 04 cerca de R$ 1,06; Pivô 09 R$ 1,20; Pivô 06 R$ 1,23; Pivô 05 R$ 1,31; Pivô 10 R$ 1,32.'],r:'R$/mm/ha = R$ por mil m³ ÷ 100 (Pivô 01: 0,812)',par:[['Custo por pivô',null,'ec_pivo']]},
+ {t:'Custo por talhão e o que conferir',p:['<b>Por talhão</b>: o custo do pivô dividido pelos apontamentos de cada talhão (lâmina × área), com m³, lâmina, energia, total, R$/ha e R$ por mm/ha. Só nos períodos com apontamento por talhão (os arquivos detalhados começam em set/2026).','<b>Para conferir</b>: mês em que o kWh/m³ da casa passou 30% do padrão dela (pode ser apontamento faltando ou bomba fora do normal) e energia cobrada sem volume apontado.','Ex.: RU38 (Pivô 01) R$ 538,61 para 82 mm em 2026; CBR03 em mai/2026 com 2,60 kWh/m³ contra 0,23 de padrão.'],r:'tabela por talhão; RU38 pela X-IA; avisos de kWh/m³ e de energia sem volume',par:[['Por talhão e para conferir (fim da página)',null,'ec_pivo']]},
+ {t:'Aba Pivôs, Relatórios, Excel e X-IA',p:['<b>Pivôs</b>: novo quadro “Energia do bombeamento” com R$ por mil m³ e R$ por mm/ha dos últimos 3 meses com fatura, e o botão para a Gestão de energia.','<b>Relatórios → Gestão de energia</b> com o custo por pivô e por talhão.','<b>Excel</b>: abas Custo por pivô, Custo por pivô mês a mês, Custo por talhão e Rateio a conferir.','<b>X-IA</b>: nova ferramenta <b>energia_pivos</b> (ex.: “quanto custou irrigar o RU38 em 2026?”).'],r:'quadro na aba Pivôs; “Ver na Gestão de energia”; Excel com as 4 abas; X-IA com 12 ferramentas; 594 verificações passando',par:[['Aba Pivôs','h_pivos','ec_pivos_aba'],['Relatórios → Gestão de energia',null,'ec_rel']]}
 ]}];
-(function(){var n=138;G.forEach(function(g){g.it.forEach(function(it){it.n=n++;});});})();
-var host=document.getElementById('itens'),KEY='im-aprov-v0140',sv={};try{sv=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){sv={};}
+(function(){var n=150;G.forEach(function(g){g.it.forEach(function(it){it.n=n++;});});})();
+var host=document.getElementById('itens'),KEY='im-aprov-v0170',sv={};try{sv=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){sv={};}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(sv));}catch(e){}}
 var TOT=0,PARES={};
 function fig(lado,k,par,leg,cel,cap){if(!k)return '<figure class="'+lado+(cel?' cel':'')+'"><figcaption>'+(lado==='hoje'?'HOJE':'PROPOSTA')+'</figcaption><div class="vazio">'+(lado==='hoje'?'Não existe hoje.':'')+'</div></figure>';
@@ -142,7 +144,7 @@ G.forEach(function(gr){var h=document.createElement('h2');h.className='grupo';h.
  });});
 function cont(){var n=0;Object.keys(sv).forEach(function(k){if(sv[k].v)n++;});document.getElementById('cont').textContent=n+' de '+TOT+' respondidos';}
 cont();
-function texto(){var o=['IrrigaManager v0.14.0 · Energia por casa de bomba · respostas',''];G.forEach(function(gr){o.push(gr.g);gr.it.forEach(function(it){var s=sv[it.n]||{};o.push('ITEM '+it.n+' · '+it.t.replace(/<[^>]+>/g,'')+': '+(s.v||'Sem resposta'));if(s.c&&s.c.trim())o.push('  Comentário: '+s.c.trim());});o.push('');});return o.join('\n');}
+function texto(){var o=['IrrigaManager v0.17.0 · Custo de energia por pivô · respostas',''];G.forEach(function(gr){o.push(gr.g);gr.it.forEach(function(it){var s=sv[it.n]||{};o.push('ITEM '+it.n+' · '+it.t.replace(/<[^>]+>/g,'')+': '+(s.v||'Sem resposta'));if(s.c&&s.c.trim())o.push('  Comentário: '+s.c.trim());});o.push('');});return o.join('\n');}
 function copiar(){var t=texto(),out=document.getElementById('saida'),ok=document.getElementById('copiado');out.textContent=t;out.hidden=false;
  function done(){ok.textContent='Copiado. Cole na conversa.';}
  function fb(){var r=document.createRange();r.selectNodeContents(out);var s=window.getSelection();s.removeAllRanges();s.addRange(r);try{if(document.execCommand('copy'))done();else ok.textContent='Selecionei o texto abaixo: copie com Ctrl+C ou segurando o dedo.';}catch(e){ok.textContent='Selecionei o texto abaixo: copie com Ctrl+C ou segurando o dedo.';}}
