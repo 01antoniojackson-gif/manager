@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 0.18.3 · 10/12/2026 · Cada laudo cai no seu talhão (aprovada em 10/12/2026, itens 165 e 166)
+
+Pedido de 10/12: "quero uma forma que eu envie todos os laudos e eles se encaixem nos seus talhões" (o laudo da RU44, gleba "RU4423521", 0 a 30 cm, virava "A30").
+
+- Talhão do laudo: apelido já ligado → gleba igual a um talhão → nome do arquivo (RUS_SOL_RU44_…) → gleba que começa com o nome do talhão (RU4423521 → RU44) → talhão novo. A profundidade não vira mais nome de talhão; a prévia mostra a gleba do laudo.
+- Laudos guardados: "ligar a um talhão" + Ligar, passando textura e química sem importar de novo; o app guarda o apelido da gleba (também quando o talhão é trocado na prévia).
+- t_solo_textura.js com 41 verificações (laudos de exemplo sem dados reais).
+
 ## 0.18.2 · 10/12/2026 · Laudo de solo em lista e fertilidade (aprovada em 10/12/2026, itens 162 a 164)
 
 Plano aprovado em 10/12, com a fertilidade incluída; o RU64 é talhão novo e será cadastrado depois.

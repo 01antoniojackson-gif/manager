@@ -108,6 +108,20 @@ async function importa(pg, lista) {
   const nv = await pg.evaluate(() => { const p = window.__im.slPerfil('p11|RU64'); return (p.cam[1].tex || {}).cls + '|' + ((window.__im.slQuimDe('p11|RU64')[1] || {}).v); });
   confere('quando o RU64 for cadastrado (em qualquer pivô), o perfil já usa o laudo guardado', nv === 'Areia franca|74', nv);
 
+  // v0.18.3: o laudo cai no talhão certo — gleba "RU4423521" e profundidade "0 a 30 cm" (sem o "A30" falso), nome do arquivo, ligar e apelido
+  await importa(pg, [arq('RUS_SOL_RU44_20261111_Ex.pdf'), arq('laudo_gleba_ZZ9.pdf')]);
+  const g3 = await pg.evaluate(() => window.__im.S.slTx.itens.map(R => R.key + '#' + R.cam + ':' + R.gleba));
+  confere('gleba "RU4423521" e arquivo RUS_SOL_RU44 → RU44 (Pivô 03); 0 a 30 cm → 0-20; nada de "A30"', g3[0] === 'p03|RU44#0:RU4423521' && !g3.some(x => x.includes('A30')), g3.join(' | '));
+  confere('gleba desconhecida "ZZ 9" → guardada como ZZ9 (talhão novo)', g3[1] === 'pend|ZZ9#0:ZZ 9', g3[1]);
+  confere('prévia mostra "gleba no laudo: RU4423521"', (await pg.textContent('#modal')).includes('gleba no laudo: RU4423521'));
+  await pg.click('#slTxOk'); await pg.waitForTimeout(400);
+  await pg.selectOption('[data-slpend="pend|ZZ9"]', 'p02|RU43'); await pg.click('[data-act="slPendLigar"][data-id="pend|ZZ9"]'); await pg.waitForTimeout(400);
+  const lg = await pg.evaluate(() => ({ t: (window.__im.D.cfg.solo.tal['p02|RU43'].tex || [])[0], p: !!window.__im.D.cfg.solo.tal['pend|ZZ9'], a: (window.__im.D.cfg.solo.apelidos || {}).ZZ9 }));
+  confere('"Ligar a um talhão": laudo guardado ZZ9 vai para o RU43 e o app lembra o apelido', lg.t && lg.t.cls && !lg.p && lg.a === 'p02|RU43', JSON.stringify({ cls: lg.t && lg.t.cls, pend: lg.p, apelido: lg.a }));
+  await importa(pg, [arq('laudo_gleba_ZZ9.pdf')]);
+  confere('próximo laudo com a gleba "ZZ 9" já cai no RU43 sozinho', await pg.evaluate(() => window.__im.S.slTx.itens[0].key) === 'p02|RU43');
+  await pg.click('[data-close="1"]'); await pg.waitForTimeout(100);
+
   // Excel do solo com a aba de textura
   const dl = pg.waitForEvent('download'); await pg.evaluate(() => { const b = document.createElement('button'); b.setAttribute('data-act', 'slXls'); b.id = 'tXls'; document.querySelector('main').appendChild(b); }); await pg.click('#tXls');
   const xp = path.join(__dirname, 'saida', 'solo_textura.xlsx'); fs.mkdirSync(path.dirname(xp), { recursive: true }); await (await dl).saveAs(xp);

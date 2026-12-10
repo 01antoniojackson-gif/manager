@@ -1,4 +1,4 @@
-<title>IrrigaManager v0.18.2 · Laudo do IBRA / Megalab e fertilidade (ITENS 162 a 164)</title>
+<title>IrrigaManager v0.18.3 · Cada laudo no seu talhão (ITENS 165 e 166)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>/* Página de aprovação no padrão de docs/padrao-pagina-aprovacao.md: marfim e ouro (Claro), azul-noite e ouro (Escuro),
@@ -88,10 +88,10 @@ textarea{width:100%;min-height:44px;border:1px solid var(--bd);border-radius:var
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<div class="topo"><div class="topo-in"><b>IrrigaManager · v0.18.2</b><span id="cont">0 de 0 respondidos</span><span class="sp"></span><button type="button" class="bt pr" id="copiar">Copiar respostas</button></div></div>
+<div class="topo"><div class="topo-in"><b>IrrigaManager · v0.18.3</b><span id="cont">0 de 0 respondidos</span><span class="sp"></span><button type="button" class="bt pr" id="copiar">Copiar respostas</button></div></div>
 <main>
-<h1>IrrigaManager v0.18.2 · Laudo de solo em lista e fertilidade</h1>
-<p class="sub">Plano aprovado em 10/12 (a: aprovo; b: incluir fertilidade; RU64 é talhão novo, será cadastrado depois). <b>PROPOSTA</b> é o app de verdade importando o seu laudo <b>RUS_SOL_RU64_20261202_Ex.pdf</b>; <b>HOJE</b> é a versão 0.18.1 com o mesmo arquivo. O quadro de fertilidade usa laudos de exemplo (números inventados).</p>
+<h1>IrrigaManager v0.18.3 · Cada laudo cai no seu talhão</h1>
+<p class="sub">Pedido de 10/12 (“quero uma forma que eu envie todos os laudos e eles se encaixem nos seus talhões”), depois do laudo da RU44 ter virado “A30”. <b>PROPOSTA</b> é o app de verdade importando os seus laudos da RU44 e da RU64 de uma vez; <b>HOJE</b> é a versão 0.18.2 com os mesmos arquivos.</p>
 <ul class="como"><li>Toque numa imagem para ampliar. Na imagem ampliada, toque de novo para alternar entre HOJE e PROPOSTA.</li><li>As respostas ficam guardadas neste aparelho até você copiar.</li></ul>
 <div id="itens" style="display:contents"></div>
 <section class="fim" aria-labelledby="fimT">
@@ -108,7 +108,7 @@ textarea{width:100%;min-height:44px;border:1px solid var(--bd);border-radius:var
   <li>Jaguaruana: modelo do WhatsApp, lâmina nos relatórios e campos de bomba e válvula (guardados para depois).</li>
   <li>Firebase: acesso em vários aparelhos e perfis.</li>
  </ul>
- <p>Testes: <b>tools/testes/t_solo_textura.js</b> (36 verificações) e os outros 17, todos passando (643 no total).</p>
+ <p>Testes: <b>tools/testes/t_solo_textura.js</b> (41 verificações) e os outros 17, todos passando (648 no total).</p>
  <button type="button" class="bt pr gr" id="copiar2">Copiar respostas</button><span id="copiado" role="status"></span><pre id="saida" hidden></pre>
 </section>
 </main>
@@ -119,13 +119,12 @@ var IM=/*SHOTS*/;
 var S=IM.src,DM=IM.dim;
 var REF='tools/testes/t_solo_textura.js';
 var G=[
-{g:'Laudo de solo em lista e fertilidade',it:[
- {t:'Leitura do laudo em lista (IBRA / Megalab)',p:['O app lê o laudo com o cabeçalho “rótulo → valor” e os resultados em lista (Ensaio · Resultado · Unidade), um PDF por amostra, em uma ou mais páginas: <b>Nome da Gleba</b> → talhão, <b>Profundidade da Amostra</b> → camada, número da amostra e data do ensaio.','Do seu laudo do RU64 (20 a 40 cm): areia 852, silte 65 e argila 83 g/kg → <b>85,2 / 6,5 / 8,3%</b>, MO 11 g/dm³ → <b>1,1%</b>, <b>areia franca</b>, textura arenosa.','Também lê laudos de outros laboratórios no mesmo formato: g/kg ou %, MO em g/dm³, g/kg ou dag/kg, ou só o carbono orgânico; “&lt; LQ” vira zero.'],r:'laudo real do RU64 lido: 85,2/6,5/8,3%, areia franca, química completa',par:[['Importar o laudo do RU64','h_prev','p_prev']]},
- {t:'Talhão ainda não cadastrado (RU64)',p:['“RU64 A” vira RU64 (a letra do setor é ignorada). Como o RU64 ainda não está no cadastro, a prévia já vem em <b>“RU64 · talhão novo (guardar até cadastrar)”</b>: é só salvar.','O laudo fica no quadro <b>Laudos guardados para talhões ainda não cadastrados</b> e entra sozinho no perfil do RU64 quando ele for cadastrado, em qualquer pivô.'],r:'RU64 guardado; ao cadastrar, o perfil já usa a textura e a química',par:[['Laudo guardado do RU64',null,'p_pend']]},
- {t:'Fertilidade do solo (análise química)',p:['Quadro <b>Fertilidade do solo · análise química</b> por talhão e camada: pH (CaCl₂ e água), MO, P, K, Ca, Mg, Na, Al, H+Al, SB, CTC, V%, m%, S, B, Cu, Fe, Mn e Zn.','Cátions sempre em mmolc/dm³ (laudo em cmolc/dm³ × 10; K em mg/dm³ ÷ 39,1). V abaixo de 50% e m acima de 20% em destaque. Laudo só com química (sem granulometria) também entra.','Excel do solo com a aba <b>Fertilidade do solo</b>; a X-IA passa a citar a fertilidade do talhão. Base para a recomendação de calagem e adubação mais à frente.'],r:'643 verificações passando (10 novas)',par:[['Fertilidade do solo (laudos de exemplo)',null,'p_fert']]}
+{g:'Cada laudo cai no seu talhão',it:[
+ {t:'Reconhecimento do talhão',p:['O laudo da RU44 traz a gleba <b>“RU4423521”</b> (nome + código) e a profundidade “0 a 30 cm”; o app lia o “a 30” como talhão <b>A30</b>. Agora: apelido já ligado → gleba igual a um talhão → <b>nome do arquivo</b> (RUS_SOL_<b>RU44</b>_…) → gleba que começa com o nome do talhão (<b>RU44</b>23521) → talhão novo.','A profundidade nunca mais vira nome de talhão. A prévia mostra “gleba no laudo: RU4423521” para conferir.','Resultado com os seus arquivos: RU44 → <b>RU44 · Pivô 03</b> (0-20, “no laudo: 0-30 cm”, areia franca, 82,5/7,3/10,2%); RU64 → talhão novo, guardado. É só selecionar todos os PDFs e salvar.'],r:'RU44 no Pivô 03 sozinho; sem A30',par:[['Importar os laudos da RU44 e da RU64 juntos','h_prev','p_prev']]},
+ {t:'Ligar a um talhão e apelido',p:['No quadro <b>Laudos guardados</b>, cada laudo tem “ligar a um talhão…” + <b>Ligar</b>: passa a textura e a química para o talhão escolhido, sem importar de novo.','O app <b>lembra</b> a ligação: o próximo laudo com o mesmo nome de gleba já cai no talhão. O mesmo vale quando você troca o talhão na prévia antes de salvar.','O “A30” que ficou guardado aí: é só usar “apagar” (ou Ligar ao RU44) e importar de novo.'],r:'648 verificações passando (5 novas)',par:[['Laudos guardados com Ligar',null,'p_pend']]}
 ]}];
-(function(){var n=162;G.forEach(function(g){g.it.forEach(function(it){it.n=n++;});});})();
-var host=document.getElementById('itens'),KEY='im-aprov-v0182',sv={};try{sv=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){sv={};}
+(function(){var n=165;G.forEach(function(g){g.it.forEach(function(it){it.n=n++;});});})();
+var host=document.getElementById('itens'),KEY='im-aprov-v0183',sv={};try{sv=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){sv={};}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(sv));}catch(e){}}
 var TOT=0,PARES={};
 function fig(lado,k,par,leg,cel,cap){if(!k)return '<figure class="'+lado+(cel?' cel':'')+'"><figcaption>'+(lado==='hoje'?'HOJE':'PROPOSTA')+'</figcaption><div class="vazio">'+(lado==='hoje'?'Não existe hoje.':'')+'</div></figure>';
@@ -143,7 +142,7 @@ G.forEach(function(gr){var h=document.createElement('h2');h.className='grupo';h.
  });});
 function cont(){var n=0;Object.keys(sv).forEach(function(k){if(sv[k].v)n++;});document.getElementById('cont').textContent=n+' de '+TOT+' respondidos';}
 cont();
-function texto(){var o=['IrrigaManager v0.18.2 · Laudo de solo em lista e fertilidade · respostas',''];G.forEach(function(gr){o.push(gr.g);gr.it.forEach(function(it){var s=sv[it.n]||{};o.push('ITEM '+it.n+' · '+it.t.replace(/<[^>]+>/g,'')+': '+(s.v||'Sem resposta'));if(s.c&&s.c.trim())o.push('  Comentário: '+s.c.trim());});o.push('');});return o.join('\n');}
+function texto(){var o=['IrrigaManager v0.18.3 · Cada laudo no seu talhão · respostas',''];G.forEach(function(gr){o.push(gr.g);gr.it.forEach(function(it){var s=sv[it.n]||{};o.push('ITEM '+it.n+' · '+it.t.replace(/<[^>]+>/g,'')+': '+(s.v||'Sem resposta'));if(s.c&&s.c.trim())o.push('  Comentário: '+s.c.trim());});o.push('');});return o.join('\n');}
 function copiar(){var t=texto(),out=document.getElementById('saida'),ok=document.getElementById('copiado');out.textContent=t;out.hidden=false;
  function done(){ok.textContent='Copiado. Cole na conversa.';}
  function fb(){var r=document.createRange();r.selectNodeContents(out);var s=window.getSelection();s.removeAllRanges();s.addRange(r);try{if(document.execCommand('copy'))done();else ok.textContent='Selecionei o texto abaixo: copie com Ctrl+C ou segurando o dedo.';}catch(e){ok.textContent='Selecionei o texto abaixo: copie com Ctrl+C ou segurando o dedo.';}}

@@ -1,6 +1,6 @@
 {
   "name": "irrigamanager",
-  "version": "0.18.2",
+  "version": "0.18.3",
   "private": true,
   "description": "Gestão de pivôs centrais: mapa, horímetro, irrigação aplicada (consumo de água), cartilha de manutenção, checklist de inspeção, avaliação de uniformidade (CUC e CUD) e mapa de aspersores, monitoramento da umidade do solo e do pH e CE da água de irrigação.",
   "scripts": {
