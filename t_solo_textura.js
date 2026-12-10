@@ -81,17 +81,44 @@ async function importa(pg, lista) {
   await pg.click('[data-act="slFisSalvar"][data-id="p09|RU54"]'); await pg.waitForTimeout(300);
   confere('salvar o perfil do talhão mantém a textura do laudo', await pg.evaluate(() => (window.__im.D.cfg.solo.tal['p09|RU54'].tex || []).filter(Boolean).length === 3));
 
+  // v0.18.2: laudo em lista (um PDF por amostra, como o do IBRA / Megalab) e análise química
+  await importa(pg, [arq('laudo_lista_RU54.pdf'), arq('laudo_lista_quimica.pdf')]);
+  const LQ = await pg.evaluate(() => window.__im.S.slTx.itens.map(R => R.erro ? 'ERRO:' + R.erro : { key: R.key, cam: R.cam, are: R.are, sil: R.sil, arg: R.arg, cls: R.cls, so: !!R.soQuim, am: R.amostra, q: R.quim }));
+  const a1 = LQ[0], a2 = LQ[1];
+  confere('lista: "Nome da Gleba RU54 A" → RU54, "0 a 20 cm" → 0-20, amostra 900001/26 (2 páginas, 1 amostra)', LQ.length === 2 && a1.key === 'p09|RU54' && a1.cam === 0 && a1.am === '900001/26', JSON.stringify(LQ.map(x => x.key + '#' + x.cam)));
+  confere('lista: granulometria 890/48/62 g/kg → 89/4,8/6,2% areia', a1.are === 89 && a1.sil === 4.8 && a1.arg === 6.2 && a1.cls === 'Areia', a1.are + '/' + a1.sil + '/' + a1.arg + ' ' + a1.cls);
+  confere('lista: química pH 5,6, MO 0,9%, P 18,4, K 1,8, CTC 34,8, V 60%, Al "< LQ" = 0, B 0,21, Zn 0,9 (sem "% de K na CTC" nem pH SMP)', a1.q && a1.q.ph === 5.6 && a1.q.mo === 0.9 && a1.q.p === 18.4 && a1.q.k === 1.8 && a1.q.ctc === 34.8 && a1.q.v === 60 && a1.q.al === 0 && a1.q.b === 0.21 && a1.q.zn === 0.9, JSON.stringify(a1.q));
+  confere('só química (outro laboratório): RU56 20-40, K 78,2 mg/dm³ = 2 mmolc, Ca 2,1 cmolc = 21 mmolc, H+Al 15, MO 1,2 dag/kg = 1,2%', a2.so && a2.key === 'p09|RU56' && a2.cam === 1 && a2.q.k === 2 && a2.q.ca === 21 && a2.q.mg === 6 && a2.q.hal === 15 && a2.q.mo === 1.2 && a2.q.pha === 6.1, JSON.stringify(a2));
+  const mdq = await pg.textContent('#modal');
+  confere('prévia: coluna Química (pH, V, P) e "sem granulometria neste laudo"', mdq.includes('pH 5,6 · V 60%') && mdq.includes('sem granulometria neste laudo'));
+  await foto(pg, 'tx_lista_previa');
+  await pg.click('#slTxOk'); await pg.waitForTimeout(400);
+  const QS = await pg.evaluate(() => ({ r54: window.__im.slQuimDe('p09|RU54')[0], r56: window.__im.slQuimDe('p09|RU56')[1], t54: (window.__im.D.cfg.solo.tal['p09|RU54'].tex || [])[0] }));
+  confere('salvo: fertilidade do RU54 (0-20) e do RU56 (20-40); textura do RU54 0-20 trocada pela do laudo em lista', QS.r54 && QS.r54.v === 60 && QS.r54.amostra === '900001/26' && QS.r56 && QS.r56.ca === 21 && QS.t54 && QS.t54.cls === 'Areia');
+  const fq = await pg.textContent('main');
+  confere('tela: quadro "Fertilidade do solo · análise química"', fq.includes('Fertilidade do solo · análise química') && fq.includes('900001/26'));
+  await foto(pg, 'tx_fert', { fullPage: true });
+
+  // talhão ainda não cadastrado (RU64): o laudo fica guardado e entra quando o talhão for cadastrado
+  await importa(pg, [arq('laudo_lista_RU64.pdf')]);
+  const p64 = await pg.evaluate(() => { const R = window.__im.S.slTx.itens[0]; return R.key + '#' + R.cam + ':' + R.cls; });
+  confere('RU64 fora do cadastro: "guardar até cadastrar" já escolhido (pend|RU64, 20-40, areia franca)', p64 === 'pend|RU64#1:Areia franca' && (await pg.textContent('#modal')).includes('talhão novo (guardar até cadastrar)'), p64);
+  await pg.click('#slTxOk'); await pg.waitForTimeout(400);
+  confere('quadro "Laudos guardados para talhões ainda não cadastrados" com RU64', (await pg.textContent('main')).includes('Laudos guardados para talhões ainda não cadastrados') && (await pg.textContent('main')).includes('RU64'));
+  const nv = await pg.evaluate(() => { const p = window.__im.slPerfil('p11|RU64'); return (p.cam[1].tex || {}).cls + '|' + ((window.__im.slQuimDe('p11|RU64')[1] || {}).v); });
+  confere('quando o RU64 for cadastrado (em qualquer pivô), o perfil já usa o laudo guardado', nv === 'Areia franca|74', nv);
+
   // Excel do solo com a aba de textura
   const dl = pg.waitForEvent('download'); await pg.evaluate(() => { const b = document.createElement('button'); b.setAttribute('data-act', 'slXls'); b.id = 'tXls'; document.querySelector('main').appendChild(b); }); await pg.click('#tXls');
   const xp = path.join(__dirname, 'saida', 'solo_textura.xlsx'); fs.mkdirSync(path.dirname(xp), { recursive: true }); await (await dl).saveAs(xp);
   const wbx = require('child_process').execSync('unzip -p "' + xp + '" xl/workbook.xml').toString();
-  confere('Excel do solo com a aba "Textura por talhão"', wbx.includes('Textura por talhão'));
+  confere('Excel do solo com as abas "Textura por talhão" e "Fertilidade do solo"', wbx.includes('Textura por talhão') && wbx.includes('Fertilidade do solo'));
   // modelo em Excel: gerar e ler de volta
   const mo = await pg.evaluate(() => window.__im.xlsxSlModelo().arrayBuffer().then(b => window.__im.slXlsxLinhas(b)).then(L => [L.length, L[0].join('|'), L[1].join('|')]));
   confere('modelo em Excel: cabeçalho e uma linha por talhão e camada, lido de volta pelo app', mo[0] > 60 && mo[1].startsWith('Talhão|Pivô / projeto|Profundidade (cm)|Areia total (g/kg)') && /^RU\d+\|Pivô/.test(mo[2]), mo[0] + ' · ' + mo[2]);
   // apagar
-  await pg.click('[data-act="slTexLimpar"]'); await pg.waitForTimeout(300);
-  confere('apagar a textura do laudo do talhão', await pg.evaluate(() => !((window.__im.D.cfg.solo.tal['p09|RU54'] || {}).tex)));
+  await pg.click('[data-act="slTexLimpar"][data-id="p09|RU54"]'); await pg.waitForTimeout(300);
+  confere('apagar o laudo do talhão (textura e química)', await pg.evaluate(() => { const t = window.__im.D.cfg.solo.tal['p09|RU54'] || {}; return !t.tex && !t.quim; }));
 
   // celular
   const cel = await ctx.newPage(); cel.on('pageerror', e => erros.push(e.message));

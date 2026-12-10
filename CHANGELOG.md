@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 0.18.2 · 10/12/2026 · Laudo de solo em lista e fertilidade (aprovada em 10/12/2026, itens 162 a 164)
+
+Plano aprovado em 10/12, com a fertilidade incluída; o RU64 é talhão novo e será cadastrado depois.
+
+- Importar análise física lê o laudo em lista (ex.: IBRA / Megalab, um PDF por amostra): Nome da Gleba → talhão, Profundidade da Amostra → camada, número e data; granulometria em g/kg ou %, MO em g/dm³, g/kg ou dag/kg (ou carbono orgânico); "< LQ" = 0.
+- Talhão fora do cadastro (ex.: "RU64 A"): laudo guardado e aplicado sozinho quando o talhão for cadastrado com o mesmo nome; quadro "Laudos guardados para talhões ainda não cadastrados".
+- Fertilidade do solo: análise química por talhão e camada (pH CaCl₂/água, MO, P, K, Ca, Mg, Na, Al, H+Al, SB, CTC, V%, m%, S, B, Cu, Fe, Mn, Zn), cátions convertidos para mmolc/dm³; laudo só com química também entra. Aba no Excel do solo e na X-IA.
+- t_solo_textura.js com 36 verificações (laudos de exemplo em lista, sem dados reais).
+
 ## 0.18.1 · 10/12/2026 · Faturas de energia faltando (aprovada em 10/12/2026, itens 160 e 161)
 
 Plano aprovado em 10/12 ("está faltando algumas faturas… CBR05 falta bastante, em janeiro também faltam umas 3").
