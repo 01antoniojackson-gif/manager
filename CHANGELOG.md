@@ -1,6 +1,47 @@
 # Histórico de versões
 
-## 0.12.0 · 08/12/2026 · Pressão de funcionamento dos pivôs (FieldNet)
+## 0.14.0 · 08/12/2026 · Energia por casa de bomba e ranking de perdas
+
+Plano aprovado em 08/12: relatório por casa de bomba de todos os meses, gráficos de consumo e ranking das casas com prejuízo (multas, juros e as outras perdas).
+
+- Aba Gestão de energia com três seções: Painel, Por casa de bomba e Ranking de perdas.
+- Casa de bomba × mês: soma das UCs ativas de cada casa (ou uso, como Escritório; UC sem casa aparece com o próprio número), de jan a dez, por ano, com o valor à escolha (kWh, R$, R$/kWh, kWh/m³ ou perdas) e total por mês e por ano.
+- Gráfico de barras empilhadas por casa de bomba (kWh ou R$) e comparação entre casas (R$/kWh, kWh/m³ e % da fatura em perdas).
+- Detalhe da casa: faturas, consumo e perdas do ano, consumo mensal e perdas por mês por tipo, e as UCs da casa.
+- Ranking de perdas (ultrapassagem de demanda, demanda complementar, reativo excedente, multa e juros, energia na ponta) por ano, últimos 12 ou 3 meses: total, % das faturas, projeção anual, barras por tipo, ação sugerida e lista das perdas por fatura.
+- Relatórios → Gestão de energia com o ranking e o valor por casa; Excel com as abas Casa × mês, Ranking de perdas e Perdas por fatura; X-IA com o resumo por casa e o ranking (parâmetro ano).
+- Correção: a altura das barras empilhadas do gráfico de consumo mensal (o segmento de cima ficava menor que o valor).
+- Teste tools/testes/t_energia_casas.js (23 verificações), com as 120 faturas de mar/2025 a out/2026 (texto já lido) em tools/testes/dados/energia/ano.
+
+## 0.13.1 · 08/12/2026 · Faturas da Enel no modelo de jan/2026
+
+- Leitura do modelo de fatura sem "UC / UC" no cabeçalho (jan/2026): a UC vem do código de débito automático e as datas de leitura da linha de baixo.
+- Fatura com o número da instalação no lugar da UC entra na UC já cadastrada (ex.: 9007508 → UC 61330354).
+- PDF sem texto (fatura salva como imagem, ex.: "Microsoft Print to PDF") mostra o motivo e pede a 2ª via original da Enel.
+- Nova categoria "Demanda complementar (contratada sem uso)", com aviso urgente: é a cobrança da demanda contratada que não foi usada (ex.: UC 9008166 em abr/2026, R$ 10.510,55).
+- Fatura refaturada (mesma UC e mês, emissão mais nova e outro valor) substitui a anterior; na prévia aparece "Refaturada". Duas emissões no mesmo lote: fica a mais nova.
+- Teste t_energia.js com a fatura de jan/2026 e o refaturamento (43 verificações).
+
+## 0.13.0 · 08/12/2026 · Gestão de energia (faturas da Enel) (aprovada, itens 134 a 137)
+
+Feita a partir das 15 faturas da Enel de outubro/2026 (13 UCs) e das respostas de 08/12: faturas zeradas ou só com o consumo mínimo ficam fora do painel e sem aviso; UC 9008165 = CBR03, UC 61330354 = CBR09, UC 9009173 = escritório; as outras casas de bomba serão confirmadas no app.
+
+- Nova aba "Gestão de energia" (antes de Relatórios; no celular, em "Mais").
+- Importar faturas (PDF), várias de uma vez. O app lê o PDF no navegador, sem biblioteca externa (texto com fontes Type1 e Type0, conteúdo em vários fluxos e formulários):
+  - UC, instalação, tarifa, mês de referência, datas de leitura, vencimento e bandeira;
+  - consumo na ponta, fora da ponta e no horário reservado; demanda medida e contratada;
+  - todos os itens da fatura, por categoria (energia, demanda, ultrapassagem, reativo, bandeira, multa e juros, iluminação pública, benefício de irrigante, créditos);
+  - o histórico de 13 meses do quadro da fatura.
+- Prévia: arquivo repetido e fatura já importada não são salvos de novo; UC com fatura zerada ou só com o consumo mínimo fica desativada (fora do painel, dos relatórios e dos avisos). No app publicado o PDF fica guardado com a fatura.
+- Painel: resumo do mês (total, kWh, R$/kWh, ultrapassagem, reativo, ponta, multa e juros, desconto de irrigante), pontos de atenção, tabela das UCs ativas com kWh/m³ e gráfico do consumo mensal.
+- Avisos: ultrapassagem de demanda (com os meses acima da contratada), reativo excedente, consumo na ponta, multa e juros por atraso e demanda contratada muito acima do uso (com sugestão).
+- Detalhe da UC: cadastro (casa de bomba, uso, desativada), fatura do mês com custo por categoria, consumo mensal, demanda medida × contratada e tabela mês a mês. Sugestão de casa de bomba pela correlação do consumo com o volume bombeado.
+- X-IA (avisos e ferramenta energia), sininho (fatura do mês não importada a partir do dia 15), Relatórios → Gestão de energia, Excel (Faturas, Itens das faturas, Histórico 13 meses) e Configurações.
+- As 13 UCs de outubro/2026 já estão no app publicado (importadas por você), com CBR03, CBR09 e Escritório ligados.
+- Teste tools/testes/t_energia.js (37 verificações), com o texto de 6 faturas em tools/testes/dados/energia (sem código de barras, chave de acesso ou CNPJ). Com FATURAS=pasta, importa os PDFs reais.
+- A versão de clima e manejo diário (feita antes nesta data) foi retirada a pedido e fica para depois.
+
+## 0.12.0 · 08/12/2026 · Pressão de funcionamento dos pivôs (FieldNet) (aprovada, itens 130 a 133)
 
 Feita a partir dos 9 relatórios "Irrigação diária" do FieldNet (08/11 a 08/12/2026) e das respostas de 08/12: faixa = pressão de projeto da carta Senninger ±10%; Pivô 09 sem leitura por enquanto; relatório a cada 30 dias; horas de funcionamento, área irrigada e vazão média também no relatório.
 

@@ -370,6 +370,27 @@ tr.cfcan td{color:var(--tx3)}.hcf{grid-template-columns:repeat(3,minmax(0,1fr))}
 .irjon{font-weight:800}.irjst{margin:8px 0}.t td.irjprog{white-space:normal!important;min-width:240px;max-width:360px;font-size:12.5px;line-height:1.35}.irjdet>td{background:var(--sf2);padding:10px!important}
 .jgt input{height:34px;padding:0 6px;font-size:13px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);color:var(--tx)}
 .bn.bnt{font-size:19px;line-height:1.25;margin:6px 0 4px}
+.enk{grid-template-columns:repeat(4,1fr)}.enk .kpi small{display:block;margin-top:4px;font-size:11px;color:var(--tx3);line-height:1.25}.enk .kpi b{font-size:19px}.enk .kc{border-color:var(--crit)}.enk .kc b{color:var(--crit)}.enk .kw{border-color:var(--warn)}
+@media(max-width:700px){.enk{grid-template-columns:repeat(2,1fr)}.enk .kpi b{font-size:16px}}
+.enbf{fill:var(--ag1);background:var(--ag1)}.enbr{fill:var(--ag2);background:var(--ag2)}.enbp{fill:var(--ag3);background:var(--ag3)}
+.ensw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.enlg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--tx2);margin-top:6px}
+.enlf{fill:none;stroke:var(--ag1);stroke-width:2.2;stroke-linejoin:round}.enlfp{fill:var(--ag1);stroke:var(--sf);stroke-width:2}.enlfs{background:var(--ag1)}
+.enlp{fill:none;stroke:var(--ag3);stroke-width:2;stroke-linejoin:round}.enlpp{fill:var(--ag3);stroke:var(--sf);stroke-width:2}.enlps{background:var(--ag3)}
+.endc{stroke:var(--crit);stroke-width:1.6;stroke-dasharray:6 4}.endct{fill:var(--crit)}.endcs{background:repeating-linear-gradient(90deg,var(--crit) 0 4px,transparent 4px 6px);height:3px!important;vertical-align:3px!important}
+.enbar{display:block;height:9px;border-radius:0 3px 3px 0;background:var(--c-graf,var(--ac))}.enbar.crit{background:var(--crit)}.enbar.warn{background:var(--warn)}
+.encat td{padding-top:6px;padding-bottom:6px}.enh4{margin:14px 0 6px;font-size:13px;color:var(--tx2)}
+.enav li{display:block}.enav li .pill{margin-right:4px}
+.enrefs button{padding:6px 10px}
+.enck{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px}
+.endes summary{cursor:pointer;list-style:none}.endes summary::-webkit-details-marker{display:none}.endes[open] summary{margin-bottom:8px}
+.enuc td{vertical-align:top}.enpen{font-size:12px;white-space:nowrap}.enpen .crit{color:var(--crit)}.enpen .warn{color:var(--warn)}
+.ensub{margin:0 0 12px}.enmet button,.enrefs button{padding:6px 10px}
+.encm td,.encm th{padding:6px 7px;font-size:12.5px}.encm td.enh{font-style:italic;color:var(--tx2)}.encm tr.entot td{border-top:2px solid var(--ln)}
+.enrk{list-style:none;margin:0;padding:0;display:grid;gap:14px}.enrkh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.enrkn{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:var(--sf2);font:600 12px var(--n)}.enrkv{margin-left:auto;font:600 15px var(--n)}
+.enstk{display:flex;gap:2px;height:14px;margin:6px 0 4px;background:var(--bg);border-radius:4px;overflow:hidden}.enseg{display:block;height:100%}
+.enpl{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--tx2);margin-top:10px}
+.encmp td{padding-top:6px;padding-bottom:6px}
 </style>
 </head><body>
 <div class="shell">
@@ -381,6 +402,7 @@ tr.cfcan td{color:var(--tx3)}.hcf{grid-template-columns:repeat(3,minmax(0,1fr))}
 <div id="toast" class="toast" role="status" hidden></div>
 <input id="fotoIn" type="file" accept="image/*" capture="environment" hidden>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="raio" viewBox="0 0 24 24"><path d="M13.2 2.8 5.6 13.4h5.6l-1.2 7.8 7.8-10.9h-5.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
 <symbol id="sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 <symbol id="lua" viewBox="0 0 24 24"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
 <symbol id="auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
@@ -449,8 +471,8 @@ function kvGet(k){return idb().then(function(d){if(!d)return null;return new Pro
 function kvSet(k,v){return idb().then(function(d){if(!d)return false;return new Promise(function(res){try{var t=d.transaction('kv','readwrite');if(v==null)t.objectStore('kv').delete(k);else t.objectStore('kv').put(v,k);t.oncomplete=function(){res(true);};t.onerror=function(){res(false);};}catch(e){res(false);}});});}
 
 // ---------- estado e dados ----------
-var COLS=['pivos','avaliacoes','leituras','cfg','checklists','pendencias','aspersores','manutencoes','ocorrencias','irrigacoes','irr_hist','irr_arq','conferencias','solo','agua','pressao'];
-var D={pivos:{},avaliacoes:{},leituras:{},cfg:{},checklists:{},pendencias:{},aspersores:{},manutencoes:{},ocorrencias:{},irrigacoes:{},irr_hist:{},irr_arq:{},conferencias:{},solo:{},agua:{},pressao:{}};
+var COLS=['pivos','avaliacoes','leituras','cfg','checklists','pendencias','aspersores','manutencoes','ocorrencias','irrigacoes','irr_hist','irr_arq','conferencias','solo','agua','pressao','energia'];
+var D={pivos:{},avaliacoes:{},leituras:{},cfg:{},checklists:{},pendencias:{},aspersores:{},manutencoes:{},ocorrencias:{},irrigacoes:{},irr_hist:{},irr_arq:{},conferencias:{},solo:{},agua:{},pressao:{},energia:{}};
 var S={mode:'loading',stale:false,ro:false,view:'mapa',sel:null,selT:0,area:1,ed:false,uP:null,uA:null,pend:[],userName:'',userId:null,cfmDel:null,cP:null,cA:null,ckEdit:null,canEdit:false,aP:null,aspS:null,aspTamp:false,aspOff:false,aspM:'v',aspIn:'',aspVao:1,tP:null,tMode:'p',ctEdit:null};
 var DB=null,ASSETS=null,DL=null,USER=null;
 var PALL=[],P=[],A=[],L=[],C=[],PD=[],MT=[],OC=[],CFG=Object.assign({},CFG0),FOTO={tipo:'aval'};
@@ -1270,6 +1292,371 @@ function xiaPressao(a){var q=xiaPivo(a&&a.pivo),ps=q?[q]:PALL,f=prCfg();return {
  return {pivo:pnm(p),fazenda:pivFz(p),relatorio:{de:r.de,ate:r.ult,desatualizado:r.desat},sem_leitura_de_pressao:r.sem,pressao_ultimos_7_dias_de_uso_bar:r.sem?null:rd(r.atual,2),projeto_bar:r.pj,diferenca_pct:r.dif!=null?rd(r.dif,1):null,situacao:r.sem?'sem leitura':r.st==='ok'?'dentro da faixa':r.st==='mut'?'sem carta':(r.dif>0?'acima':'abaixo'),p10_p90_mes_bar:r.sem?null:[rd(r.min30,2),rd(r.max30,2)],variacao_x_semanas_anteriores_pct:r.var!=null?rd(r.var,1):null,horas_30_dias:rd(r.h,1),area_irrigada_30_dias_ha:rd(r.a,2),vazao_media_cadastrada_L_s:r.q!=null?rd(r.q,1):null,dias_parados:r.parados,
   dias:prDias(p.id).slice(-31).map(function(x){return {data:x.d,horas:x.h,area_ha:x.a,vazao_L_s:x.q,pressao_bar:x.pm,p10:x.pmin,p90:x.pmax};})};})};}
 
+// leitor genérico de texto de PDF (faturas) (Tj/TJ literal e hex, Td/TD/Tm/T*, formulários)
+function enStr(s,i){var o=[],d=1;i++;while(i<s.length&&d>0){var c=s.charCodeAt(i);
+  if(c===92){i++;var e=s.charAt(i);if(/[0-7]/.test(e)){var oc=e;if(/[0-7]/.test(s.charAt(i+1))){oc+=s.charAt(++i);if(/[0-7]/.test(s.charAt(i+1)))oc+=s.charAt(++i);}o.push(parseInt(oc,8));}
+   else if(e==='n')o.push(10);else if(e==='r')o.push(13);else if(e==='t')o.push(9);else if(e==='b')o.push(8);else if(e==='f')o.push(12);else if(e==='\r'||e==='\n'){if(e==='\r'&&s.charAt(i+1)==='\n')i++;}else o.push(e.charCodeAt(0));i++;continue;}
+  if(c===40)d++;else if(c===41){d--;if(!d){i++;break;}}o.push(c);i++;}
+ return [o,i];}
+function enTok(s){var t=[],i=0,n=s.length;while(i<n){var c=s.charAt(i);
+  if(/\s/.test(c)){i++;continue;}
+  if(c==='%'){while(i<n&&s.charAt(i)!=='\n'&&s.charAt(i)!=='\r')i++;continue;}
+  if(c==='('){var r=enStr(s,i);t.push({k:'s',v:r[0]});i=r[1];continue;}
+  if(c==='<'&&s.charAt(i+1)!=='<'){var e=s.indexOf('>',i),h=s.slice(i+1,e).replace(/\s/g,'');if(h.length%2)h+='0';var b=[];for(var j=0;j<h.length;j+=2)b.push(parseInt(h.substr(j,2),16));t.push({k:'s',v:b,h:1});i=e+1;continue;}
+  if(c==='['){t.push({k:'['});i++;continue;}if(c===']'){t.push({k:']'});i++;continue;}
+  if(c==='<'||c==='>'){i+=2;t.push({k:'d'});continue;}
+  if(c==='/'){var m=/^\/[^\s\/\[\]\(\)<>{}%]*/.exec(s.slice(i,i+80));t.push({k:'n',v:m[0].slice(1)});i+=m[0].length;continue;}
+  var m2=/^[^\s\/\[\]\(\)<>{}%]+/.exec(s.slice(i,i+64));if(!m2){i++;continue;}var w=m2[0];i+=w.length;
+  if(/^[+-]?(\d+\.?\d*|\.\d+)$/.test(w))t.push({k:'#',v:+w});else t.push({k:'o',v:w});}
+ return t;}
+function enLerPdf(buf){var u8=new Uint8Array(buf),O=fnObjs(u8),prom=[],dec={};
+ var ref=function(d,k){var m=new RegExp('/'+k+'\\s+(\\d+)\\s+0\\s+R').exec(d);return m?m[1]:null;};
+ var sub=function(d,k){var i=d.indexOf('/'+k);if(i<0)return null;i=d.indexOf('<<',i);var dp=0,j=i;for(;j<d.length;j++){if(d.substr(j,2)==='<<'){dp++;j++;}else if(d.substr(j,2)==='>>'){dp--;j++;if(!dp)break;}}return d.slice(i+2,j-1);};
+ var mapa=function(d){var o={},r=/\/([^\s\/<>\[\]]+)\s+(\d+)\s+0\s+R/g,x;while((x=r.exec(d||'')))o[x[1]]=x[2];return o;};
+ var conts=function(d){var a=/\/Contents\s*\[([^\]]*)\]/.exec(d);if(a)return (a[1].match(/\d+(?=\s+0\s+R)/g)||[]);var c=ref(d,'Contents');return c?[c]:[];};
+ var recs=function(d,k){var r=ref(d,k);if(r&&O[r]&&!new RegExp('/'+k+'\\s*<<').test(d))return O[r].dict;return sub(d,k)||'';};
+ var need={};Object.keys(O).forEach(function(n){var d=O[n].dict;if(/\/ToUnicode/.test(d)){var t=ref(d,'ToUnicode');if(t)need[t]=1;}if(/\/Type\s*\/Page\b/.test(d))conts(d).forEach(function(c){need[c]=1;});if(/\/Subtype\s*\/Form/.test(d))need[n]=1;});
+ Object.keys(need).forEach(function(n){if(O[n]&&O[n].raw)prom.push(fnStream(O[n]).then(function(b){dec[n]=fnLat(b);},function(){dec[n]='';}));});
+ return Promise.all(prom).then(function(){var toks=[],fcache={};
+  var fonte=function(n){if(fcache[n])return fcache[n];var d=(O[n]||{}).dict||'',t=ref(d,'ToUnicode');var f={cm:t&&dec[t]!=null?fnCMap(dec[t]):null,two:/Identity-H|Type0/.test(d)};return fcache[n]=f;};
+  var roda=function(src,res,pi,ox,oy,dep){var fm=mapa(recs(res,'Font')),xm=mapa(recs(res,'XObject')),tk=enTok(src),st=[],f=null,fs=0,lx=0,ly=0,tl=0,cx=0,cy=0;
+   var put=function(b){if(!f)return;var s='';if(f.cm){var two=f.two;for(var i=0;i<b.length;i+=two?2:1){var c=two?(b[i]<<8)|(b[i+1]||0):b[i];var u=f.cm[c];s+=u!=null?u:(two?'':String.fromCharCode(c));}}else{for(var j=0;j<b.length;j++)s+=String.fromCharCode(b[j]);}
+    s=s.replace(/\ufffd/g,'');if(s.length)toks.push({p:pi,x:ox+lx,y:oy+ly,s:fs,t:s});};
+   for(var i=0;i<tk.length;i++){var k=tk[i];if(k.k!=='o'){st.push(k);continue;}var op=k.v,a=st;st=[];
+    if(op==='BT'){lx=ly=0;}else if(op==='Tf'){var nm=a[a.length-2];f=nm&&fm[nm.v]?fonte(fm[nm.v]):null;fs=a[a.length-1]?a[a.length-1].v:0;}
+    else if(op==='Td'||op==='TD'){lx+=a[0].v;ly+=a[1].v;if(op==='TD')tl=-a[1].v;}else if(op==='Tm'){lx=a[4].v;ly=a[5].v;}else if(op==='TL'){tl=a[0].v;}
+    else if(op==='T*'){ly-=tl;}else if(op==='Tj'){if(a[0]&&a[0].k==='s')put(a[0].v);}
+    else if(op==='\''||op==='"'){ly-=tl;var q=a[a.length-1];if(q&&q.k==='s')put(q.v);}
+    else if(op==='TJ'){var bb=[];a.forEach(function(z){if(z.k==='s')bb=bb.concat(z.v);else if(z.k==='#'&&z.v<-200&&f&&!f.two)bb.push(32);});put(bb);}
+    else if(op==='Do'&&dep<3){var x=a[0]&&xm[a[0].v];if(x&&O[x]&&dec[x]!=null&&/\/Subtype\s*\/Form/.test(O[x].dict))roda(dec[x],recs(O[x].dict,'Resources'),pi,ox,oy,dep+1);}}};
+  var pi=0;Object.keys(O).map(Number).sort(function(a,b){return a-b;}).forEach(function(n){var d=O[n].dict;if(!/\/Type\s*\/Page\b/.test(d))return;var cs=conts(d).filter(function(c){return dec[c]!=null;});if(cs.length)roda(cs.map(function(c){return dec[c];}).join('\n'),recs(d,'Resources'),pi,0,0,0);pi++;});
+  return toks;});}
+function enLinhas(toks){var L=[];toks.slice().sort(function(a,b){return a.p-b.p||b.y-a.y||a.x-b.x;}).forEach(function(t){var l=L[L.length-1];if(l&&l.p===t.p&&Math.abs(l.y-t.y)<1.2)l.t.push(t);else L.push({p:t.p,y:t.y,t:[t]});});
+ L.forEach(function(l){l.t.sort(function(a,b){return a.x-b.x;});l.s=l.t.map(function(t){return t.t.trim();}).filter(Boolean).join('  ');});return L;}
+function enNum(s){s=String(s==null?'':s).trim();var neg=/-$/.test(s);s=s.replace(/-$/,'');if(!/^[\d.,]+$/.test(s))return null;var v;
+ if(/,\d+$/.test(s))v=+s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))v=+s.replace(/\./g,'');else v=+s;return isFinite(v)?(neg?-v:v):null;}
+var EN_MES={JAN:1,FEV:2,MAR:3,ABR:4,MAI:5,JUN:6,JUL:7,AGO:8,SET:9,OUT:10,NOV:11,DEZ:12};
+function enIso(br){var m=/^(\d\d)\/(\d\d)\/(\d{4})$/.exec(br||'');return m?m[3]+'-'+m[2]+'-'+m[1]:null;}
+function enJunta(L){L.forEach(function(l){var o=[];l.t.forEach(function(t){var p=o[o.length-1];if(p&&Math.abs(t.x-p.x)<0.6)p.t+=t.t;else o.push({x:t.x,y:t.y,t:t.t});});o.forEach(function(t){t.t=t.t.replace(/\s+/g,' ').trim();});l.c=o.filter(function(t){return t.t;});l.s=l.c.map(function(t){return t.t;}).join(' | ');});return L;}
+function enCat(d){d=d.toLowerCase();
+ if(/art\.? ?323|cr[ée]dito/.test(d))return 'cred';if(/ultrapass/.test(d))return 'ultr';if(/complementar/.test(d))return 'comp';if(/reativ/.test(d))return 'reat';if(/^demanda/.test(d))return 'dem';if(/band/.test(d))return 'band';if(/multa|juros/.test(d))return 'multa';
+ if(/benef/.test(d))return 'benef';if(/energia/.test(d))return 'ener';if(/ilum|contrib/.test(d))return 'ilum';return 'out';}
+function enFatura(L){L=enJunta(L);var F={itens:[],hist:{},med:{},kwh:{p:0,fp:0,r:0},kw:{},erros:[]},all=L.map(function(l){return l.s;}).join('\n'),i,m;
+ var p0=L.filter(function(l){return l.p===0;});
+ m=/(\d{5,10}) \/ (\d{5,10})/.exec(all);if(m){F.inst=m[1];F.uc=m[2];}else{var mc=/utilizando o c.digo (\d{5,10})/.exec(all);if(!mc||!/ENEL|Companhia Energ/.test(all)){F.erros.push('UC não encontrada');return F;}F.uc=F.inst=mc[1];}
+ for(var ie=0;ie<p0.length-1;ie++){if(/(LTDA|S\/A|EIRELI)\b/.test(p0[ie].s)&&!/ENEL|CNPJ|PAGADOR/.test(p0[ie].s)){var nx=p0[ie].c[0].x;for(var je=ie+1;je<Math.min(p0.length,ie+5);je++){var te=p0[je].c.filter(function(t){return Math.abs(t.x-nx)<4;})[0];if(te){F.end=te.t;break;}}break;}}
+ m=/(?:^|\| )((A[1-4]|AS|B[1-4])\b[^|\n]*)/m.exec(all);F.classe=m?m[1].trim():'';F.grupo=m?m[2]:'';
+ F.tarifa=/AZUL/.test(F.classe)?'A4 Azul':/VERDE/.test(F.classe)?F.grupo+' Verde':F.grupo==='B2'?'B2 Rural':F.grupo==='B3'?'B3 Comercial':F.grupo;
+ for(i=0;i<p0.length;i++){var l=p0[i];if(l.c[0]&&new RegExp('^'+F.classe.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(l.c[0].t)||l.c.some(function(t){return t.t===F.classe;})){var ll=l;for(var q2=i;q2<Math.min(p0.length,i+4);q2++){if(p0[q2].c.filter(function(t){return /^\d\d\/\d\d\/\d{4}$/.test(t.t);}).length>=2){ll=p0[q2];break;}}var ds=ll.c.filter(function(t){return /^\d\d\/\d\d\/\d{4}$/.test(t.t);}),nd=ll.c.filter(function(t){return /^\d{1,3}$/.test(t.t);});
+   if(ds.length>=2){F.ler={ant:enIso(ds[0].t),atu:enIso(ds[1].t),prox:ds[2]?enIso(ds[2].t):null,dias:nd.length?+nd[0].t:null};}break;}}
+ if(!F.ler){var ds2=[];p0.forEach(function(l){l.c.forEach(function(t){if(/^\d\d\/\d\d\/\d{4}$/.test(t.t))ds2.push(t.t);});});}
+ // datas de leitura no quadro de medição (B)
+ if(!F.ler){m=/(\d\d\/\d\d\/\d{4}) \| [\d.]+ \| (\d\d\/\d\d\/\d{4}) \| [\d.]+ \| [\d.]+ \| [\d.]+ \| (\d+)/.exec(all);if(m)F.ler={ant:enIso(m[1]),atu:enIso(m[2]),dias:+m[3]};}
+ m=/(?:^|\| )(\d\d)\/(\d{4})(?: \||$)/m.exec(all);if(m)F.ref=m[2]+'-'+m[1];
+ m=/R\$ ([\d.]+,\d\d)/.exec(all);F.total=m?enNum(m[1]):null;
+ m=/Data Vencimento:[^\n]*\n[^\n]*?(\d\d\/\d\d\/\d{4}) \| R\$/.exec(all)||/Vencimento:[^\n]*\n(?:[^\n]*\| )?(\d\d\/\d\d\/\d{4})(?: \| [\d.,]+)?\s*$/m.exec(all);
+ if(!m){for(i=0;i<p0.length;i++)if(p0[i].c.some(function(t){return /^VENCIMENTO$/.test(t.t);})){var vx=p0[i].c.filter(function(t){return /^VENCIMENTO$/.test(t.t);})[0].x;for(var j=i+1;j<Math.min(p0.length,i+8);j++){var c=p0[j].c.filter(function(t){return /^\d\d\/\d\d\/\d{4}$/.test(t.t)&&Math.abs(t.x-vx)<30;})[0];if(c){m=[0,c.t];break;}}if(m)break;}}
+ F.venc=m?enIso(m[1]):null;
+ m=/EMISS[ÃA]O: (\d\d\/\d\d\/\d{4})/.exec(all);F.emis=m?enIso(m[1]):null;
+ m=/Band\. Tarif\.: ([^\n]*?)(?: Para | Encontra| Bandeira|$)/m.exec(all);F.band=m?m[1].replace(/ \| /g,' ').replace(/\s+/g,' ').replace(/ -$/,'').trim():'';
+ m=/desc\. tarif.?rio de R\$ ([\d.]+,\d\d)/.exec(all);F.desc=m?enNum(m[1]):0;
+ m=/DEMANDA FORA PONTA - KW \| ([\d.,]+)/.exec(all);F.dc=m?enNum(m[1]):null;m=/DEMANDA PONTA - KW \| ([\d.,]+)/.exec(all);F.dcp=m?enNum(m[1]):null;
+ // medição (A)
+ L.forEach(function(l){var g=l.c.filter(function(t){return /^(Energia Ativa-kWh|Demanda Faturada-kW|Demanda Reativa-kVAr|Energia Reativa-kVArh|Energia Ativa - KWH)$/i.test(t.t);})[0];if(!g)return;var k=l.c.indexOf(g),po=(l.c[k+1]||{}).t||'',nums=[];
+  for(var q=k+2;q<l.c.length&&nums.length<5;q++){if(/^[\d.,]+$/.test(l.c[q].t))nums.push(enNum(l.c[q].t));else break;}var v=nums.length>=4?nums[nums.length-1]:null;if(v==null)return;
+  var pk=/RESERV/.test(po)?'r':/FORA|HFP/.test(po)?'fp':'p';var gk=/Energia Ativa/i.test(g.t)?'kwh':/Demanda Faturada/.test(g.t)?'kw':/Demanda Reativa/.test(g.t)?'kvar':'kvarh';
+  F.med[gk]=F.med[gk]||{};F.med[gk][pk]=(F.med[gk][pk]||0)+v;});
+ // itens de faturamento
+ var hi=null;for(i=0;i<L.length;i++){if(L[i].c.some(function(t){return t.t==='Itens de Fatura';})){hi=i;break;}}
+ if(hi!=null){var H=L[hi].c,xi=H.filter(function(t){return t.t==='Itens de Fatura';})[0].x,xv=(H.filter(function(t){return /^Valor/.test(t.t);})[0]||{}).x,xq=(H.filter(function(t){return /^Quant/.test(t.t);})[0]||{}).x,xu=(H.filter(function(t){return /^Unid/.test(t.t);})[0]||{}).x;
+  for(i=hi+1;i<L.length&&i<hi+60;i++){var c0=L[i].c.filter(function(t){return Math.abs(t.x-xi)<4&&/[A-Za-zÀ-ú]/.test(t.t);})[0];if(!c0)continue;if(/^TOTAL$/.test(c0.t))break;if(/^Subtotal/.test(c0.t))continue;
+   var vt=L[i].c.filter(function(t){return t.x>c0.x+20&&/^[\d.]+,\d\d-?$/.test(t.t)&&Math.abs(t.x-xv)<16;})[0];if(!vt)continue;var qt=xq!=null?L[i].c.filter(function(t){return t!==vt&&t.x>c0.x+20&&Math.abs(t.x-xq)<14&&/^[\d.,]+$/.test(t.t);})[0]:null,ut=xu!=null?L[i].c.filter(function(t){return Math.abs(t.x-xu)<8&&/^(kWh|kW|kVA|kVArh|kVAr)$/.test(t.t);})[0]:null;
+   F.itens.push({d:c0.t,u:ut?ut.t:'',q:qt?enNum(qt.t):null,v:enNum(vt.t),c:enCat(c0.t)});}}
+ // histórico
+ L.forEach(function(l){var ix=-1,mm=null;for(var q=0;q<Math.min(2,l.c.length);q++){mm=/^([A-Z]{3}) ?\/? ?(\d{2}|\d{4})$/.exec(l.c[q].t);if(mm&&EN_MES[mm[1]]){ix=q;break;}}if(ix<0)return;var y=+mm[2];if(y<100)y+=2000;var ns=l.c.slice(ix+1).map(function(t){return t.t;});
+  var k=y+'-'+('0'+EN_MES[mm[1]]).slice(-2);if(ns.length>=5&&ns.slice(0,5).every(function(s){return /^[\d.,]+$/.test(s);}))F.hist[k]={dP:enNum(ns[0]),dF:enNum(ns[1]),cP:enNum(ns[2]),cF:enNum(ns[3]),dias:+ns[4]};
+  else if(ns.length>=2&&/^[\d.]+,?\d*$/.test(ns[0])&&/^\d+$/.test(ns[1])&&!/\./.test(ns[0].slice(-3,-2))){F.hist[k]={cF:enNum(ns[0]),dias:+ns[1]};}
+  else if(ns.length>=2&&/^\d+\.\d\d$/.test(ns[0])){F.hist[k]={cF:+ns[0],dias:+ns[1],tipo:ns[2]||''};}});
+ // consumo do mês
+ if(F.med.kwh){F.kwh={p:F.med.kwh.p||0,fp:F.med.kwh.fp||0,r:F.med.kwh.r||0};}else{var e=F.itens.filter(function(x){return x.c==='ener'&&/TE/.test(x.d)&&x.u==='kWh';});F.kwh={p:0,fp:e.reduce(function(s,x){return Math.max(s,x.q||0);},0),r:0};}
+ if(F.med.kw)F.kw={p:F.med.kw.p||null,fp:F.med.kw.fp||null};
+ var cat={};F.itens.forEach(function(x){cat[x.c]=(cat[x.c]||0)+x.v;});F.cat=cat;
+ var u=F.itens.filter(function(x){return x.c==='ultr';});F.ultr={kw:u.reduce(function(s,x){return s+(x.q||0);},0),v:cat.ultr||0};
+ F.reat=cat.reat||0;F.multa=cat.multa||0;
+ F.pontaV=F.itens.filter(function(x){return x.c==='ener'&&/Ponta/.test(x.d)&&!/F Ponta|Fora/.test(x.d);}).reduce(function(s,x){return s+x.v;},0);
+ var tipos=Object.keys(F.hist).map(function(k){return F.hist[k].tipo;}).filter(Boolean);
+ F.minimo=F.grupo.charAt(0)==='B'&&(F.kwh.fp||0)<=100;F.zerada=!(F.total>0);
+ return F;}
+// ---------- Gestão de energia (faturas da Enel) ----------
+// coleção energia/<UC> = {uc, inst, classe, tarifa, grupo, end, casa, uso, desat, desatMan, dc, dcp, hist:{AAAA-MM:{dP,dF,cP,cF,dias,tipo}}, histRef, fat:{AAAA-MM:{...}}, at}
+// histórico: mês de referência da Enel (a leitura de out/2026 cobre o consumo de setembro)
+var EN_CAT=[['ener','Energia'],['dem','Demanda'],['ultr','Ultrapassagem de demanda'],['comp','Demanda complementar (contratada sem uso)'],['reat','Reativo excedente'],['band','Bandeira tarifária'],['multa','Multa e juros'],['ilum','Iluminação pública'],['benef','Ajuste do benefício irrigante'],['cred','Créditos e devoluções'],['out','Outros']];
+var EN_MS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function enRefTxt(r){return r?EN_MS[+r.slice(5,7)-1]+'/'+r.slice(2,4):'—';}
+function enRefLong(r){return r?r.slice(5,7)+'/'+r.slice(0,4):'—';}
+function enCfg(){var c=(D.cfg&&D.cfg.energia)||{};return {pontaR:+c.pontaR>=0&&c.pontaR!==''&&c.pontaR!=null?+c.pontaR:300,tol:+c.tol>=0&&c.tol!=null?+c.tol:5,sobra:+c.sobra>0?+c.sobra:60,dia:+c.dia>0?+c.dia:15};}
+function enDocs(){return Object.keys(D.energia||{}).map(function(k){return D.energia[k];}).filter(function(d){return d&&d.uc;});}
+function enRefs(d){return Object.keys(d.fat||{}).sort();}
+function enUlt(d){var r=enRefs(d);r=r[r.length-1];return r?d.fat[r]:null;}
+function enAtivas(){return enDocs().filter(function(d){return !d.desat;}).sort(function(a,b){var x=enUlt(a),y=enUlt(b);return ((y&&y.total)||0)-((x&&x.total)||0);});}
+function enDesat(){return enDocs().filter(function(d){return d.desat;}).sort(function(a,b){return a.uc<b.uc?-1:1;});}
+function enNome(d){return 'UC '+d.uc+(d.casa?' · '+d.casa:d.uso?' · '+d.uso:'');}
+function enDc(d){var u=enUlt(d);return (u&&u.dc)||d.dc||null;}
+function enSoma(o){return (o.p||0)+(o.fp||0)+(o.r||0);}
+// um mês de uma UC: valores da fatura quando importada, senão do histórico da Enel
+function enMes(d,ref){var f=(d.fat||{})[ref],h=(d.hist||{})[ref],o={ref:ref,fat:f||null,hist:h||null};
+ if(f){o.kP=f.kwh.p||0;o.kF=f.kwh.fp||0;o.kR=f.kwh.r||0;o.kT=o.kP+o.kF+o.kR;o.dF=f.kw&&f.kw.fp!=null?f.kw.fp:(h?h.dF:null);o.dP=f.kw&&f.kw.p!=null?f.kw.p:(h?h.dP:null);o.rs=f.total;}
+ else if(h){o.kP=h.cP||0;o.kF=h.cF||0;o.kR=null;o.kT=o.kP+o.kF;o.dF=h.dF!=null?h.dF:null;o.dP=h.dP!=null?h.dP:null;o.rs=null;}
+ else return null;
+ return o;}
+function enMeses(d,n){var ks={};Object.keys(d.hist||{}).forEach(function(k){ks[k]=1;});Object.keys(d.fat||{}).forEach(function(k){ks[k]=1;});var a=Object.keys(ks).sort();if(n)a=a.slice(-n);return a.map(function(r){return enMes(d,r);}).filter(Boolean);}
+// volume bombeado pela casa de bomba no período da leitura (ou no mês anterior ao de referência)
+function enPeriodo(ref,f){if(f&&f.ler&&f.ler.ant&&f.ler.atu)return [f.ler.ant,f.ler.atu];var p=addMeses(ref+'-01',-1).slice(0,7);return [addDias(p+'-01',-1),addDias(ref+'-01',-1)];}
+function enVol(casa,ref,f){if(!casa)return null;var pr=enPeriodo(ref,f),dd=irrDia(),v=0,n=0;Object.keys(dd).forEach(function(dt){if(dt<=pr[0]||dt>pr[1])return;var o=dd[dt];Object.keys(o).forEach(function(k){if(sisCb(k)===casa&&o[k]>0){v+=o[k];n++;}});});return n?v:null;}
+function enCasas(){var o={};Object.keys(SIS0).forEach(function(k){var c=sisCb(k);if(c&&/^CB/.test(c)&&SIS0[k].u!=='jag')o[c]=1;});(AG_CASAS.lim||[]).forEach(function(c){o[c]=1;});return Object.keys(o).sort();}
+function enCorr(a,b){var n=a.length;if(n<3)return null;var ma=0,mb=0,i;for(i=0;i<n;i++){ma+=a[i];mb+=b[i];}ma/=n;mb/=n;var sa=0,sb=0,sab=0;for(i=0;i<n;i++){sa+=(a[i]-ma)*(a[i]-ma);sb+=(b[i]-mb)*(b[i]-mb);sab+=(a[i]-ma)*(b[i]-mb);}return sa>0&&sb>0?sab/Math.sqrt(sa*sb):null;}
+// sugestão de casa de bomba: correlação do kWh do histórico com o volume bombeado de cada casa
+function enSug(d){if(!d||d.grupo!=='A4')return null;var ms=enMeses(d,13).filter(function(m){return m.kT!=null;});if(ms.length<6)return null;var usadas={};enDocs().forEach(function(x){if(x.casa&&x.uc!==d.uc)usadas[x.casa]=1;});
+ var r=enCasas().filter(function(c){return !usadas[c];}).map(function(c){var vs=ms.map(function(m){var f=(d.fat||{})[m.ref];return enVol(c,m.ref,f)||0;});if(vs.filter(function(v){return v>0;}).length<5)return null;var k=ms.map(function(m){return m.kP+m.kF;});return {casa:c,r:enCorr(k,vs)};}).filter(function(x){return x&&x.r!=null;}).sort(function(a,b){return b.r-a.r;});
+ if(!r.length||r[0].r<0.9)return null;if(r[1]&&r[0].r-r[1].r<0.03)return null;return r[0];}
+// leitura da fatura (PDF da Enel)
+function enSlim(F,arq){return {ref:F.ref,ler:F.ler||null,venc:F.venc||null,emis:F.emis||null,total:F.total,kwh:F.kwh,kw:F.kw||{},dc:F.dc,dcp:F.dcp,ultr:F.ultr,reat:rd(F.reat,2),multa:rd(F.multa,2),desc:F.desc||0,pontaV:rd(F.pontaV,2),band:F.band||'',cat:Object.keys(F.cat||{}).reduce(function(o,k){o[k]=rd(F.cat[k],2);return o;},{}),itens:F.itens.map(function(x){return {d:x.d,u:x.u,q:x.q,v:x.v,c:x.c};}),arq:arq||'',em:new Date().toISOString()};}
+function enMerge(doc,F,arq,por){var nova=!doc;doc=doc?JSON.parse(JSON.stringify(doc)):{uc:F.uc,casa:'',uso:'',hist:{},fat:{}};doc.hist=doc.hist||{};doc.fat=doc.fat||{};
+ var ult=Object.keys(doc.fat).sort().pop();if(!ult||F.ref>=ult){doc.inst=F.inst;doc.classe=F.classe;doc.tarifa=F.tarifa;doc.grupo=F.grupo;if(F.end)doc.end=F.end;if(F.dc!=null)doc.dc=F.dc;if(F.dcp!=null)doc.dcp=F.dcp;}
+ if(!doc.histRef||F.ref>=doc.histRef){Object.keys(F.hist||{}).forEach(function(k){doc.hist[k]=F.hist[k];});doc.histRef=F.ref;}else{Object.keys(F.hist||{}).forEach(function(k){if(!doc.hist[k])doc.hist[k]=F.hist[k];});}
+ var s=enSlim(F,arq);if(por)s.por=por;doc.fat[F.ref]=s;
+ var ks=Object.keys(doc.fat).sort();if(ks.length>36)ks.slice(0,ks.length-36).forEach(function(k){delete doc.fat[k];});
+ if(!doc.desatMan){var lr=doc.fat[ks[ks.length-1]];doc.desat=!(lr.total>0)||(doc.grupo&&doc.grupo.charAt(0)==='B'&&enSoma(lr.kwh)<=100);}
+ doc.at=new Date().toISOString();return doc;}
+function enLerArquivo(f){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result);};r.onerror=function(){no(new Error('não foi possível abrir o arquivo'));};r.readAsArrayBuffer(f);}).then(function(buf){return enLerPdf(buf);}).then(function(t){if(!t.length)throw new Error('PDF sem texto: a fatura foi salva como imagem (ex.: “Microsoft Print to PDF”). Baixe a 2ª via original no site ou app da Enel e importe esse PDF.');return t;});}
+function enItemDe(nome,toks,file){var F=enFatura(enLinhas(toks));if(F.erros.length||!F.ref||!F.uc)return {arq:nome,erro:F.erros[0]||'não parece uma fatura da Enel'};return {arq:nome,F:F,file:file||null};}
+function enApelido(F){var E=D.energia||{};if(E[F.uc])return;for(var k in E){if(E[k]&&E[k].inst===F.uc&&k!==F.uc){F.uc=k;return;}}}
+function enMarcar(V){var ult={};V.itens.forEach(function(R,i){if(R.erro)return;enApelido(R.F);var k=R.F.uc+'|'+R.F.ref,e=R.F.emis||'';if(ult[k]==null||e>(V.itens[ult[k]].F.emis||''))ult[k]=i;});
+ V.itens.forEach(function(R,i){if(R.erro)return;var k=R.F.uc+'|'+R.F.ref,d=(D.energia||{})[R.F.uc],x=d&&d.fat&&d.fat[R.F.ref],e=R.F.emis||'';R.subst=false;R.nova=!d;
+  if(ult[k]!==i){var o=V.itens[ult[k]].F;R.dup=(o.emis||'')===e&&o.total===R.F.total?'arquivo repetido':'substituída por outra emissão';return;}
+  if(x){if(e&&x.emis&&e>x.emis&&x.total!==R.F.total){R.dup='';R.subst=true;}else R.dup='já importada';}else R.dup='';});}
+function enImportarArquivos(files){files=[].slice.call(files||[]).filter(function(f){return /\.pdf$/i.test(f.name)||f.type==='application/pdf';});if(!files.length){toast('Escolha os PDFs das faturas.','warn');return;}
+ S.enPrev={lendo:files.length,itens:[]};enPrevRender();var seq=Promise.resolve();
+ files.forEach(function(f){seq=seq.then(function(){return enLerArquivo(f).then(function(t){S.enPrev.itens.push(enItemDe(f.name,t,f));},function(e){S.enPrev.itens.push({arq:f.name,erro:e&&e.message||'não foi possível ler'});}).then(function(){S.enPrev.lendo--;enMarcar(S.enPrev);enPrevRender();});});});
+ return seq;}
+function enImportarTokens(lista){S.enPrev={lendo:0,itens:lista.map(function(x){return enItemDe(x.nome,x.toks,null);})};enMarcar(S.enPrev);enPrevRender();}
+function enSalvaveis(V){return V.itens.filter(function(R){return !R.erro&&!R.dup;});}
+function enPrevRender(){var V=S.enPrev;if(!V)return;var sv=enSalvaveis(V);
+ var b=V.lendo>0?'<p class="note">Lendo '+V.lendo+' arquivo'+(V.lendo>1?'s':'')+'…</p>':'';
+ b+='<div class="tw"><table class="t"><thead><tr><th>Arquivo</th><th>UC</th><th>Tarifa</th><th>Mês</th><th class="n">Consumo</th><th class="n">Total</th><th>Situação</th></tr></thead><tbody>'+V.itens.map(function(R){
+  if(R.erro)return '<tr><td class="prarq">'+esc(R.arq)+'</td><td colspan="6"><span class="pill crit np">Erro</span> '+esc(R.erro)+'</td></tr>';var F=R.F,d=(D.energia||{})[F.uc],des=!(F.total>0)||F.minimo;
+  return '<tr><td class="prarq">'+esc(R.arq)+'</td><td><b>'+esc(F.uc)+'</b>'+(d&&(d.casa||d.uso)?'<br><small class="crumb">'+esc(d.casa||d.uso)+'</small>':'')+'</td><td>'+esc(F.tarifa)+'</td><td>'+enRefLong(F.ref)+'</td><td class="n">'+nf(enSoma(F.kwh),0)+' kWh</td><td class="n">'+brl(F.total)+'</td><td>'+(R.dup?'<span class="pill mut np">'+(R.dup==='já importada'?'Já importada':R.dup==='arquivo repetido'?'Repetida':'Substituída')+'</span> <small class="crumb">não será salva</small>':(R.nova?'<span class="pill ok np">UC nova</span> ':'')+(R.subst?'<span class="pill warn np">Refaturada</span> <small class="crumb">substitui a emissão anterior</small> ':'')+(des&&(!d||!d.desatMan)?'<span class="pill mut np">Desativada</span>':''))+'</td></tr>';}).join('')+'</tbody></table></div>';
+ b+='<p class="crumb">Cada fatura traz os últimos 13 meses de consumo e demanda (histórico da Enel), que também são guardados. UC com fatura zerada ou só com o consumo mínimo fica como desativada: fora do painel, dos relatórios e dos avisos.</p>';
+ var ok=V.lendo===0&&sv.length>0;
+ modal('Importar faturas de energia',b,'<button class="b2" data-close="1">Cancelar</button><button class="b1" id="enOk"'+(ok?'':' disabled')+'>Salvar '+sv.length+' fatura'+(sv.length===1?'':'s')+'</button>');
+ var dg=document.querySelector('#modal .dlg');if(dg)dg.classList.add('dlgW');var bt=$('enOk');if(bt)bt.onclick=enSalvarPrev;}
+function enUpPdf(file){if(!file||!ASSETS||S.mode==='local')return Promise.resolve(null);return withTimeout(ASSETS.upload(file,{type:'application/pdf'}),60000).then(function(r){return r&&r.id?'a:'+r.id:null;},function(){return null;});}
+function enSalvarPrev(){var V=S.enPrev;if(!V||(S.mode==='db'&&!S.canEdit))return;var it=enSalvaveis(V),bt=$('enOk'),seq=Promise.resolve(),n=0,por={};if(bt){bt.disabled=true;bt.textContent='Salvando…';}
+ it.forEach(function(R){(por[R.F.uc]=por[R.F.uc]||[]).push(R);});
+ Object.keys(por).forEach(function(uc){seq=seq.then(function(){var doc=(D.energia||{})[uc]||null,L=por[uc].slice().sort(function(a,b){return a.F.ref<b.F.ref?-1:1;}),s2=Promise.resolve();
+  L.forEach(function(R){s2=s2.then(function(){return enUpPdf(R.file).then(function(pdf){doc=enMerge(doc,R.F,R.arq,S.userId||null);if(pdf)doc.fat[R.F.ref].pdf=pdf;n++;});});});
+  return s2.then(function(){return put('energia',uc,doc);});});});
+ seq.then(function(){closeModal();S.enPrev=null;toast(n+' fatura'+(n>1?'s':'')+' de energia salva'+(n>1?'s':'')+'.','ok');schedule();},function(e){if(bt){bt.disabled=false;bt.textContent='Tentar de novo';}toast(errMsg(e),'crit');});}
+function enAbrirArquivo(){var i=document.createElement('input');i.type='file';i.accept='application/pdf,.pdf';i.multiple=true;i.style.display='none';i.onchange=function(){enImportarArquivos(i.files);i.remove();};document.body.appendChild(i);i.click();}
+// avisos
+function enAvisos(){var c=enCfg(),o=[];enAtivas().forEach(function(d){var f=enUlt(d);if(!f)return;var nm=enNome(d),dc=enDc(d),ms=enMeses(d,13),bt='<button class="b2" data-act="enVer" data-id="'+esc(d.uc)+'">Ver</button>';
+  if(f.ultr&&f.ultr.v>0){var acima=dc?ms.filter(function(m){return m.dF!=null&&m.dF>dc*(1+c.tol/100);}).length:0;o.push({uc:d.uc,k:'ultr',st:'crit',t:nm+': ultrapassagem de demanda de '+nf(f.ultr.kw,1)+' kW · '+brl(f.ultr.v),x:'fatura '+enRefLong(f.ref)+' · contratada '+nf(dc,0)+' kW, medida '+nf(f.kw.fp,1)+' kW'+(acima?' · acima da contratada em '+acima+' de '+ms.length+' meses':'')+' · rever o contrato de demanda com a Enel',btn:bt});}
+  if(f.cat&&f.cat.comp>0)o.push({uc:d.uc,k:'comp',st:'crit',t:nm+': demanda complementar de '+brl(f.cat.comp),x:'fatura '+enRefLong(f.ref)+' · cobrança da demanda contratada que não foi usada (contratada '+nf(dc,0)+' kW) · rever o contrato de demanda com a Enel',btn:bt});
+  if(f.reat>0)o.push({uc:d.uc,k:'reat',st:f.reat>=500?'warn':'mut',t:nm+': reativo excedente de '+brl(f.reat),x:'fatura '+enRefLong(f.ref)+' · fator de potência abaixo de 0,92 · verificar banco de capacitores',btn:bt});
+  if(f.pontaV>=c.pontaR&&f.kwh.p>0)o.push({uc:d.uc,k:'ponta',st:'warn',t:nm+': consumo no horário de ponta '+nf(f.kwh.p,0)+' kWh · '+brl(f.pontaV),x:'fatura '+enRefLong(f.ref)+' · o kWh na ponta custa várias vezes o fora da ponta · evitar bombear nesse horário',btn:bt});
+  if(f.multa>0)o.push({uc:d.uc,k:'multa',st:'warn',t:nm+': multa e juros por atraso de '+brl(f.multa),x:'cobrados na fatura '+enRefLong(f.ref)+' (pagamento anterior em atraso)',btn:bt});
+  if(dc){var mx=ms.reduce(function(s,m){return m.dF!=null?Math.max(s,m.dF):s;},0);if(mx>0&&mx<dc*c.sobra/100){var sg=Math.ceil(mx*1.1/5)*5;o.push({uc:d.uc,k:'sobra',st:'mut',t:nm+': demanda contratada de '+nf(dc,0)+' kW, máxima medida no período '+nf(mx,1)+' kW',x:'em torno de '+nf(sg,0)+' kW atenderia com folga de 10% · confirmar se o contrato é sazonal de irrigante antes de mudar',btn:bt});}}});
+ var so={crit:0,warn:1,mut:2};o.sort(function(a,b){return so[a.st]-so[b.st];});return o;}
+function enEsperado(){var h=today(),m=h.slice(0,7);return +h.slice(8,10)>=enCfg().dia?addMeses(m+'-01',0).slice(0,7):addMeses(m+'-01',-1).slice(0,7);}
+function enFaltando(){var e=enEsperado();return enAtivas().filter(function(d){var r=enRefs(d);return r.length&&r[r.length-1]<e;});}
+function xiaEnItens(){if(!enDocs().length)return [];return enAvisos().map(function(a){return {st:a.st,ic:'raio',t:a.t,x:a.x,btn:a.btn};});}
+function xiaEnergia(a){var q=a&&a.uc?String(a.uc).toUpperCase().replace(/\s/g,''):'',ds=enDocs().filter(function(d){return !q||d.uc===q||(d.casa||'').toUpperCase()===q||(d.uso||'').toUpperCase()===q;});if(!q)ds=ds.filter(function(d){return !d.desat;});
+ return {fonte:'faturas da Enel importadas no app; o histórico de 13 meses vem do quadro da própria fatura (kWh na ponta e fora da ponta, sem o horário reservado)',ucs:ds.map(function(d){var f=enUlt(d);return {uc:d.uc,casa_de_bomba:d.casa||null,uso:d.uso||null,tarifa:d.tarifa,desativada:!!d.desat,demanda_contratada_kW:enDc(d),
+  ultima_fatura:f?{mes:enRefLong(f.ref),leitura:f.ler?f.ler.ant+' a '+f.ler.atu:null,total_R$:f.total,kWh_ponta:f.kwh.p,kWh_fora_ponta:f.kwh.fp,kWh_reservado:f.kwh.r,demanda_medida_kW:f.kw,ultrapassagem:f.ultr,reativo_R$:f.reat,multa_juros_R$:f.multa,desconto_irrigante_R$:f.desc,custo_por_categoria:f.cat}:null,
+  meses:enMeses(d,13).map(function(m){return {mes:enRefLong(m.ref),kWh:m.kT,demanda_fp_kW:m.dF,demanda_p_kW:m.dP,total_R$:m.rs};})};}),alertas:enAvisos().map(function(x){return x.t+' — '+x.x;}),por_casa:enXiaCasas(a&&a.ano)};}
+function enXiaCasas(ano){ano=ano&&/^\d{4}$/.test(ano)?String(ano):enAnoSel();if(!ano)return null;var C=enCasaAno(ano),R=enRanking(ano);return {ano:ano,obs:'perdas = ultrapassagem de demanda + demanda complementar + reativo excedente + multa e juros + energia na ponta; R$ só nos meses com fatura importada',total_perdas_R$:rd(R.T.tot,2),total_faturas_R$:rd(R.TF,2),perdas_por_tipo_R$:EN_PERD.reduce(function(o,e){o[e[1]]=rd(R.T[e[0]],2);return o;},{}),ranking:R.L.map(function(x,i){return {posicao:i+1,casa_ou_uso:x.g,ucs:x.ds.map(function(d){return d.uc;}),perdas_R$:rd(x.P.tot,2),faturas_R$:rd(x.tot,2),por_tipo_R$:EN_PERD.reduce(function(o,e){o[e[1]]=rd(x.P[e[0]],2);return o;},{}),acao:x.acao?x.acao[2]:null};}),mes_a_mes:C.L.map(function(x){return {casa_ou_uso:x.g,meses:x.cel.map(function(z,i){return z?{mes:C.ms[i].slice(5,7)+'/'+ano,kWh:Math.round(z.kT),R$:z.rs!=null?rd(z.rs,2):null,perdas_R$:z.perd!=null?rd(z.perd,2):null}:null;}).filter(Boolean)};})};}
+// gráficos
+function enEixo(mx){if(!(mx>0))return [1,1];var p=Math.pow(10,Math.floor(Math.log10(mx))),s=[1,2,2.5,5,10].map(function(k){return k*p;}).filter(function(st){return mx/st<=5;})[0]||p*10;return [Math.ceil(mx/s)*s,s];}
+function enChartKwh(k,ms){var cel=(window.innerWidth||1280)<700,W=cel?380:760,H=cel?210:240,ml=cel?40:52,mr=10,mt=10,mb=24;if(!ms.length)return '<p class="note">Sem consumo registrado.</p>';
+ var mx=Math.max.apply(0,ms.map(function(m){return m.kT||0;})),E=enEixo(mx),hi=E[0],st=E[1],n=ms.length,bw=(W-ml-mr)/n,r1=function(v){return v.toFixed(1);},Y=function(v){return mt+(hi-v)/hi*(H-mt-mb);};
+ var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Consumo mensal de energia em kWh">';
+ for(var v=0;v<=hi+1e-9;v+=st)s+='<line class="aggr" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+r1(Y(v))+'" y2="'+r1(Y(v))+'"/><text class="agyt" x="'+(ml-6)+'" y="'+r1(Y(v)+4)+'" text-anchor="end">'+(v>=1e4?nf(v/1000,0)+' mil':nf(v,0))+'</text>';
+ ms.forEach(function(m,i){var x=ml+i*bw+bw*0.18,w=Math.max(3,bw*0.64),y0=Y(0),seg=[['enbf',m.kF],['enbr',m.kR||0],['enbp',m.kP]];seg.forEach(function(z){if(!(z[1]>0))return;var h=(H-mt-mb)*z[1]/hi;s+='<rect class="'+z[0]+'" x="'+r1(x)+'" y="'+r1(y0-h)+'" width="'+r1(w)+'" height="'+r1(Math.max(0.5,h-1))+'" rx="1.5"/>';y0-=h;});
+  if(!cel||i%2===n%2-1||n<8)s+='<text class="agyt" x="'+r1(ml+i*bw+bw/2)+'" y="'+(H-6)+'" text-anchor="middle">'+enRefTxt(m.ref)+'</text>';});
+ s+='<line class="agx" x1="0" x2="0" y1="'+mt+'" y2="'+(H-mb)+'" style="display:none"/></svg>';
+ AGCH[k]={W:W,xs:ms.map(function(m,i){return ml+i*bw+bw/2;}),rows:ms,tip:function(m){return '<b>'+enRefLong(m.ref)+'</b><span><i class="ensw enbf"></i>Fora da ponta<em>'+nf(m.kF,0)+' kWh</em></span>'+(m.kR!=null?'<span><i class="ensw enbr"></i>Reservado<em>'+nf(m.kR,0)+' kWh</em></span>':'<span><i></i>Reservado<em>sem fatura</em></span>')+'<span><i class="ensw enbp"></i>Ponta<em>'+nf(m.kP,0)+' kWh</em></span>'+(m.rs!=null?'<span><i></i>Total<em>'+brl(m.rs)+'</em></span>':'');}};
+ return '<div class="agch" data-agch="'+k+'">'+s+'<div class="agtip" hidden></div></div><div class="enlg"><span><i class="ensw enbf"></i>Fora da ponta</span><span><i class="ensw enbr"></i>Horário reservado (irrigante)</span><span><i class="ensw enbp"></i>Ponta</span></div>';}
+function enChartDem(k,ms,dc){var cel=(window.innerWidth||1280)<700,W=cel?380:760,H=cel?190:210,ml=cel?40:52,mr=cel?44:70,mt=10,mb=24,pts=ms.filter(function(m){return m.dF!=null||m.dP!=null;});if(!pts.length)return '';
+ var mx=Math.max(dc||0,Math.max.apply(0,ms.map(function(m){return Math.max(m.dF||0,m.dP||0);}))),E=enEixo(mx*1.05),hi=E[0],st=E[1],n=ms.length,bw=(W-ml-mr)/n,r1=function(v){return v.toFixed(1);},X=function(i){return ml+i*bw+bw/2;},Y=function(v){return mt+(hi-v)/hi*(H-mt-mb);};
+ var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Demanda medida e contratada em kW">';
+ for(var v=0;v<=hi+1e-9;v+=st)s+='<line class="aggr" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+r1(Y(v))+'" y2="'+r1(Y(v))+'"/><text class="agyt" x="'+(ml-6)+'" y="'+r1(Y(v)+4)+'" text-anchor="end">'+nf(v,0)+'</text>';
+ if(dc)s+='<line class="endc" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+r1(Y(dc))+'" y2="'+r1(Y(dc))+'"/><text class="agyt endct" x="'+(W-mr+4)+'" y="'+r1(Y(dc)+4)+'">contratada</text>';
+ var ln=function(key,cls){var d='',on=false;ms.forEach(function(m,i){if(m[key]==null){on=false;return;}d+=(on?'L':'M')+r1(X(i))+' '+r1(Y(m[key]));on=true;});return d?'<path class="'+cls+'" d="'+d+'"/>'+ms.map(function(m,i){return m[key]==null?'':'<circle class="'+cls+'p" cx="'+r1(X(i))+'" cy="'+r1(Y(m[key]))+'" r="3"/>';}).join(''):'';};
+ s+=ln('dP','enlp')+ln('dF','enlf');
+ ms.forEach(function(m,i){if(!cel||i%2===n%2-1||n<8)s+='<text class="agyt" x="'+r1(X(i))+'" y="'+(H-6)+'" text-anchor="middle">'+enRefTxt(m.ref)+'</text>';});
+ s+='<line class="agx" x1="0" x2="0" y1="'+mt+'" y2="'+(H-mb)+'" style="display:none"/></svg>';
+ AGCH[k]={W:W,xs:ms.map(function(m,i){return X(i);}),rows:ms,tip:function(m){return '<b>'+enRefLong(m.ref)+'</b><span><i class="ensw enlfs"></i>Fora da ponta<em>'+(m.dF!=null?nf(m.dF,1)+' kW':'—')+'</em></span><span><i class="ensw enlps"></i>Ponta<em>'+(m.dP!=null?nf(m.dP,1)+' kW':'—')+'</em></span>'+(dc?'<span><i></i>Contratada<em>'+nf(dc,0)+' kW</em></span>':'');}};
+ return '<div class="agch" data-agch="'+k+'">'+s+'<div class="agtip" hidden></div></div><div class="enlg"><span><i class="ensw enlfs"></i>Medida fora da ponta</span><span><i class="ensw enlps"></i>Medida na ponta</span>'+(dc?'<span><i class="ensw endcs"></i>Contratada ('+nf(dc,0)+' kW)</span>':'')+'</div>';}
+// fazenda: soma das UCs ativas
+function enFazMeses(n){var o={};enAtivas().forEach(function(d){enMeses(d,n||13).forEach(function(m){var z=o[m.ref]=o[m.ref]||{ref:m.ref,kP:0,kF:0,kR:0,kT:0,rs:0,nf:0,nu:0};z.kP+=m.kP||0;z.kF+=m.kF||0;z.kR+=m.kR||0;z.kT+=m.kT||0;z.nu++;if(m.rs!=null){z.rs+=m.rs;z.nf++;}});});
+ return Object.keys(o).sort().slice(-(n||13)).map(function(k){var z=o[k];if(!z.nf){z.rs=null;}return z;});}
+function enResumo(ref){var r={ref:ref,tot:0,kwh:0,ultr:0,reat:0,multa:0,ponta:0,desc:0,n:0,cat:{}};enAtivas().forEach(function(d){var f=(d.fat||{})[ref];if(!f)return;r.n++;r.tot+=f.total||0;r.kwh+=enSoma(f.kwh);r.ultr+=(f.ultr&&f.ultr.v)||0;r.reat+=f.reat||0;r.multa+=f.multa||0;r.ponta+=f.pontaV||0;r.desc+=f.desc||0;Object.keys(f.cat||{}).forEach(function(k){r.cat[k]=(r.cat[k]||0)+f.cat[k];});});return r;}
+function enRefsTodas(){var o={};enAtivas().forEach(function(d){enRefs(d).forEach(function(r){o[r]=1;});});return Object.keys(o).sort();}
+function enKpis(r){var k=function(v,t,cls){return '<div class="kpi'+(cls?' '+cls:'')+'"><b>'+v+'</b><small>'+t+'</small></div>';};
+ return '<div class="kpis enk">'+k(brl(r.tot),'Total das faturas')+k(nf(r.kwh,0)+' kWh','Consumo')+k(r.kwh?'R$ '+nf(r.tot/r.kwh,3):'—','R$ por kWh (médio)')+k(brl(r.ultr),'Ultrapassagem de demanda',r.ultr>0?'kc':'')+k(brl(r.reat),'Reativo excedente',r.reat>0?'kw':'')+k(brl(r.ponta),'Energia na ponta',r.ponta>=enCfg().pontaR?'kw':'')+k(brl(r.multa),'Multa e juros',r.multa>0?'kw':'')+k(brl(r.desc),'Desconto de irrigante')+'</div>';}
+function enCatTab(cat,tot){var ks=EN_CAT.filter(function(c){return cat[c[0]];}),mx=Math.max.apply(0,ks.map(function(c){return Math.abs(cat[c[0]]);}).concat([1]));
+ return '<div class="tw"><table class="t encat"><tbody>'+ks.map(function(c){var v=cat[c[0]];return '<tr><td>'+c[1]+'</td><td class="n">'+brl(v)+'</td><td class="n">'+(tot>0&&v>0?nf(v/tot*100,0)+'%':'')+'</td><td style="width:40%"><span class="enbar'+(c[0]==='ultr'?' crit':c[0]==='reat'||c[0]==='multa'?' warn':'')+'" style="width:'+Math.max(1,Math.abs(v)/mx*100).toFixed(1)+'%"></span></td></tr>';}).join('')+'<tr><td><b>Total</b></td><td class="n"><b>'+brl(tot)+'</b></td><td></td><td></td></tr></tbody></table></div>';}
+function enDemPill(d,f){var dc=enDc(d);if(!f||!f.kw||f.kw.fp==null||!dc)return '';var p=f.kw.fp/dc*100;return '<span class="pill '+(f.ultr&&f.ultr.v>0?'crit':p<enCfg().sobra?'mut':'ok')+' np">'+nf(p,0)+'%</span>';}
+function vEnergia(){if(S.enU&&(D.energia||{})[S.enU])return vEnUc(D.energia[S.enU]);var ed=S.canEdit&&!S.ro,ds=enAtivas(),de=enDesat(),refs=enRefsTodas(),ref=S.enR&&refs.indexOf(S.enR)>=0?S.enR:refs[refs.length-1];
+ var h='<div class="top" style="margin-top:-4px"><p class="note" style="margin:0">Faturas da Enel por unidade consumidora (UC), com o histórico de 13 meses de cada fatura.</p><div class="acts">'+(ed?'<button class="b1" data-act="enImp">'+ic('raio','')+'Importar faturas (PDF)</button>':'')+(enDocs().length?'<button class="b2" data-act="enXls">Excel</button>':'')+'</div></div>';
+ if(!enDocs().length)return h+'<div class="card empty">Nenhuma fatura de energia importada.'+(ed?'<button class="b1" data-act="enImp">Importar faturas (PDF)</button>':'')+'<p class="crumb">Escolha os PDFs das faturas da Enel (vários de uma vez). Cada fatura traz também os últimos 13 meses de consumo e demanda.</p></div>';
+ var sub=S.enS||'pain';h+=enSubSeg(sub);if(sub==='casa')return h+vEnCasas();if(sub==='perd')return h+vEnPerdas();
+ var R=enResumo(ref),fal=enFaltando();
+ h+='<div class="card"><div class="xhd"><h3 style="margin:0">Faturas de '+enRefLong(ref)+'<small>'+R.n+' de '+ds.length+' UC'+(ds.length>1?'s':'')+' ativa'+(ds.length>1?'s':'')+' com fatura neste mês'+(fal.length?' · falta importar '+enRefLong(enEsperado())+' de '+fal.length+' UC'+(fal.length>1?'s':''):'')+'</small></h3>'+(refs.length>1?'<div class="utabs enrefs" role="group" aria-label="Mês da fatura" style="margin:0;border:0">'+refs.slice(-12).map(function(r){return '<button type="button" data-act="enRef" data-id="'+r+'" aria-pressed="'+(r===ref)+'">'+enRefTxt(r)+'</button>';}).join('')+'</div>':'')+'</div>'+enKpis(R)+'</div>';
+ var av=enAvisos();h+='<div class="card"><h3>Atenção<small>pela última fatura de cada UC ativa</small></h3>'+(av.length?'<ul class="rlat enav">'+av.map(function(x){return '<li><span class="pill '+x.st+' np">'+(x.st==='crit'?'Urgente':x.st==='warn'?'Atenção':'Avaliar')+'</span> <b>'+esc(x.t)+'</b><br><small class="crumb">'+esc(x.x)+'</small> <button type="button" class="lk" data-act="enVer" data-id="'+esc(x.uc)+'">Ver UC</button></li>';}).join('')+'</ul>':'<p class="note" style="margin:0">Nenhum ponto de atenção nas últimas faturas.</p>')+'</div>';
+ var rows=ds.map(function(d){var f=(d.fat||{})[ref],v=f&&d.casa?enVol(d.casa,ref,f):null,kt=f?enSoma(f.kwh):null;
+  return '<tr data-uc="'+esc(d.uc)+'"><td><button type="button" class="lk" data-act="enVer" data-id="'+esc(d.uc)+'"><b>'+esc(d.uc)+'</b></button><br><small class="crumb">'+esc(d.casa||d.uso||'sem casa de bomba')+'</small></td><td>'+esc(d.tarifa||'')+'</td>'+(f?'<td class="n">'+nf(kt,0)+'<br><small class="crumb">P '+nf(f.kwh.p,0)+' · FP '+nf(f.kwh.fp,0)+(f.kwh.r?' · R '+nf(f.kwh.r,0):'')+'</small></td><td class="n">'+(f.kw&&f.kw.fp!=null?nf(f.kw.fp,1)+' / '+nf(enDc(d),0)+' '+enDemPill(d,f):'—')+'</td><td class="n"><b>'+brl(f.total)+'</b></td><td class="n">'+(kt?'R$ '+nf(f.total/kt,3):'—')+'</td><td class="n enpen">'+([f.ultr.v>0?'<span class="crit">Ultrap. '+brl(f.ultr.v)+'</span>':'',f.reat>0?'<span class="warn">Reativo '+brl(f.reat)+'</span>':'',f.multa>0?'<span class="warn">Multa '+brl(f.multa)+'</span>':''].filter(Boolean).join('<br>')||'—')+'</td><td class="n">'+(v?nf(kt/v,2):'—')+'</td>':'<td colspan="6" class="muted">sem fatura de '+enRefLong(ref)+'</td>')+'</tr>';});
+ h+='<div class="card"><h3>Unidades consumidoras ativas<small>'+enRefLong(ref)+' · demanda medida / contratada em kW (fora da ponta) · kWh/m³ com o volume bombeado pela casa de bomba no período da leitura</small></h3>'+rlTab(['UC','Tarifa','#kWh','#Demanda (kW)','#Total','#R$/kWh','#Penalidades','#kWh/m³'],rows,'enuc')+'</div>';
+ var fm=enFazMeses(13);h+='<div class="card"><h3>Consumo mensal · UCs ativas<small>mês de referência da fatura (a leitura cobre o mês anterior) · horário reservado só nos meses com fatura importada</small></h3>'+enChartKwh('enF',fm)+'</div>';
+ if(de.length)h+='<details class="card endes"><summary><b>UCs desativadas ('+de.length+')</b> <small class="crumb">faturas zeradas ou só com o consumo mínimo · fora do painel, dos relatórios e dos avisos</small></summary><div class="tw"><table class="t"><tbody>'+de.map(function(d){var f=enUlt(d);return '<tr><td><button type="button" class="lk" data-act="enVer" data-id="'+esc(d.uc)+'">'+esc(d.uc)+'</button></td><td>'+esc(d.tarifa||'')+'</td><td>'+esc(d.end||'')+'</td><td class="n">'+(f?enRefLong(f.ref)+' · '+brl(f.total):'—')+'</td></tr>';}).join('')+'</tbody></table></div></details>';
+ return h;}
+function vEnUc(d){var ed=S.canEdit&&!S.ro,refs=enRefs(d),ref=S.enR&&refs.indexOf(S.enR)>=0?S.enR:refs[refs.length-1],f=ref?d.fat[ref]:null,ms=enMeses(d,13),dc=enDc(d),sg=!d.casa?enSug(d):null;
+ var h='<div class="top" style="margin-top:-4px"><div><button type="button" class="lk" data-act="enVolta">← Todas as UCs</button><h2 style="margin:4px 0 0">UC '+esc(d.uc)+(d.casa?' · '+esc(d.casa):'')+(d.desat?' <span class="pill mut np" style="vertical-align:middle">Desativada</span>':'')+'</h2><span class="crumb">'+esc(d.tarifa||'')+(d.inst&&d.inst!==d.uc?' · instalação '+esc(d.inst):'')+(d.end?' · '+esc(d.end):'')+'</span></div>'+(refs.length>1?'<div class="utabs enrefs" role="group" aria-label="Mês da fatura" style="margin:0;border:0">'+refs.slice(-12).map(function(r){return '<button type="button" data-act="enRef" data-id="'+r+'" aria-pressed="'+(r===ref)+'">'+enRefTxt(r)+'</button>';}).join('')+'</div>':'')+'</div>';
+ h+='<div class="card"><h3>Cadastro da UC</h3><div class="fg"><label class="fl"><span>Casa de bomba</span><input id="enCasa" list="enCasasL" maxlength="20" placeholder="ex.: CBR03" value="'+esc(d.casa||'')+'"'+(ed?'':' disabled')+'><datalist id="enCasasL">'+enCasas().map(function(c){return '<option value="'+c+'">';}).join('')+'</datalist></label><label class="fl"><span>Uso (quando não for casa de bomba)</span><input id="enUso" maxlength="40" placeholder="ex.: Escritório" value="'+esc(d.uso||'')+'"'+(ed?'':' disabled')+'></label></div>'+
+  '<label class="enck"><input type="checkbox" id="enDes"'+(d.desat?' checked':'')+(ed?'':' disabled')+'> UC desativada (fica fora do painel, dos relatórios e dos avisos)</label>'+
+  (sg?'<p class="note">Sugestão pelo histórico: o consumo desta UC acompanha o volume bombeado pela <b>'+esc(sg.casa)+'</b> (correlação '+nf(sg.r,2)+'). '+(ed?'<button type="button" class="lk" data-act="enUsaSug" data-id="'+esc(sg.casa)+'">Usar '+esc(sg.casa)+'</button>':'')+'</p>':'')+
+  (ed?'<div class="acts"><button class="b1" data-act="enUcSalvar" data-id="'+esc(d.uc)+'">Salvar</button></div>':'')+'</div>';
+ if(f){var kt=enSoma(f.kwh),v=d.casa?enVol(d.casa,ref,f):null;
+  h+='<div class="card"><div class="xhd"><h3 style="margin:0">Fatura de '+enRefLong(ref)+'<small>'+(f.ler?'leitura de '+fd(f.ler.ant)+' a '+fd(f.ler.atu)+' ('+f.ler.dias+' dias) · ':'')+'vencimento '+fd(f.venc)+(f.band?' · bandeira '+esc(f.band):'')+'</small></h3><div class="acts">'+(f.pdf&&f.pdf.indexOf('a:')===0?'<a class="b2" href="/_blob/'+esc(f.pdf.slice(2))+'" target="_blank" rel="noopener">Abrir PDF</a>':'')+'</div></div>';
+  h+='<div class="kpis enk"><div class="kpi"><b>'+brl(f.total)+'</b><small>Total</small></div><div class="kpi"><b>'+nf(kt,0)+' kWh</b><small>P '+nf(f.kwh.p,0)+' · FP '+nf(f.kwh.fp,0)+(f.kwh.r?' · R '+nf(f.kwh.r,0):'')+'</small></div><div class="kpi"><b>'+(kt?'R$ '+nf(f.total/kt,3):'—')+'</b><small>R$ por kWh</small></div><div class="kpi'+(f.ultr.v>0?' kc':'')+'"><b>'+(f.kw&&f.kw.fp!=null?nf(f.kw.fp,1)+' kW':'—')+'</b><small>Demanda medida FP'+(dc?' · contratada '+nf(dc,0)+' kW':'')+'</small></div>'+(v?'<div class="kpi"><b>'+nf(v,0)+' m³</b><small>Bombeado pela '+esc(d.casa)+' · '+nf(kt/v,2)+' kWh/m³ · R$ '+nf(f.total/v*1000,0)+' por mil m³</small></div>':'')+(f.desc?'<div class="kpi"><b>'+brl(f.desc)+'</b><small>Desconto de irrigante</small></div>':'')+'</div>';
+  h+='<h4 class="enh4">Custo por categoria</h4>'+enCatTab(f.cat||{},f.total)+'</div>';}
+ h+='<div class="card"><h3>Consumo mensal<small>13 meses · histórico da fatura</small></h3>'+enChartKwh('enU',ms)+'</div>';
+ var dg=enChartDem('enD',ms,dc);if(dg)h+='<div class="card"><h3>Demanda medida × contratada<small>kW</small></h3>'+dg+'</div>';
+ h+='<div class="card"><h3>Mês a mês</h3>'+rlTab(['Mês','#Ponta (kWh)','#Fora ponta (kWh)','#Reservado (kWh)','#Demanda FP (kW)','#Demanda P (kW)','#Total','#R$/kWh'].concat(d.casa?['#Bombeado (m³)','#kWh/m³']:[]),ms.slice().reverse().map(function(m){var v=d.casa?enVol(d.casa,m.ref,m.fat):null;return '<tr><td>'+enRefLong(m.ref)+(m.fat?'':' <small class="crumb">histórico</small>')+'</td><td class="n">'+nf(m.kP,0)+'</td><td class="n">'+nf(m.kF,0)+'</td><td class="n">'+(m.kR!=null?nf(m.kR,0):'—')+'</td><td class="n'+(dc&&m.dF>dc*(1+enCfg().tol/100)?' crit':'')+'">'+(m.dF!=null?nf(m.dF,1):'—')+'</td><td class="n">'+(m.dP!=null?nf(m.dP,1):'—')+'</td><td class="n">'+(m.rs!=null?brl(m.rs):'—')+'</td><td class="n">'+(m.rs!=null&&m.kT?nf(m.rs/m.kT,3):'—')+'</td>'+(d.casa?'<td class="n">'+(v?nf(v,0):'—')+'</td><td class="n">'+(v&&m.kT?nf((m.kP+m.kF+(m.kR||0))/v,2):'—')+'</td>':'')+'</tr>';}),'')+(ms.some(function(m){return !m.fat;})?'<p class="crumb">Nos meses só com o histórico da Enel não aparece o horário reservado; importe a fatura do mês para ter o consumo completo e os valores.</p>':'')+'</div>';
+ return h;}
+function enUcSalvar(uc){var d=(D.energia||{})[uc];if(!d||S.ro||!S.canEdit)return;var o=JSON.parse(JSON.stringify(d)),ca=String(($('enCasa')||{}).value||'').trim().toUpperCase(),us=String(($('enUso')||{}).value||'').trim(),de=!!($('enDes')||{}).checked;
+ o.casa=ca;o.uso=us;if(de!==!!d.desat){o.desat=de;o.desatMan=true;}o.at=new Date().toISOString();put('energia',uc,o).then(function(){toast('UC '+uc+' salva.','ok');schedule();},function(e){toast(errMsg(e),'crit');});}
+function enCfgCard(){var c=enCfg(),dis=S.ro||!S.canEdit?' disabled':'';return '<div class="card" style="max-width:720px"><h3>Gestão de energia<small>avisos das faturas da Enel</small></h3><div class="form"><div class="fg"><label class="fl"><span>Avisar energia na ponta a partir de (R$ por fatura)</span><input id="encP" inputmode="decimal" value="'+c.pontaR+'"'+dis+'></label><label class="fl"><span>Folga acima da demanda contratada (%)</span><input id="encT" inputmode="decimal" value="'+c.tol+'"'+dis+'><small>Meses com a demanda medida acima da contratada mais esta folga contam como ultrapassagem.</small></label><label class="fl"><span>Avaliar demanda contratada quando a máxima ficar abaixo de (%)</span><input id="encS" inputmode="numeric" value="'+c.sobra+'"'+dis+'></label><label class="fl"><span>Cobrar a fatura do mês a partir do dia</span><input id="encD" inputmode="numeric" value="'+c.dia+'"'+dis+'></label></div><div class="acts"><button class="b1" data-act="enCfgSalvar"'+dis+'>Salvar</button></div></div></div>';}
+function enCfgSalvar(){if(S.ro||!S.canEdit)return;var g=function(id){return +String(($(id)||{}).value||'').replace(',','.');},p=g('encP'),t=g('encT'),s=g('encS'),d=g('encD');
+ if(!(p>=0))return toast('Valor da ponta inválido.','warn');if(!(t>=0&&t<=30))return toast('Folga entre 0 e 30%.','warn');if(!(s>=10&&s<=100))return toast('Demanda: entre 10 e 100%.','warn');if(!(d>=1&&d<=28))return toast('Dia entre 1 e 28.','warn');
+ put('cfg','energia',{pontaR:p,tol:t,sobra:Math.round(s),dia:Math.round(d)}).then(function(){toast('Energia: parâmetros salvos.','ok');schedule();},function(e){toast(errMsg(e),'crit');});}
+// Relatórios e Excel
+function rlEnergia(){var ds=enAtivas();if(!ds.length)return '<div class="card empty">Nenhuma fatura de energia importada.<button class="b2" data-go="en">Abrir Gestão de energia</button></div>';
+ var fm=enFazMeses(13),refs=enRefsTodas(),ref=refs[refs.length-1],R=enResumo(ref);
+ var h='<div class="card"><div class="xhd"><h3 style="margin:0">Energia · faturas de '+enRefLong(ref)+'<small>'+ds.length+' UCs ativas · Enel</small></h3><div class="acts"><button class="b2" data-act="enXls">Excel</button><button class="b2" data-go="en">Abrir painel</button></div></div>'+enKpis(R)+'<h4 class="enh4">Custo por categoria · todas as UCs</h4>'+enCatTab(R.cat,R.tot)+'</div>';
+ h+='<div class="card"><h3>Consumo mensal da fazenda<small>soma das UCs ativas · kWh</small></h3>'+enChartKwh('enR',fm)+rlTab(['Mês','#Ponta','#Fora ponta','#Reservado','#Total kWh','#Total R$','#Faturas'],fm.slice().reverse().map(function(m){return '<tr><td>'+enRefLong(m.ref)+'</td><td class="n">'+nf(m.kP,0)+'</td><td class="n">'+nf(m.kF,0)+'</td><td class="n">'+(m.nf?nf(m.kR,0):'—')+'</td><td class="n">'+nf(m.kT,0)+'</td><td class="n">'+(m.rs!=null?brl(m.rs):'—')+'</td><td class="n">'+m.nf+' de '+m.nu+'</td></tr>';}))+'</div>';
+ h+=rlEnCasas();
+ var av=enAvisos();h+='<div class="card"><h3>Pontos de atenção</h3>'+(av.length?'<ul class="rlat">'+av.map(function(x){return '<li><span class="pill '+x.st+' np">'+(x.st==='crit'?'Urgente':x.st==='warn'?'Atenção':'Avaliar')+'</span> '+esc(x.t)+' <small class="crumb">'+esc(x.x)+'</small></li>';}).join('')+'</ul>':'<p class="note" style="margin:0">Nenhum.</p>')+'</div>';
+ return h;}
+function rlEnCasas(){var ano=enAnoSel(),C=enCasaAno(ano),R=enRanking(ano),mx=Math.max.apply(0,R.L.map(function(x){return x.P.tot;}).concat([1]));
+ var h='<div class="card"><div class="xhd"><h3 style="margin:0">Ranking de perdas · '+ano+'<small>'+brl(R.T.tot)+' em perdas · '+(R.TF?nf(R.T.tot/R.TF*100,0)+'% de '+brl(R.TF)+' em faturas':'')+'</small></h3>'+enAnoSeg(ano)+'</div><ol class="enrk">'+R.L.map(function(x,i){return '<li><div class="enrkh"><span class="enrkn">'+(i+1)+'</span><b>'+esc(x.g)+'</b> <b class="enrkv">'+brl(x.P.tot)+'</b></div><div class="enstk">'+EN_PERD.filter(function(e){return x.P[e[0]]>0;}).map(function(e){return '<span class="enseg" style="width:'+(x.P[e[0]]/mx*100).toFixed(2)+'%;background:'+enPCor(e[0])+'" title="'+esc(e[1]+': '+brl(x.P[e[0]]))+'"></span>';}).join('')+'</div><div class="crumb">'+EN_PERD.filter(function(e){return x.P[e[0]]>0;}).map(function(e){return e[1]+' '+brl(x.P[e[0]]);}).join(' · ')+'</div></li>';}).join('')+'</ol><div class="enpl">'+EN_PERD.map(function(e){return '<span><i class="ensw" style="background:'+enPCor(e[0])+'"></i>'+e[1]+'</span>';}).join('')+'</div></div>';
+ h+='<div class="card"><h3>Valor das faturas por casa de bomba · '+ano+'<small>R$ · meses com fatura importada</small></h3>'+rlTab(['Casa / uso'].concat(C.ms.map(function(m){return '#'+EN_MS[+m.slice(5,7)-1];})).concat(['#Ano','#Perdas']),C.L.map(function(x){return '<tr><td>'+esc(x.g)+'</td>'+x.cel.map(function(z){return '<td class="n">'+(z&&z.rs!=null?nf(z.rs,0):'')+'</td>';}).join('')+'<td class="n"><b>'+(x.t.nf?nf(x.t.rs,0):'—')+'</b></td><td class="n'+(x.t.perd>0?' warn':'')+'">'+(x.t.nf?nf(x.t.perd,0):'—')+'</td></tr>';}),'encm')+'</div>';
+ return h;}
+function xlsxEnergia(){var s1=[{b:1,c:['UC','Instalação','Casa de bomba','Uso','Tarifa','Situação','Mês','Leitura (de)','Leitura (até)','Dias','Vencimento','kWh ponta','kWh fora ponta','kWh reservado','kWh total','Demanda medida FP (kW)','Demanda medida P (kW)','Demanda contratada (kW)','Ultrapassagem (kW)','Ultrapassagem (R$)','Reativo (R$)','Energia na ponta (R$)','Multa e juros (R$)','Desconto irrigante (R$)','Total (R$)','R$/kWh','Bombeado (m³)','kWh/m³','Arquivo']}],s2=[{b:1,c:['UC','Mês','Item','Unid.','Quant.','Valor (R$)','Categoria']}],s3=[{b:1,c:['UC','Mês de referência','Demanda ponta (kW)','Demanda fora ponta (kW)','kWh ponta','kWh fora ponta','Dias','Tipo']}],cn={};EN_CAT.forEach(function(c){cn[c[0]]=c[1];});
+ enDocs().sort(function(a,b){return a.uc<b.uc?-1:1;}).forEach(function(d){enRefs(d).forEach(function(r){var f=d.fat[r],kt=enSoma(f.kwh),v=d.casa?enVol(d.casa,r,f):null;
+  s1.push([d.uc,d.inst||'',d.casa||'',d.uso||'',d.tarifa||'',d.desat?'Desativada':'Ativa',enRefLong(r),f.ler?fd(f.ler.ant):'',f.ler?fd(f.ler.atu):'',f.ler?f.ler.dias:null,fd(f.venc),f.kwh.p,f.kwh.fp,f.kwh.r,kt,f.kw&&f.kw.fp!=null?f.kw.fp:null,f.kw&&f.kw.p!=null?f.kw.p:null,f.dc,f.ultr.kw||null,f.ultr.v||null,f.reat||null,f.pontaV||null,f.multa||null,f.desc||null,f.total,kt?rd(f.total/kt,4):null,v?Math.round(v):null,v?rd(kt/v,3):null,f.arq||'']);
+  (f.itens||[]).forEach(function(x){s2.push([d.uc,enRefLong(r),x.d,x.u,x.q,x.v,cn[x.c]||x.c]);});});
+  Object.keys(d.hist||{}).sort().forEach(function(k){var x=d.hist[k];s3.push([d.uc,enRefLong(k),x.dP!=null?x.dP:null,x.dF!=null?x.dF:null,x.cP!=null?x.cP:null,x.cF,x.dias||null,x.tipo||'']);});});
+ var s4=[{b:1,c:['Ano','Casa / uso','UCs'].concat(EN_MS.map(function(m){return 'kWh '+m;})).concat(['kWh ano']).concat(EN_MS.map(function(m){return 'R$ '+m;})).concat(['R$ ano','Perdas R$ ano'])}],s5=[{b:1,c:['Período','Posição','Casa / uso'].concat(EN_PERD.map(function(e){return e[1]+' (R$)';})).concat(['Perdas (R$)','Faturas (R$)','% perdas','Ação sugerida'])}],s6=[{b:1,c:['Casa / uso','UC','Mês'].concat(EN_PERD.map(function(e){return e[1]+' (R$)';})).concat(['Perdas (R$)','Fatura (R$)'])}];
+ enAnos().forEach(function(y){var C=enCasaAno(y);C.L.forEach(function(x){s4.push([+y,x.g,x.ds.map(function(d){return d.uc;}).join(' ')].concat(x.cel.map(function(z){return z?Math.round(z.kT):null;})).concat([Math.round(x.t.kT)]).concat(x.cel.map(function(z){return z&&z.rs!=null?rd(z.rs,2):null;})).concat([x.t.nf?rd(x.t.rs,2):null,x.t.nf?rd(x.t.perd,2):null]));});
+  var R=enRanking(y);R.L.forEach(function(x,i){s5.push([y,i+1,x.g].concat(EN_PERD.map(function(e){return rd(x.P[e[0]],2);})).concat([rd(x.P.tot,2),rd(x.tot,2),x.tot?rd(x.P.tot/x.tot*100,1):null,x.acao?x.acao[2]:'']));});});
+ enAtivas().forEach(function(d){enRefs(d).forEach(function(r){var q=enPerdas(d.fat[r]);if(q.tot>0)s6.push([enGrupo(d),d.uc,enRefLong(r)].concat(EN_PERD.map(function(e){return rd(q[e[0]],2);})).concat([rd(q.tot,2),d.fat[r].total]));});});
+ return buildXLSX([{name:'Faturas',rows:s1,widths:[11,11,10,12,13,11,9,11,11,6,11,10,12,12,11,12,12,12,12,12,11,12,12,12,12,9,12,9,30]},{name:'Itens das faturas',rows:s2,widths:[11,9,34,7,12,12,24]},{name:'Histórico 13 meses',rows:s3,widths:[11,11,12,14,11,13,6,6]},{name:'Casa × mês',rows:s4,widths:[6,14,22].concat(new Array(13).fill(9)).concat(new Array(14).fill(11))},{name:'Ranking de perdas',rows:s5,widths:[8,8,16,14,14,14,14,14,14,14,9,44]},{name:'Perdas por fatura',rows:s6,widths:[16,11,9,14,14,14,14,14,14,14]}]);}
+function enAct(act,id,t){
+ if(act==='enImp'){if(S.ro||(S.mode==='db'&&!S.canEdit)){toast('Seu acesso é só de leitura.','warn');return;}enAbrirArquivo();}
+ else if(act==='enXls'){try{salvarArquivo('Energia '+today()+'.xlsx',xlsxEnergia());}catch(e){toast('Erro ao gerar o Excel.','crit');}}
+ else if(act==='enVer'){S.view='en';S.enU=id;S.mais=false;schedule();window.scrollTo(0,0);}
+ else if(act==='enVolta'){S.enU=null;schedule();window.scrollTo(0,0);}
+ else if(act==='enRef'){S.enR=id;schedule();}
+ else if(act==='enUcSalvar'){enUcSalvar(id);}
+ else if(act==='enUsaSug'){var e=$('enCasa');if(e)e.value=id;}
+ else if(act==='enCfgSalvar'){enCfgSalvar();}
+ else if(act==='enSub'){S.enS=id;S.enC=null;schedule();}
+ else if(act==='enAno'){S.enA=id;schedule();}
+ else if(act==='enMet'){S.enM=id;schedule();}
+ else if(act==='enCasaVer'){S.enC=id;schedule();window.scrollTo(0,0);}
+ else if(act==='enCasaVolta'){S.enC=null;schedule();}
+ else if(act==='enPer'){S.enP=id;schedule();}
+ else if(act==='enCasaPerd'){S.view='en';S.enU=null;S.enS='casa';S.enC=id;var pp=S.enP||'';if(/^\d{4}$/.test(pp))S.enA=pp;schedule();window.scrollTo(0,0);}
+ else if(act==='enGo'){S.view='en';S.enU=null;schedule();window.scrollTo(0,0);}}
+
+// ---------- Energia por casa de bomba e perdas (v0.14.0) ----------
+var EN_SUBS=[['pain','Painel'],['casa','Por casa de bomba'],['perd','Ranking de perdas']];
+var EN_PERD=[['ultr','Ultrapassagem de demanda','rever a demanda contratada (o uso passa do contrato)'],['comp','Demanda complementar','rever a demanda contratada (paga demanda sem usar)'],['reat','Reativo excedente','corrigir o fator de potência (banco de capacitores)'],['multa','Multa e juros','pagar até o vencimento'],['ponta','Energia na ponta','tirar as bombas do horário de ponta']];
+var EN_MET=[['kwh','kWh'],['rs','R$'],['rskwh','R$/kWh'],['kwhm3','kWh/m³'],['perd','Perdas R$']];
+function enGrupo(d){return d.casa||d.uso||('UC '+d.uc);}
+function enGrupoCasa(g){return /^CB/i.test(g)?g:null;}
+function enGrupos(){var o={};enAtivas().forEach(function(d){var g=enGrupo(d);(o[g]=o[g]||[]).push(d);});return o;}
+function enPerdas(f){var c=f.cat||{},o={ultr:Math.max(0,c.ultr||0),comp:Math.max(0,c.comp||0),reat:Math.max(0,c.reat||0),multa:Math.max(0,c.multa||0),ponta:Math.max(0,f.pontaV||0)};o.tot=o.ultr+o.comp+o.reat+o.multa+o.ponta;return o;}
+function enAnos(){var o={};enAtivas().forEach(function(d){enRefs(d).forEach(function(r){o[r.slice(0,4)]=1;});Object.keys(d.hist||{}).forEach(function(r){o[r.slice(0,4)]=1;});});return Object.keys(o).sort();}
+function enAnoSel(){var a=enAnos();return S.enA&&a.indexOf(S.enA)>=0?S.enA:a[a.length-1];}
+// um grupo (casa de bomba) num mês: soma das UCs
+function enGMes(ds,ref){var z={ref:ref,kP:0,kF:0,kR:0,kT:0,rs:null,nf:0,nu:0,hist:false,perd:null,P:{ultr:0,comp:0,reat:0,multa:0,ponta:0,tot:0},m3:null};
+ ds.forEach(function(d){var m=enMes(d,ref);if(!m)return;z.nu++;z.kP+=m.kP||0;z.kF+=m.kF||0;z.kR+=m.kR||0;z.kT+=m.kT||0;if(m.fat){z.nf++;z.rs=(z.rs||0)+(m.fat.total||0);var p=enPerdas(m.fat);Object.keys(z.P).forEach(function(k){z.P[k]+=p[k];});}else z.hist=true;});
+ if(!z.nu)return null;if(z.nf)z.perd=z.P.tot;var c=null;ds.forEach(function(d){if(d.casa)c=d.casa;});if(c){var f=null;ds.forEach(function(d){if(d.casa===c&&d.fat&&d.fat[ref])f=d.fat[ref];});var v=enVol(c,ref,f);if(v)z.m3=v;}
+ return z;}
+function enCasaAno(ano){var G=enGrupos(),ms=[];for(var i=1;i<=12;i++)ms.push(ano+'-'+('0'+i).slice(-2));
+ var L=Object.keys(G).map(function(g){var cel=ms.map(function(r){return enGMes(G[g],r);}),t={kT:0,rs:0,nf:0,perd:0,m3:0,km3:0,P:{ultr:0,comp:0,reat:0,multa:0,ponta:0,tot:0},hist:false};
+  cel.forEach(function(z){if(!z)return;t.kT+=z.kT;if(z.hist)t.hist=true;if(z.nf){t.rs+=z.rs;t.nf++;t.perd+=z.perd;Object.keys(t.P).forEach(function(k){t.P[k]+=z.P[k];});}if(z.m3){t.m3+=z.m3;t.km3+=z.kT;}});
+  return {g:g,ds:G[g],cel:cel,t:t};}).filter(function(x){return x.cel.some(Boolean);});
+ L.sort(function(a,b){return b.t.rs-a.t.rs||b.t.kT-a.t.kT;});return {ms:ms,L:L};}
+function enCelV(z,met){if(!z)return null;if(met==='kwh')return z.kT;if(met==='rs')return z.rs;if(met==='rskwh')return z.rs!=null&&z.kT?z.rs/z.kT:null;if(met==='kwhm3')return z.m3?z.kT/z.m3:null;if(met==='perd')return z.perd;return null;}
+function enFmt(v,met){if(v==null)return '—';if(met==='kwh')return nf(v,0);if(met==='rs'||met==='perd')return nf(v,0);if(met==='rskwh')return nf(v,3);if(met==='kwhm3')return nf(v,2);return nf(v,0);}
+function enCor(i){return 'var(--ag'+(i%6+1)+')';}
+// gráfico de barras empilhadas genérico (meses × séries)
+function enChartStack(k,ms,ser,un,lbl){var cel=(window.innerWidth||1280)<700,W=cel?380:760,H=cel?220:250,ml=cel?44:58,mr=10,mt=10,mb=24,n=ms.length;
+ var tot=ms.map(function(m,i){return ser.reduce(function(s,x){return s+(x.v[i]||0);},0);}),mx=Math.max.apply(0,tot);if(!(mx>0))return '<p class="note">Sem dados no período.</p>';
+ var E=enEixo(mx),hi=E[0],st=E[1],bw=(W-ml-mr)/n,r1=function(v){return v.toFixed(1);},Y=function(v){return mt+(hi-v)/hi*(H-mt-mb);};
+ var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(lbl||'')+'">';
+ for(var v=0;v<=hi+1e-9;v+=st)s+='<line class="aggr" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+r1(Y(v))+'" y2="'+r1(Y(v))+'"/><text class="agyt" x="'+(ml-6)+'" y="'+r1(Y(v)+4)+'" text-anchor="end">'+(v>=1e4?nf(v/1000,0)+' mil':nf(v,0))+'</text>';
+ ms.forEach(function(m,i){var x=ml+i*bw+bw*0.18,w=Math.max(3,bw*0.64),y0=Y(0);ser.forEach(function(z){var val=z.v[i]||0;if(!(val>0))return;var h=(H-mt-mb)*val/hi;s+='<rect x="'+r1(x)+'" y="'+r1(y0-h)+'" width="'+r1(w)+'" height="'+r1(Math.max(0.5,h-1))+'" rx="1.5" style="fill:'+z.cor+'"/>';y0-=h;});
+  if(!cel||i%2===0||n<8)s+='<text class="agyt" x="'+r1(ml+i*bw+bw/2)+'" y="'+(H-6)+'" text-anchor="middle">'+enRefTxt(m)+'</text>';});
+ s+='<line class="agx" x1="0" x2="0" y1="'+mt+'" y2="'+(H-mb)+'" style="display:none"/></svg>';
+ AGCH[k]={W:W,xs:ms.map(function(m,i){return ml+i*bw+bw/2;}),rows:ms.map(function(m,i){return {m:m,i:i};}),tip:function(o){var it=ser.filter(function(z){return z.v[o.i]>0;});return '<b>'+enRefLong(o.m)+'</b>'+(it.length?it.map(function(z){return '<span><i class="ensw" style="background:'+z.cor+'"></i>'+esc(z.nome)+'<em>'+(un==='R$'?brl(z.v[o.i]):nf(z.v[o.i],0)+' '+un)+'</em></span>';}).join('')+'<span><i></i>Total<em>'+(un==='R$'?brl(tot[o.i]):nf(tot[o.i],0)+' '+un)+'</em></span>':'<span><i></i>sem dados</span>');}};
+ return '<div class="agch" data-agch="'+k+'">'+s+'<div class="agtip" hidden></div></div><div class="enlg">'+ser.map(function(z){return '<span><i class="ensw" style="background:'+z.cor+'"></i>'+esc(z.nome)+'</span>';}).join('')+'</div>';}
+function enSubSeg(sub){return '<div class="utabs ensub" role="group" aria-label="Seção">'+EN_SUBS.map(function(x){return '<button type="button" data-act="enSub" data-id="'+x[0]+'" aria-pressed="'+(sub===x[0])+'">'+x[1]+'</button>';}).join('')+'</div>';}
+function enAnoSeg(ano){var a=enAnos();return a.length>1?'<div class="utabs enrefs" role="group" aria-label="Ano" style="margin:0;border:0">'+a.map(function(y){return '<button type="button" data-act="enAno" data-id="'+y+'" aria-pressed="'+(y===ano)+'">'+y+'</button>';}).join('')+'</div>':'';}
+function vEnCasas(){var ano=enAnoSel(),met=S.enM||'rs',C=enCasaAno(ano),ms=C.ms,L=C.L;if(S.enC){var gx=L.filter(function(x){return x.g===S.enC;})[0];if(gx)return vEnCasa(gx,ano);S.enC=null;}
+ var h='<div class="card"><div class="xhd"><h3 style="margin:0">Casa de bomba × mês · '+ano+'<small>soma das UCs ativas de cada casa · mês de referência da fatura · '+L.length+' grupos</small></h3>'+enAnoSeg(ano)+'</div>';
+ h+='<div class="utabs enmet" role="group" aria-label="Valor" style="border:0;margin:0 0 8px">'+EN_MET.map(function(x){return '<button type="button" data-act="enMet" data-id="'+x[0]+'" aria-pressed="'+(met===x[0])+'">'+x[1]+'</button>';}).join('')+'</div>';
+ var tm=ms.map(function(m,i){var s=0,n=0;L.forEach(function(x){var z=x.cel[i];if(!z)return;var v=met==='rskwh'||met==='kwhm3'?null:enCelV(z,met);if(v!=null){s+=v;n++;}});return n?s:null;});
+ var rows=L.map(function(x){var tv=met==='kwh'?x.t.kT:met==='rs'?(x.t.nf?x.t.rs:null):met==='perd'?(x.t.nf?x.t.perd:null):met==='rskwh'?(x.t.nf&&x.t.kT?x.t.rs/x.t.kT:null):(x.t.m3?x.t.km3/x.t.m3:null);
+  return '<tr><td><button type="button" class="lk" data-act="enCasaVer" data-id="'+esc(x.g)+'"><b>'+esc(x.g)+'</b></button><br><small class="crumb">'+x.ds.map(function(d){return d.uc;}).join(' · ')+'</small></td>'+x.cel.map(function(z){var v=enCelV(z,met);return '<td class="n'+(z&&z.hist&&(met==='kwh')?' enh':'')+(met==='perd'&&v>0?' warn':'')+'">'+(z?enFmt(v,met):'')+'</td>';}).join('')+'<td class="n"><b>'+enFmt(tv,met)+'</b></td></tr>';});
+ if(met!=='rskwh'&&met!=='kwhm3')rows.push('<tr class="entot"><td><b>Total</b></td>'+tm.map(function(v){return '<td class="n"><b>'+enFmt(v,met)+'</b></td>';}).join('')+'<td class="n"><b>'+enFmt(tm.reduce(function(s,v){return s+(v||0);},0),met)+'</b></td></tr>');
+ h+=rlTab(['Casa / uso'].concat(ms.map(function(m){return '#'+EN_MS[+m.slice(5,7)-1];})).concat(['#Ano']),rows,'encm')+'<p class="crumb">'+(met==='kwh'?'Em itálico: mês só com o histórico da Enel (sem o horário reservado). ':'')+(met==='rs'||met==='perd'||met==='rskwh'?'R$ só nos meses com fatura importada. ':'')+(met==='kwhm3'?'kWh/m³ só nas casas de bomba com volume apontado na Gestão de irrigação. ':'')+'Perdas = ultrapassagem + demanda complementar + reativo + multa e juros + energia na ponta.</p></div>';
+ var useR=met==='rs'||met==='perd'||met==='rskwh',top=L.slice(0,6),out=L.slice(6),ser=top.map(function(x,i){return {nome:x.g,cor:enCor(i),v:x.cel.map(function(z){return z?(useR?(met==='perd'?z.perd||0:z.rs||0):z.kT):0;})};});
+ if(out.length)ser.push({nome:'Outras ('+out.length+')',cor:'var(--tx3)',v:ms.map(function(m,i){return out.reduce(function(s,x){var z=x.cel[i];return s+(z?(useR?(met==='perd'?z.perd||0:z.rs||0):z.kT):0);},0);})});
+ h+='<div class="card"><h3>'+(useR?(met==='perd'?'Perdas':'Valor das faturas'):'Consumo')+' por casa de bomba · '+ano+'<small>'+(useR?'R$':'kWh')+' por mês, empilhado por casa</small></h3>'+enChartStack('enCS',ms,ser,useR?'R$':'kWh','Consumo por casa de bomba')+'</div>';
+ var cmp=L.filter(function(x){return x.t.nf&&x.t.kT;}).map(function(x){return {g:x.g,rk:x.t.rs/x.t.kT,km:x.t.m3?x.t.km3/x.t.m3:null,pp:x.t.rs?x.t.perd/x.t.rs*100:0};}).sort(function(a,b){return b.rk-a.rk;}),mrk=Math.max.apply(0,cmp.map(function(c){return c.rk;}).concat([0.0001])),mkm=Math.max.apply(0,cmp.map(function(c){return c.km||0;}).concat([0.0001]));
+ h+='<div class="card"><h3>Comparação entre casas · '+ano+'<small>R$ por kWh, kWh por m³ bombeado e quanto da fatura foi perda</small></h3><div class="tw"><table class="t encmp"><thead><tr><th>Casa / uso</th><th class="n">R$/kWh</th><th></th><th class="n">kWh/m³</th><th></th><th class="n">Perdas na fatura</th></tr></thead><tbody>'+cmp.map(function(c){return '<tr><td>'+esc(c.g)+'</td><td class="n">'+nf(c.rk,3)+'</td><td style="width:22%"><span class="enbar" style="width:'+(c.rk/mrk*100).toFixed(1)+'%"></span></td><td class="n">'+(c.km!=null?nf(c.km,2):'—')+'</td><td style="width:22%">'+(c.km!=null?'<span class="enbar" style="width:'+(c.km/mkm*100).toFixed(1)+'%"></span>':'')+'</td><td class="n'+(c.pp>=20?' crit':c.pp>=10?' warn':'')+'">'+nf(c.pp,0)+'%</td></tr>';}).join('')+'</tbody></table></div></div>';
+ return h;}
+function vEnCasa(x,ano){var ms=x.cel.map(function(z,i){return z||{ref:ano+'-'+('0'+(i+1)).slice(-2),kP:0,kF:0,kR:null,kT:0,rs:null};});
+ var h='<div class="top" style="margin-top:-4px"><div><button type="button" class="lk" data-act="enCasaVolta">← Todas as casas</button><h2 style="margin:4px 0 0">'+esc(x.g)+' · '+ano+'</h2><span class="crumb">'+x.ds.length+' UC'+(x.ds.length>1?'s':'')+': '+x.ds.map(function(d){return d.uc+' ('+(d.tarifa||'')+')';}).join(' · ')+'</span></div>'+enAnoSeg(ano)+'</div>';
+ var t=x.t;h+='<div class="kpis enk"><div class="kpi"><b>'+brl(t.rs)+'</b><small>Faturas no ano ('+t.nf+' meses)</small></div><div class="kpi"><b>'+nf(t.kT,0)+' kWh</b><small>Consumo no ano</small></div><div class="kpi'+(t.perd>0?' kc':'')+'"><b>'+brl(t.perd)+'</b><small>Perdas · '+(t.rs?nf(t.perd/t.rs*100,0)+'% das faturas':'')+'</small></div><div class="kpi"><b>'+(t.nf&&t.kT?'R$ '+nf(t.rs/t.kT,3):'—')+'</b><small>R$ por kWh</small></div></div>';
+ h+='<div class="card"><h3>Consumo mensal</h3>'+enChartKwh('enCK',ms)+'</div>';
+ var ser=EN_PERD.map(function(p,i){return {nome:p[1],cor:enPCor(p[0]),v:ms.map(function(z){return z&&z.P?z.P[p[0]]:0;})};}).filter(function(s){return s.v.some(function(v){return v>0;});});
+ h+='<div class="card"><h3>Perdas por mês<small>R$ · por tipo</small></h3>'+(ser.length?enChartStack('enCP',x.cel.map(function(z,i){return ano+'-'+('0'+(i+1)).slice(-2);}),ser,'R$','Perdas por mês'):'<p class="note" style="margin:0">Sem perdas nas faturas importadas.</p>')+'</div>';
+ h+='<div class="card"><h3>Unidades consumidoras</h3><div class="tw"><table class="t"><tbody>'+x.ds.map(function(d){var f=enUlt(d);return '<tr><td><button type="button" class="lk" data-act="enVer" data-id="'+esc(d.uc)+'">UC '+esc(d.uc)+'</button></td><td>'+esc(d.tarifa||'')+'</td><td>'+(enDc(d)?'contratada '+nf(enDc(d),0)+' kW':'')+'</td><td class="n">'+(f?'última fatura '+enRefLong(f.ref)+' · '+brl(f.total):'')+'</td></tr>';}).join('')+'</tbody></table></div></div>';
+ return h;}
+function enPCor(k){return {ultr:'var(--crit)',comp:'var(--c-alerta,var(--warn))',reat:'var(--warn)',multa:'var(--ag4)',ponta:'var(--ag3)'}[k];}
+function enPeriodos(){var a=enAnos().filter(function(y){return enRefsTodas().some(function(r){return r.slice(0,4)===y;});}),o=a.slice().reverse().map(function(y){return [y,'Ano '+y];});o.push(['12m','Últimos 12 meses'],['3m','Últimos 3 meses']);return o;}
+function enRefsPer(p){var all=enRefsTodas();if(/^\d{4}$/.test(p))return all.filter(function(r){return r.slice(0,4)===p;});var n=p==='3m'?3:12;return all.slice(-n);}
+function enRanking(p){var rs=enRefsPer(p),G=enGrupos(),L=Object.keys(G).map(function(g){var P={ultr:0,comp:0,reat:0,multa:0,ponta:0,tot:0},tot=0,nf0=0,meses={};G[g].forEach(function(d){rs.forEach(function(r){var f=(d.fat||{})[r];if(!f)return;nf0++;meses[r]=1;tot+=f.total||0;var q=enPerdas(f);Object.keys(P).forEach(function(k){P[k]+=q[k];});});});
+  var mx=EN_PERD.map(function(e){return [e[0],P[e[0]]];}).sort(function(a,b){return b[1]-a[1];})[0];return {g:g,ds:G[g],P:P,tot:tot,nf:nf0,nm:Object.keys(meses).length,acao:mx&&mx[1]>0?EN_PERD.filter(function(e){return e[0]===mx[0];})[0]:null};}).filter(function(x){return x.nf;});
+ L.sort(function(a,b){return b.P.tot-a.P.tot;});var T={ultr:0,comp:0,reat:0,multa:0,ponta:0,tot:0},TF=0;L.forEach(function(x){Object.keys(T).forEach(function(k){T[k]+=x.P[k];});TF+=x.tot;});
+ return {p:p,refs:rs,L:L,T:T,TF:TF,nm:rs.length};}
+function vEnPerdas(){var per=S.enP||enAnoSel(),ops=enPeriodos();if(!ops.some(function(o){return o[0]===per;}))per=ops[0][0];var R=enRanking(per),mx=Math.max.apply(0,R.L.map(function(x){return x.P.tot;}).concat([1]));
+ var h='<div class="card"><div class="xhd"><h3 style="margin:0">Ranking de perdas por casa de bomba<small>'+(R.refs.length?enRefLong(R.refs[0])+' a '+enRefLong(R.refs[R.refs.length-1])+' · '+R.nm+' mês(es) com fatura':'sem faturas no período')+'</small></h3><div class="utabs enrefs" role="group" aria-label="Período" style="margin:0;border:0">'+ops.map(function(o){return '<button type="button" data-act="enPer" data-id="'+o[0]+'" aria-pressed="'+(per===o[0])+'">'+o[1]+'</button>';}).join('')+'</div></div>';
+ var proj=R.nm?R.T.tot/R.nm*12:0;
+ h+='<div class="kpis enk"><div class="kpi kc"><b>'+brl(R.T.tot)+'</b><small>Perdas no período · '+(R.TF?nf(R.T.tot/R.TF*100,0)+'% das faturas':'')+'</small></div><div class="kpi"><b>'+brl(R.TF)+'</b><small>Total das faturas</small></div><div class="kpi kw"><b>'+brl(proj)+'</b><small>No ritmo atual, por ano</small></div><div class="kpi"><b>'+R.L.filter(function(x){return x.P.tot>0;}).length+' de '+R.L.length+'</b><small>Casas com perda</small></div></div>';
+ h+='<div class="enpl">'+EN_PERD.map(function(e){return '<span><i class="ensw" style="background:'+enPCor(e[0])+'"></i>'+e[1]+' <b>'+brl(R.T[e[0]])+'</b></span>';}).join('')+'</div></div>';
+ h+='<div class="card"><h3>Casas do maior para o menor prejuízo</h3>'+(R.L.length?'<ol class="enrk">'+R.L.map(function(x,i){var segs=EN_PERD.filter(function(e){return x.P[e[0]]>0;}).map(function(e){return '<span class="enseg" style="width:'+(x.P[e[0]]/mx*100).toFixed(2)+'%;background:'+enPCor(e[0])+'" title="'+esc(e[1]+': '+brl(x.P[e[0]]))+'"></span>';}).join('');
+  return '<li><div class="enrkh"><span class="enrkn">'+(i+1)+'</span><button type="button" class="lk" data-act="enCasaPerd" data-id="'+esc(x.g)+'"><b>'+esc(x.g)+'</b></button> <b class="enrkv">'+brl(x.P.tot)+'</b> <small class="crumb">'+(x.tot?nf(x.P.tot/x.tot*100,0)+'% de '+brl(x.tot)+' em faturas':'')+'</small></div><div class="enstk">'+(segs||'<span class="crumb">sem perdas</span>')+'</div><div class="crumb">'+EN_PERD.filter(function(e){return x.P[e[0]]>0;}).map(function(e){return e[1]+' '+brl(x.P[e[0]]);}).join(' · ')+(x.acao?'<br><b>Ação:</b> '+esc(x.acao[2]):'')+'</div></li>';}).join('')+'</ol>':'<p class="note" style="margin:0">Sem faturas no período.</p>')+'</div>';
+ var rows=[];R.L.forEach(function(x){x.ds.forEach(function(d){R.refs.forEach(function(r){var f=(d.fat||{})[r];if(!f)return;var q=enPerdas(f);if(q.tot<=0)return;rows.push([q.tot,'<tr><td>'+esc(x.g)+'</td><td><button type="button" class="lk" data-act="enVer" data-id="'+esc(d.uc)+'">'+esc(d.uc)+'</button></td><td>'+enRefLong(r)+'</td>'+EN_PERD.map(function(e){return '<td class="n">'+(q[e[0]]>0?nf(q[e[0]],2):'—')+'</td>';}).join('')+'<td class="n"><b>'+nf(q.tot,2)+'</b></td><td class="n">'+nf(f.total,2)+'</td></tr>']);});});});
+ rows.sort(function(a,b){return b[0]-a[0];});
+ h+='<details class="card endes"><summary><b>Perdas por fatura ('+rows.length+')</b> <small class="crumb">da maior para a menor · R$</small></summary>'+rlTab(['Casa / uso','UC','Mês'].concat(EN_PERD.map(function(e){return '#'+e[1];})).concat(['#Perdas','#Fatura']),rows.map(function(r){return r[1];}),'')+'</details>';
+ return h;}
+
 // ---------- menu "Mais" do celular ----------
 function maisSheet(){return '<div class="msheet" role="menu" aria-label="Mais">'+Object.keys(VIEWS).filter(function(k){return MFIX.indexOf(k)<0;}).map(function(k){var v=VIEWS[k];return '<button type="button" role="menuitem" data-go="'+k+'" class="'+(S.view===k?'on':'')+'">'+ic(v[0],'')+'<span>'+v[1]+'</span></button>';}).join('')+'</div>';}
 
@@ -1297,7 +1684,7 @@ function xiaItens(){var N=notifs(),o=[],hj=today();
   if(r.cuh!=null&&c[0]!=='ok')o.push({st:c[0],ic:'drop',t:pnm(q)+': CUC '+f1(r.cuh)+'% ('+c[1]+')',x:'última avaliação de uniformidade em '+fd(u.data),btn:bt});
   if(r.mean!=null&&r.rec&&Math.abs(r.mean/r.rec-1)>0.15){var dv=(r.mean/r.rec-1)*100;o.push({st:'warn',ic:'drop',t:pnm(q)+': lâmina média '+f1(r.mean)+' mm, recomendada '+f1(r.rec)+' mm',x:(dv>0?'+':'−')+nf(Math.abs(dv),0)+'% · fora da faixa de ±15% · avaliação de '+fd(u.data),btn:bt});}});
  if(sem.length)o.push({st:'mut',ic:'drop',t:sem.length+' pivô'+(sem.length>1?'s':'')+' sem avaliação de uniformidade',x:sem.join(' · '),btn:'<button class="b2" data-go="unif">Ver</button>'});
- o=o.concat(xiaPresItens()).concat(xiaSoloItens()).concat(xiaAguaItens());
+ o=o.concat(xiaPresItens()).concat(xiaSoloItens()).concat(xiaAguaItens()).concat(xiaEnItens());
  var ord={crit:0,warn:1,mut:2,ok:3};o.sort(function(a,b){return ord[a.st]-ord[b.st];});return o;}
 function xiaTxt(t){// texto da IA: escapado; só **negrito** e listas com "- "
  return esc(t).split(/\n/).map(function(l){var b=l.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');if(/^\s*[-•]\s+/.test(l))return '<li>'+b.replace(/^\s*[-•]\s+/,'')+'</li>';if(/^\s*#+\s*/.test(l))return '<p><b>'+b.replace(/^\s*#+\s*/,'')+'</b></p>';return b.trim()?'<p>'+b+'</p>':'';}).join('').replace(/(<li>[\s\S]*?<\/li>)(?!<li>)/g,'$1</ul>').replace(/(^|<\/p>|<\/ul>)(<li>)/g,'$1<ul>$2');}
@@ -1334,8 +1721,9 @@ function xiaTools(){var piv={type:'object',properties:{pivo:{type:'string',descr
  {name:'umidade_solo',description:'Última análise de umidade do solo (método da estufa) de cada talhão: umidade de 0 a 60 cm, CC, PMP, água disponível, déficit p/ CC, margem p/ trigger, consumo, autonomia e recomendação.',inputSchema:{type:'object',properties:{talhao:{type:'string',description:'ex.: RU36; vazio = todos com análise'}}},execute:xiaSolo},
  {name:'agua_irrigacao',description:'Qualidade da água de irrigação: leituras semanais de pH e condutividade elétrica (CE, em mS/cm = dS/m) por casa de bomba (CBR01, CBR02, CBR03, CBR05, CBR11 e CBR12, em Limoeiro do Norte), com as faixas da FAO, a última coleta, o resumo do período e as médias por mês. Datas AAAA-MM-DD.',inputSchema:{type:'object',properties:{casa:{type:'string',description:'ex.: CBR03; vazio = todas'},de:{type:'string'},ate:{type:'string'}}},execute:xiaAgua},
  {name:'pressao',description:'Pressão de funcionamento dos pivôs lida nos relatórios Irrigação diária do FieldNet: pressão em operação dos últimos 7 dias, pressão de projeto da carta Senninger, diferença, faixa do mês, variação, horas e os dias (horas, área irrigada, pressão mediana, p10 e p90).',inputSchema:piv,execute:xiaPressao},
+ {name:'energia',description:'Gestão de energia: faturas da Enel por unidade consumidora (UC), com casa de bomba, tarifa, consumo na ponta, fora da ponta e no horário reservado (kWh), demanda medida × contratada (kW), ultrapassagem, reativo excedente, multa e juros, desconto de irrigante, custo por categoria, os últimos 13 meses e os alertas. Sem uc = todas as UCs ativas.',inputSchema:{type:'object',properties:{uc:{type:'string',description:'número da UC ou casa de bomba, ex.: 9008165 ou CBR03; vazio = todas as ativas'},ano:{type:'string',description:'ano do resumo por casa de bomba e do ranking de perdas, ex.: 2026; vazio = o mais recente'}}},execute:xiaEnergia},
  {name:'alertas',description:'Itens do painel de recomendações de hoje.',inputSchema:{type:'object',properties:{}},execute:function(){return xiaItens().map(function(x){return {nivel:x.st==='crit'?'urgente':x.st==='warn'?'atenção':'informativo',titulo:x.t,detalhe:x.x};});}}];}
-var XINSTR='Você é a X-IA do IrrigaManager, app de gestão de irrigação de duas fazendas no Ceará: Limoeiro do Norte (pivôs centrais 01 a 06, 09 e 10, áreas RU e JD) e Jaguaruana (pivô 07 e projetos de gotejo por casa de bomba). O app também acompanha a pressão de funcionamento dos pivôs (FieldNet), a umidade do solo por talhão e o pH e a CE da água de irrigação nas casas de bomba. Hoje é '+'%HOJE%'+'. Responda em português do Brasil, curto e direto, para um gestor de irrigação. Use as ferramentas para buscar os números; nunca invente dados. Se a ferramenta não trouxer o dado, diga que o app não tem essa informação. Números no padrão brasileiro (1.234,5 m³). Use listas curtas com "- " quando ajudar e **negrito** só no essencial.';
+var XINSTR='Você é a X-IA do IrrigaManager, app de gestão de irrigação de duas fazendas no Ceará: Limoeiro do Norte (pivôs centrais 01 a 06, 09 e 10, áreas RU e JD) e Jaguaruana (pivô 07 e projetos de gotejo por casa de bomba). O app também acompanha a pressão de funcionamento dos pivôs (FieldNet), a umidade do solo por talhão e o pH e a CE da água de irrigação nas casas de bomba, além das faturas de energia da Enel por unidade consumidora (consumo, demanda, ultrapassagem, reativo e custo). Hoje é '+'%HOJE%'+'. Responda em português do Brasil, curto e direto, para um gestor de irrigação. Use as ferramentas para buscar os números; nunca invente dados. Se a ferramenta não trouxer o dado, diga que o app não tem essa informação. Números no padrão brasileiro (1.234,5 m³). Use listas curtas com "- " quando ajudar e **negrito** só no essencial.';
 function xiaErro(e){var c=e&&e.code;return c==='not_granted'?'O uso da IA não foi autorizado neste app. Você pode autorizar em Permissões, no menu do artefato.':c==='rate_limited'?'Muitos pedidos à IA agora. Tente de novo em alguns minutos.':'A IA não respondeu ('+(c||'erro')+'). Tente de novo.';}
 function xiaAnalise(){var X=xiaSt();if(!SAMPLE||(X.ana&&X.ana.loading))return;X.ana={loading:true};schedule();
  var it=xiaItens().map(function(x){return '- ['+(x.st==='crit'?'urgente':x.st==='warn'?'atenção':'info')+'] '+x.t+' — '+x.x;}).join('\n'),m=today().slice(0,7),mp=addMeses(m+'-01',-1).slice(0,7),cm=xiaConsumo({de:mp+'-01',ate:today(),agrupar:'fazenda'});
@@ -1346,14 +1734,14 @@ function xiaPergunta(q){var X=xiaSt();q=String(q||'').trim();if(!q||!SAMPLE||X.b
  SAMPLE(msgs,{tools:xiaTools(),cache:false,modelTier:'default',onText:function(o){X.stream=o.text;var el=document.getElementById('xiaStream');if(el)el.innerHTML=xiaTxt(o.text);var b=document.getElementById('xiaMsgs');if(b)b.scrollTop=b.scrollHeight;}}).then(function(r){X.msgs.push({role:'assistant',content:r.text||'(sem resposta)'});X.busy=false;X.stream='';schedule();setTimeout(function(){var b=document.getElementById('xiaMsgs');if(b)b.scrollTop=b.scrollHeight;},60);},function(e){X.msgs.push({role:'assistant',content:(e&&e.text?e.text+'\n\n':'')+xiaErro(e)});X.busy=false;X.stream='';schedule();});}
 
 // ---------- Relatórios (central) ----------
-var RLS=[['res','Resumo do mês'],['irr','Irrigação'],['unif','Uniformidade'],['solo','Umidade do solo'],['agua','Água de irrigação'],['pres','Pressão dos pivôs'],['boc','Bocais'],['ck','Checklist'],['man','Horímetros e manutenção']];
+var RLS=[['res','Resumo do mês'],['irr','Irrigação'],['unif','Uniformidade'],['solo','Umidade do solo'],['agua','Água de irrigação'],['pres','Pressão dos pivôs'],['en','Gestão de energia'],['boc','Bocais'],['ck','Checklist'],['man','Horímetros e manutenção']];
 function rlPids(){var o={};P.forEach(function(q){o[q.id]=1;});return o;}
 function rlAbrir(v,id,txt){return '<button type="button" class="lk" data-go="'+v+'" data-id="'+esc(id)+'">'+(txt||'Abrir')+'</button>';}
 function vRel(){var sub=S.rlS||'res';
  var h='<div class="utabs" role="group" aria-label="Relatório">'+RLS.map(function(x){return '<button type="button" data-rls="'+x[0]+'" aria-pressed="'+(sub===x[0])+'">'+x[1]+'</button>';}).join('')+'</div>';
  if(sub==='irr')return h+'<p class="crumb" style="margin:-4px 0 12px">Os mesmos relatórios de Gestão de irrigação → Relatórios.</p>'+irrRel();
  if(!P.length&&sub!=='res')return h+'<div class="card empty">Nenhum pivô nesta fazenda.</div>';
- return h+(sub==='pres'?rlPres():sub==='agua'?rlAgua():sub==='solo'?rlSolo():sub==='unif'?rlUnif():sub==='boc'?rlBoc():sub==='ck'?rlCk():sub==='man'?rlMan():rlRes());}
+ return h+(sub==='en'?rlEnergia():sub==='pres'?rlPres():sub==='agua'?rlAgua():sub==='solo'?rlSolo():sub==='unif'?rlUnif():sub==='boc'?rlBoc():sub==='ck'?rlCk():sub==='man'?rlMan():rlRes());}
 function rlTab(cab,linhas,cls){return '<div class="tw"><table class="t'+(cls?' '+cls:'')+'"><thead><tr>'+cab.map(function(c){return '<th'+(c.charAt(0)==='#'?' class="n">'+c.slice(1):'>'+c)+'</th>';}).join('')+'</tr></thead><tbody>'+linhas.join('')+'</tbody></table></div>';}
 function haDias(iso){if(!iso)return '';var n=dias(iso,today());return n<=0?'hoje':n===1?'há 1 dia':'há '+n+' dias';}
 function rlUnif(){var rows=[],bars=[];
@@ -1426,7 +1814,7 @@ function buildPDFres(){var M=S.rlM||today().slice(0,7),o=rlDados(M),pdf=PDF().pa
  sec('Manutenções registradas');if(!o.mt.length)lin(['Nenhuma manutenção registrada no mês.'],[46]);o.mt.forEach(function(x){var q=pv(x.pivo);lin([q?q.nome:x.pivo,fd(x.data),(x.tarefas||[]).length+' tarefa(s)',x.resp||''],[46,200,300,400]);});
  return pdf.build();}
 
-function vCfg(){return vCfg0()+prCfgCard()+agCfgCard()+(unAtual()==='lim'?'':cardJag());}
+function vCfg(){return vCfg0()+prCfgCard()+agCfgCard()+enCfgCard()+(unAtual()==='lim'?'':cardJag());}
 function vCfg0(){
  var c=CFG;function f(id,l,v,u,h){return '<label class="fl"><span>'+l+(u?' ('+u+')':'')+'</span><input id="'+id+'" inputmode="decimal" value="'+esc(nf(v,v%1?1:0))+'">'+(h?'<small>'+h+'</small>':'')+'</label>';}
  return '<div class="card" style="max-width:720px"><h3>Parâmetros<small>valem para toda a equipe</small></h3><div class="form"><div class="fg">'+
@@ -1438,7 +1826,7 @@ function vCfg0(){
 }
 
 // ---------- render ----------
-var VIEWS={xia:['ia','X-IA · Irrigação inteligente','X-IA'],mapa:['map','Mapa'],pivos:['list','Pivôs'],unif:['drop','Uniformidade de irrigação','Uniform.'],solo:['solo','Monitoramento','Monitor.'],irr:['irr','Gestão de irrigação','Gestão'],ck:['ck','Checklist'],asp:['spr','Aspersores','Aspers.'],ct:['wr','Cartilha de manutenção','Cartilha'],rel:['rep','Relatórios'],cfg:['gear','Configurações','Config.']};
+var VIEWS={xia:['ia','X-IA · Irrigação inteligente','X-IA'],mapa:['map','Mapa'],pivos:['list','Pivôs'],unif:['drop','Uniformidade de irrigação','Uniform.'],solo:['solo','Monitoramento','Monitor.'],irr:['irr','Gestão de irrigação','Gestão'],ck:['ck','Checklist'],asp:['spr','Aspersores','Aspers.'],ct:['wr','Cartilha de manutenção','Cartilha'],en:['raio','Gestão de energia','Energia'],rel:['rep','Relatórios'],cfg:['gear','Configurações','Config.']};
 // no celular a barra de baixo mostra estes; os outros ficam em "Mais"
 var MFIX=['irr','mapa','pivos','xia','rel'];
 var rq=false;
@@ -1455,7 +1843,7 @@ function render(){
  if(S.stale)bn+='<div class="banner warn">Os dados ainda não chegaram do servidor ou podem estar desatualizados.</div>';
  if(S.ro)bn+='<div class="banner warn">Seu acesso a esta página é só de leitura: você vê tudo, mas não salva.</div>';
  if(S.pend.length)bn+='<div class="banner warn"><b>'+S.pend.length+' registro(s) guardado(s) no aparelho</b> aguardando conexão.<button class="b2" data-act="enviarPend">Enviar agora</button></div>';
- var body=(S.view==='xia'?vXia():S.view==='solo'?vSolo():S.view==='rel'?vRel():S.view==='mapa'?vMapa():S.view==='pivos'?vPivos():S.view==='unif'?vUnif():S.view==='ck'?vCk():S.view==='asp'?vAsp():S.view==='ct'?vCt():S.view==='irr'?vIrr():vCfg());
+ var body=(S.view==='en'?vEnergia():S.view==='xia'?vXia():S.view==='solo'?vSolo():S.view==='rel'?vRel():S.view==='mapa'?vMapa():S.view==='pivos'?vPivos():S.view==='unif'?vUnif():S.view==='ck'?vCk():S.view==='asp'?vAsp():S.view==='ct'?vCt():S.view==='irr'?vIrr():vCfg());
  $('main').innerHTML=top+bn+body;
  if(S.view==='mapa'){var mb=$('mapbox');if(mb){mb.insertBefore(mapImg(S.area),mb.firstChild);overlay();}}
  if(fid&&$(fid)){var e=$(fid);e.focus();if(sel)try{e.setSelectionRange(sel[0],sel[1]);}catch(x){}}
@@ -1487,6 +1875,7 @@ function notifs(){var a=[],p=[],hj=today(),dis=nDis();
  if(pe.length)p.push({k:'pck|'+pe.length+'|'+pa2,ic:'ck',st:pa2?'crit':'warn',t:pe.length+' pendência'+(pe.length>1?'s':'')+' de checklist em aberto',x:pa2?pa2+' com prazo vencido':'nenhuma com prazo vencido',go:'nIr',gid:'ck'});
  var se=slEstufaAtras();if(se.length)p.push({k:'solo|'+se.length,ic:'solo',st:'warn',t:se.length+' análise'+(se.length>1?'s':'')+' de solo na estufa há mais de 24 h',x:'pesar o seco: '+se.map(function(x){return x.tal+' ('+fd(x.data)+')';}).join(' · '),go:'nIr',gid:'solo'});
  var pdz=prDesatualizados();if(pdz.length)p.push({k:'pres|'+pdz.map(function(z){return z[0].id+z[1].ult;}).join(','),ic:'ga',st:'warn',t:'Relatório de pressão do FieldNet desatualizado',x:pdz.map(function(z){return pnm(z[0])+' (até '+fd(z[1].ult)+')';}).join(' · ')+' · importar a cada '+prCfg().dias+' dias',go:'nIr',gid:'pres'});
+ var enf=enFaltando();if(enf.length)p.push({k:'en|'+enEsperado()+'|'+enf.length,ic:'raio',st:'warn',t:'Fatura de energia de '+enRefLong(enEsperado())+' não importada',x:enf.map(function(d){return enNome(d);}).join(' · '),go:'nIr',gid:'en'});
  agAtrasos().forEach(function(z){p.push({k:'agua|'+z.un+'|'+z.data,ic:'agua',st:'warn',t:'Coleta de pH e CE da água atrasada',x:FZN[z.un]+' · última em '+fd(z.data)+', há '+z.d+' dias · rotina a cada '+agCfg().freq+' dias',go:'nIr',gid:'agua'});});
  p.forEach(function(x){x.dis=dis[x.k]===hj;});
  return {and:a,pend:p,n:a.length+p.filter(function(x){return !x.dis;}).length};}
@@ -1510,6 +1899,7 @@ function nIr(g){S.nOpen=false;
  else if(g==='ck'){S.view='ck';}
  else if(g==='solo'){S.view='solo';S.moA='solo';S.soS='an';S.soF=null;}
  else if(g==='pres'){S.view='pivos';setTimeout(function(){var e=$('cardPres');if(e)e.scrollIntoView({block:'start'});},80);}
+ else if(g==='en'){S.view='en';S.enU=null;}
  else if(g==='agua'){S.view='solo';S.moA='agua';S.agS='pain';S.agF=null;}
  schedule();window.scrollTo(0,0);}
 
@@ -1583,6 +1973,7 @@ document.addEventListener('click',function(e){
  else if(act==='agImp'){agImportar();}
  else if(act==='agGo'){S.view='solo';S.moA='agua';S.agS='pain';S.agF=null;schedule();window.scrollTo(0,0);}
  else if(act==='agCfgSalvar'){agCfgSalvar();}
+ else if(/^en[A-Z]/.test(act)){enAct(act,id,t);}
  else if(act==='prImp'){if(S.mode==='db'&&!S.canEdit&&S.ro){toast('Seu acesso é só de leitura.','warn');return;}prAbrirArquivo();}
  else if(act==='prVer'){S.prP=id;schedule();setTimeout(function(){var e=$('cardPresP');if(e)e.scrollIntoView({block:'start',behavior:'smooth'});},80);}
  else if(act==='prFecha'){S.prP=null;schedule();}
@@ -4239,7 +4630,7 @@ function nomeArq(a,ext){var p=pv(a.pivo);return 'Uniformidade '+(p?p.nome:'pivo'
 function exportPDF(id){var a=D.avaliacoes[id];if(!a)return;var o=Object.assign({id:id},a);try{salvarArquivo(nomeArq(o,'pdf'),new Blob([buildPDF(o)],{type:'application/pdf'}));}catch(e){toast('Erro ao gerar o PDF.','crit');}}
 function exportXLSX(id){var a=D.avaliacoes[id];if(!a)return;var o=Object.assign({id:id},a);try{salvarArquivo(nomeArq(o,'xlsx'),xlsxAval(o));}catch(e){toast('Erro ao gerar o Excel.','crit');}}
 
-window.__im={fnLerPdf:fnLerPdf,fnImportar:fnImportar,fnCalcula:fnCalcula,prSit:prSit,xiaPressao:xiaPressao,xiaPresItens:xiaPresItens,prImportarArquivos:prImportarArquivos,xiaAgua:xiaAgua,agColetas:agColetas,agCfg:agCfg,agMed:agMed,xiaAguaItens:xiaAguaItens,sisLanc:function(){return sisLanc();},slCalc:slCalc,slSaxton:slSaxton,slTalSit:slTalSit,slPerfil:slPerfil,xiaSolo:xiaSolo,kvSet:kvSet,kvGet:kvGet,refreshDraftBanner:refreshDraftBanner,notifs:notifs,anot:anot,aspDe:aspDe,saidaDe:saidaDe,mm64:mm64,ckRes:ckRes,buildPDFck:buildPDFck,xlsxCk:xlsxCk,CK0:CK0,calc:calc,buildPDF:buildPDF,xlsxAval:xlsxAval,D:D,S:S,derive:derive,parseZap:parseZap,irrCons:irrCons,irrDia:irrDia,irrItens:irrItens,agrega:agrega,isoSem:isoSem,sisCb:sisCb,areaTal:areaTal,stPivo:stPivo,stTarefa:stTarefa,CTM:CTM,CT0:CT0,horAtual:horAtual,addMeses:addMeses,buildPDFct:buildPDFct,xlsxCt:xlsxCt,put:put};
+window.__im={enCasaAno:enCasaAno,enRanking:enRanking,enPerdas:enPerdas,enXiaCasas:enXiaCasas,enLerPdf:enLerPdf,enLinhas:enLinhas,enFatura:enFatura,enImportarTokens:enImportarTokens,enAvisos:enAvisos,enMeses:enMeses,enSug:enSug,enVol:enVol,enFaltando:enFaltando,xiaEnergia:xiaEnergia,xiaEnItens:xiaEnItens,xlsxEnergia:xlsxEnergia,enMerge:enMerge,fnLerPdf:fnLerPdf,fnImportar:fnImportar,fnCalcula:fnCalcula,prSit:prSit,xiaPressao:xiaPressao,xiaPresItens:xiaPresItens,prImportarArquivos:prImportarArquivos,xiaAgua:xiaAgua,agColetas:agColetas,agCfg:agCfg,agMed:agMed,xiaAguaItens:xiaAguaItens,sisLanc:function(){return sisLanc();},slCalc:slCalc,slSaxton:slSaxton,slTalSit:slTalSit,slPerfil:slPerfil,xiaSolo:xiaSolo,kvSet:kvSet,kvGet:kvGet,refreshDraftBanner:refreshDraftBanner,notifs:notifs,anot:anot,aspDe:aspDe,saidaDe:saidaDe,mm64:mm64,ckRes:ckRes,buildPDFck:buildPDFck,xlsxCk:xlsxCk,CK0:CK0,calc:calc,buildPDF:buildPDF,xlsxAval:xlsxAval,D:D,S:S,derive:derive,parseZap:parseZap,irrCons:irrCons,irrDia:irrDia,irrItens:irrItens,agrega:agrega,isoSem:isoSem,sisCb:sisCb,areaTal:areaTal,stPivo:stPivo,stTarefa:stTarefa,CTM:CTM,CT0:CT0,horAtual:horAtual,addMeses:addMeses,buildPDFct:buildPDFct,xlsxCt:xlsxCt,put:put};
 boot();refreshDraftBanner();schedule();
 })();
 </script>

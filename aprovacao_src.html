@@ -1,4 +1,4 @@
-<title>IrrigaManager v0.12.0 · Pressão dos pivôs (ITENS 130 a 133)</title>
+<title>IrrigaManager v0.14.0 · Energia por casa de bomba (ITENS 138 a 141)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>/* Página de aprovação no padrão de docs/padrao-pagina-aprovacao.md: marfim e ouro (Claro), azul-noite e ouro (Escuro),
@@ -88,22 +88,25 @@ textarea{width:100%;min-height:44px;border:1px solid var(--bd);border-radius:var
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<div class="topo"><div class="topo-in"><b>IrrigaManager · v0.12.0</b><span id="cont">0 de 0 respondidos</span><span class="sp"></span><button type="button" class="bt pr" id="copiar">Copiar respostas</button></div></div>
+<div class="topo"><div class="topo-in"><b>IrrigaManager · v0.14.0</b><span id="cont">0 de 0 respondidos</span><span class="sp"></span><button type="button" class="bt pr" id="copiar">Copiar respostas</button></div></div>
 <main>
-<h1>IrrigaManager v0.12.0 · Pressão de funcionamento dos pivôs (FieldNet)</h1>
-<p class="sub">Feita a partir dos 9 relatórios “Irrigação diária” do FieldNet (08/11 a 08/12/2026) e das respostas de 08/12: faixa = pressão de projeto da carta Senninger ±10%, Pivô 09 sem leitura, relatório a cada 30 dias, e horas, área irrigada e vazão média no relatório. <b>PROPOSTA</b> é o app de verdade, com os <b>9 relatórios já importados</b> no app publicado; <b>HOJE</b> é a versão 0.11.1 (aprovada).</p>
+<h1>IrrigaManager v0.14.0 · Energia por casa de bomba e ranking de perdas</h1>
+<p class="sub">Plano aprovado em 08/12: relatório por casa de bomba de todos os meses, gráficos de consumo e ranking das casas com prejuízo (multas, juros e as outras perdas). As telas usam as 120 faturas que você mandou (mar/2025 a out/2026), no modo de teste. <b>PROPOSTA</b> é o app de verdade; <b>HOJE</b> é a versão 0.13.0 (aprovada). Junto vão os ajustes da leitura das faturas (0.13.1): modelo de jan/2026, refaturamento e demanda complementar.</p>
 <ul class="como"><li>Toque numa imagem para ampliar. Na imagem ampliada, toque de novo para alternar entre HOJE e PROPOSTA.</li><li>As respostas ficam guardadas neste aparelho até você copiar.</li></ul>
 <div id="itens" style="display:contents"></div>
 <section class="fim" aria-labelledby="fimT">
  <h2 id="fimT">O que ainda falta</h2>
  <ul>
+  <li>Casas de bomba das UCs 58105320 (sugestão CBR11), 9008166, 59165018, 59155104, 58255715 e 6354197 (ligar no app).</li>
+  <li>2ª vias originais das faturas que vieram como imagem; set/2026 de 61330354 e 59165018; jul e ago da 6354197.</li>
+  <li>Clima e manejo diário (revisto), quando você quiser retomar.</li>
   <li>Pivô 09: conferir o sensor de pressão no FieldNet.</li>
   <li>Casas de bomba de Jaguaruana para pH e CE (quando você definir).</li>
   <li>Formulário de limpeza de linhas e filtros (aba “Imprimir campo (2)” da planilha), se quiser no app.</li>
   <li>Jaguaruana: modelo do WhatsApp, lâmina nos relatórios e campos de bomba e válvula (guardados para depois).</li>
   <li>Firebase: acesso em vários aparelhos e perfis.</li>
  </ul>
- <p>Testes: <b>tools/testes/t_pressao.js</b> (24 verificações) e os outros 14, todos passando (504 no total).</p>
+ <p>Testes: <b>tools/testes/t_energia_casas.js</b> (23 verificações) e os outros 16, todos passando (570 no total).</p>
  <button type="button" class="bt pr gr" id="copiar2">Copiar respostas</button><span id="copiado" role="status"></span><pre id="saida" hidden></pre>
 </section>
 </main>
@@ -112,18 +115,16 @@ textarea{width:100%;min-height:44px;border:1px solid var(--bd);border-radius:var
 (function(){'use strict';
 var IM=/*SHOTS*/;
 var S=IM.src,DM=IM.dim;
-var REF='tools/testes/t_pressao.js';
+var REF='tools/testes/t_energia_casas.js';
 var G=[
-{g:'Aba Pivôs',it:[
- {t:'Importar o relatório “Irrigação diária” do FieldNet (PDF)',p:['Botão <b>Importar relatório FieldNet (PDF)</b> no novo quadro da aba Pivôs; dá para escolher os 9 PDFs de uma vez.','O app lê sozinho, dentro do navegador: o <b>pivô</b> e o <b>período</b> do título, a <b>tabela por dia</b> (horas de funcionamento, área irrigada e vazão média) e o <b>gráfico “Pressão e posição”</b>, lendo a linha azul da pressão pelos pixels. <b>Volume aplicado e profundidade ficam de fora</b>, como você pediu.','A escala do eixo de pressão muda de pivô para pivô (0 a 1,0; 3,0; 3,5; 4,0; 4,5 bar) e é detectada sozinha. Na <b>prévia</b> você confere o pivô, a escala e a pressão antes de salvar, e pode corrigir.','Reimportar o mesmo período substitui os dias (não duplica). PDF que não é do FieldNet mostra erro e não salva.'],r:'9 PDFs lidos sem erro; Pivô 01 com escala 0 a 3,0 e ≈ 2,44 bar; Pivô 09 sem leitura; mudar a escala recalcula; reimportar não duplica; arquivo errado recusado',par:[['Aba Pivôs','h_pivos','pr_quadro'],['Prévia da importação',null,'pr_previa']]},
- {t:'Quadro “Pressão de funcionamento” e detalhe do pivô',p:['Por pivô: <b>pressão em operação</b> (mediana dos últimos 7 dias de uso) com a <b>pressão de projeto da carta Senninger</b>, situação <b>Dentro da faixa / Acima / Abaixo</b> (±10%), variação no mês (p10 a p90) e em relação às semanas anteriores, <b>horas de funcionamento</b>, <b>área irrigada</b> e <b>vazão média</b> dos últimos 30 dias, e dias parados.','Clicar no pivô abre o detalhe: cartões de pressão, projeto, variação e a pressão final da última uniformidade (para comparar); linha <b>Funcionamento nos últimos 30 dias</b> (horas, hectares, vazão, dias parados); <b>gráfico da pressão diária</b> (mediana e faixa p10 a p90) com a faixa de projeto sombreada e dica ao passar o mouse; tabela dia a dia com horas, área irrigada, vazão, pressão mediana, mín. a máx. e pressão parado.','A vazão do FieldNet é a cadastrada na plataforma (igual à da carta), não medida; o app avisa isso na tela.','<b>Primeira leitura</b> (últimos 7 dias de uso): 01 2,45 bar (+11%), 02 4,16 (+14%), 03 3,10 (+30%), 04 dentro, 05 2,22 (−26%), 06 3,01 (−11%), 07 dentro, 09 sem leitura, 10 1,77 (+11%, caiu 24% em relação às semanas anteriores).'],r:'Pivô 01: ≈ 2,45 bar × projeto 2,20 (+11%), 217,6 h, 328,8 ha e 57,2 L/s em 30 dias, 5 dias parados; 08/11 com 9,5 h, 12,91 ha e ≈ 2,31 bar; detalhe com 31 dias; dica do gráfico',par:[['Pivô 03 (acima +30%)',null,'pr_p03'],['Pivô 01',null,'pr_p01'],['Quadro no celular',null,'pr_quadro_cel'],['Detalhe no celular',null,'pr_p03_cel']]}
-]},
-{g:'Integrações',it:[
- {t:'X-IA, sininho e Relatórios',p:['<b>X-IA</b>: avisa pivô com pressão fora da faixa (atenção acima de 10%, urgente acima de 20%), pressão que <b>caiu ou subiu 10% ou mais</b> em relação às semanas anteriores (com o que verificar: vazamento, bocais gastos, bomba; ou entupimento, válvula, regulagem) e pivô sem leitura de pressão. O assistente ganhou a ferramenta <b>pressao</b> (ex.: “Algum pivô está com a pressão fora da faixa?”).','<b>Sininho</b>: avisa quando o relatório de um pivô passa de <b>30 dias</b> sem atualização.','<b>Relatórios → Pressão dos pivôs</b> e <b>Excel</b> com as abas “Pressão por pivô” (com horas, área e vazão de 30 dias) e “Diário”.'],r:'X-IA lista os pivôs fora da faixa e o 09 sem leitura; ferramenta devolve 31 dias sem volume; sino avisa após 30 dias; Excel gerado',par:[['X-IA',null,'p_xia'],['Relatórios',null,'pr_rel']]},
- {t:'Configurações da pressão',p:['Cartão <b>Pressão dos pivôs</b> em Configurações: faixa em torno da pressão de projeto (±10%) e dias para avisar relatório desatualizado (30).','A pressão de projeto vem da carta Senninger de cada pivô, já cadastrada na aba Aspersores.'],r:'faixa de ±15% deixa o Pivô 01 dentro; volta para ±10%',par:[['Configurações',null,'pr_cfg']]}
+{g:'Energia por casa de bomba',it:[
+ {t:'Seções na aba Gestão de energia e tabela casa de bomba × mês',p:['A aba ganhou três seções: <b>Painel</b> (o de hoje), <b>Por casa de bomba</b> e <b>Ranking de perdas</b>.','<b>Casa de bomba × mês</b>: cada linha é uma casa (soma das UCs ligadas a ela) ou o uso (Escritório); UC ainda sem casa aparece com o próprio número. Colunas de jan a dez e o total do ano; escolha o ano (2024, 2025, 2026).','Escolha o valor das células: <b>kWh, R$, R$/kWh, kWh/m³</b> (com o volume bombeado da Gestão de irrigação) ou <b>Perdas R$</b>. Linha de total por mês. Mês só com o histórico da Enel aparece em itálico.','UCs desativadas ficam fora, como combinado.'],r:'tabela de jan a dez; CBR03 no topo em 2026 com R$ 215.232; troca de valor e de ano sem erro',par:[['Aba Gestão de energia','h_painel','ec_casas']]},
+ {t:'Gráficos de consumo e comparação entre casas',p:['Gráfico de <b>barras empilhadas por casa de bomba</b>, mês a mês, em kWh ou em R$ (segue o valor escolhido), com dica ao passar o mouse.','<b>Comparação entre casas</b> no ano: R$ por kWh, kWh por m³ bombeado e quanto da fatura foi perda (vermelho acima de 20%).','Clicar na casa abre o <b>detalhe</b>: faturas, consumo e perdas do ano, R$/kWh, gráfico do consumo mensal (ponta, fora da ponta e reservado), <b>gráfico das perdas por mês por tipo</b> e as UCs da casa.'],r:'dica do gráfico com as casas e o total do mês; detalhe da CBR03 com 10 faturas, 429.654 kWh e R$ 88.032 de perdas',par:[['Detalhe da casa (CBR03)',null,'ec_casa']]},
+ {t:'Ranking das casas de bomba com prejuízo',p:['<b>Perdas</b> = ultrapassagem de demanda + <b>demanda complementar</b> (contratada sem uso) + reativo excedente + multa e juros + energia na ponta.','Período: ano (2025, 2026), últimos 12 meses ou últimos 3 meses. Quadro com o total de perdas, % das faturas, <b>quanto seria no ano no ritmo atual</b> e o total por tipo.','Lista do maior para o menor prejuízo, com barra por tipo de perda, % da fatura e a <b>ação sugerida</b> (rever a demanda contratada, corrigir o fator de potência, pagar no prazo, sair da ponta). Lista das perdas por fatura, da maior para a menor.','<b>2026 até outubro</b>: R$ 144.397 de perdas (27% de R$ 539.696). CBR03 em 1º com R$ 88.032 (41% das faturas dela, R$ 51.067 só de ultrapassagem); UC 9008166 R$ 21.731 (demanda complementar R$ 10.511); UC 58105320 R$ 16.592; CBR09 R$ 12.546.'],r:'ranking 2026 com CBR03 em 1º; soma dos tipos = total; últimos 3 meses de ago a out/2026; clicar abre a casa',par:[['Ranking de perdas',null,'ec_ranking'],['No celular',null,'ec_cel']]},
+ {t:'Relatórios, Excel, X-IA e ajustes da leitura das faturas',p:['<b>Relatórios → Gestão de energia</b>: ranking de perdas do ano e valor das faturas por casa de bomba (mês a mês, total e perdas).','<b>Excel</b> com as abas novas <b>Casa × mês</b> (kWh e R$ de cada mês), <b>Ranking de perdas</b> (por ano, com a ação) e <b>Perdas por fatura</b>.','<b>X-IA</b>: a ferramenta energia responde por casa de bomba e pelo ranking (ex.: “qual casa teve mais multa em 2026?”).','<b>Leitura das faturas (0.13.1)</b>: modelo de jan/2026 (sem “UC / UC”), fatura com o número da instalação (9007508 → 61330354), fatura <b>refaturada</b> substitui a anterior, e o item <b>demanda complementar</b> com aviso urgente. PDF salvo como imagem pede a 2ª via original.'],r:'Excel com as 3 abas novas; X-IA com o ranking de 2026; 570 verificações passando',par:[['Relatórios','h_rel','ec_rel']]}
 ]}];
-(function(){var n=130;G.forEach(function(g){g.it.forEach(function(it){it.n=n++;});});})();
-var host=document.getElementById('itens'),KEY='im-aprov-v0120',sv={};try{sv=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){sv={};}
+(function(){var n=138;G.forEach(function(g){g.it.forEach(function(it){it.n=n++;});});})();
+var host=document.getElementById('itens'),KEY='im-aprov-v0140',sv={};try{sv=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){sv={};}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(sv));}catch(e){}}
 var TOT=0,PARES={};
 function fig(lado,k,par,leg,cel,cap){if(!k)return '<figure class="'+lado+(cel?' cel':'')+'"><figcaption>'+(lado==='hoje'?'HOJE':'PROPOSTA')+'</figcaption><div class="vazio">'+(lado==='hoje'?'Não existe hoje.':'')+'</div></figure>';
@@ -141,7 +142,7 @@ G.forEach(function(gr){var h=document.createElement('h2');h.className='grupo';h.
  });});
 function cont(){var n=0;Object.keys(sv).forEach(function(k){if(sv[k].v)n++;});document.getElementById('cont').textContent=n+' de '+TOT+' respondidos';}
 cont();
-function texto(){var o=['IrrigaManager v0.12.0 · Pressão dos pivôs · respostas',''];G.forEach(function(gr){o.push(gr.g);gr.it.forEach(function(it){var s=sv[it.n]||{};o.push('ITEM '+it.n+' · '+it.t.replace(/<[^>]+>/g,'')+': '+(s.v||'Sem resposta'));if(s.c&&s.c.trim())o.push('  Comentário: '+s.c.trim());});o.push('');});return o.join('\n');}
+function texto(){var o=['IrrigaManager v0.14.0 · Energia por casa de bomba · respostas',''];G.forEach(function(gr){o.push(gr.g);gr.it.forEach(function(it){var s=sv[it.n]||{};o.push('ITEM '+it.n+' · '+it.t.replace(/<[^>]+>/g,'')+': '+(s.v||'Sem resposta'));if(s.c&&s.c.trim())o.push('  Comentário: '+s.c.trim());});o.push('');});return o.join('\n');}
 function copiar(){var t=texto(),out=document.getElementById('saida'),ok=document.getElementById('copiado');out.textContent=t;out.hidden=false;
  function done(){ok.textContent='Copiado. Cole na conversa.';}
  function fb(){var r=document.createRange();r.selectNodeContents(out);var s=window.getSelection();s.removeAllRanges();s.addRange(r);try{if(document.execCommand('copy'))done();else ok.textContent='Selecionei o texto abaixo: copie com Ctrl+C ou segurando o dedo.';}catch(e){ok.textContent='Selecionei o texto abaixo: copie com Ctrl+C ou segurando o dedo.';}}

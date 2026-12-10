@@ -20,7 +20,7 @@ function confere(nome, ok, extra) { console.log((ok ? 'OK    ' : 'FALHOU ') + no
     confere('menu em ' + w + ' px: nenhum nome cortado ou quebrado', corta.length === 0, corta.join(', '));
     if (w === 1280) {
       const nomes = await pg.$$eval('.rail>button:not(.mais) .lg', x => x.map(e => e.textContent));
-      confere('menu na ordem pedida', nomes.join(' | ') === 'X-IA · Irrigação inteligente | Mapa | Pivôs | Uniformidade de irrigação | Monitoramento | Gestão de irrigação | Checklist | Aspersores | Cartilha de manutenção | Relatórios | Configurações', nomes.join(' | '));
+      confere('menu na ordem pedida', nomes.join(' | ') === 'X-IA · Irrigação inteligente | Mapa | Pivôs | Uniformidade de irrigação | Monitoramento | Gestão de irrigação | Checklist | Aspersores | Cartilha de manutenção | Gestão de energia | Relatórios | Configurações', nomes.join(' | '));
       confere('“Ações” saiu do menu e “Mais” não aparece no computador', !(await pg.$('.rail>button[disabled]')) && !(await pg.locator('.rail .mais').isVisible()));
       await pg.click('.rail [data-go="xia"]'); await pg.waitForTimeout(150);
       confere('X-IA abre o painel de recomendações', (await pg.textContent('h1')).includes('X-IA') && (await pg.textContent('#main')).includes('Painel de recomendações'));
@@ -30,7 +30,7 @@ function confere(nome, ok, extra) { console.log((ok ? 'OK    ' : 'FALHOU ') + no
       // Central de Relatórios
       await pg.click('.rail [data-go="rel"]'); await pg.waitForTimeout(200);
       const abas = await pg.$$eval('[data-rls]', x => x.map(b => b.textContent));
-      confere('Relatórios com 9 abas', abas.join(',') === 'Resumo do mês,Irrigação,Uniformidade,Umidade do solo,Água de irrigação,Pressão dos pivôs,Bocais,Checklist,Horímetros e manutenção', abas.join(','));
+      confere('Relatórios com 10 abas', abas.join(',') === 'Resumo do mês,Irrigação,Uniformidade,Umidade do solo,Água de irrigação,Pressão dos pivôs,Gestão de energia,Bocais,Checklist,Horímetros e manutenção', abas.join(','));
       // Resumo de novembro de 2026 (último mês com consumo no histórico)
       let mes = await pg.evaluate(() => document.querySelector('[data-act="rlMes"]').nextElementSibling.textContent);
       for (let i = 0; i < 24 && mes !== 'novembro de 2026'; i++) { await pg.click('[data-act="rlMes"][data-d="-1"]'); await pg.waitForTimeout(60); mes = await pg.evaluate(() => document.querySelector('[data-act="rlMes"]').nextElementSibling.textContent); }
@@ -74,7 +74,7 @@ function confere(nome, ok, extra) { console.log((ok ? 'OK    ' : 'FALHOU ') + no
   confere('celular: Gestão, Mapa, Pivôs, X-IA, Relatórios e Mais', barra.join(',') === 'Gestão,Mapa,Pivôs,X-IA,Relatórios,Mais', barra.join(','));
   await pg.click('.rail .mais'); await pg.waitForTimeout(120);
   const mais = await pg.$$eval('.msheet [data-go]', x => x.map(b => b.textContent));
-  confere('“Mais” abre os outros itens', mais.join(',') === 'Uniformidade de irrigação,Monitoramento,Checklist,Aspersores,Cartilha de manutenção,Configurações', mais.join(','));
+  confere('“Mais” abre os outros itens', mais.join(',') === 'Uniformidade de irrigação,Monitoramento,Checklist,Aspersores,Cartilha de manutenção,Gestão de energia,Configurações', mais.join(','));
   await pg.click('.msheet [data-go="ck"]'); await pg.waitForTimeout(150);
   confere('escolher no “Mais” abre a aba e fecha a lista', (await pg.textContent('h1')) === 'Checklist' && !(await pg.$('.msheet')) && (await pg.textContent('.rail .mais')).includes('Checklist'));
   await pg.click('.rail .mais'); await pg.waitForTimeout(80); await pg.keyboard.press('Escape'); await pg.waitForTimeout(80);
