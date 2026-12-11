@@ -1,5 +1,25 @@
 # Histórico de versões
 
+## 0.19.2 · 11/12/2026 · Mapa e perfil hídrico lado a lado (aprovada em 11/12/2026, itens 173 e 174; substitui o item 170)
+
+Ajuste do item 170 pela referência de 11/12: talhões como seletores, perfil ao lado ou abaixo, mapa e perfil cabendo na tela sem rolar; talhão só com a cor.
+
+- Perfil hídrico: cartão "Mapa hídrico dos talhões" (título, talhões com dados, Imagem | Satélite e contagens por situação) e o painel do talhão ao lado; a altura dos dois é ajustada ao que sobra da tela (só o painel rola por dentro). No celular, empilhados.
+- Painel do talhão: indicadores 2×2, barra PMP → SAT, consumo e autonomia, recomendação, última irrigação (data, lâmina, turno, dias), "Camadas, histórico e análise completa" recolhido e ✕ para fechar; talhão sem análise com "+ Nova análise".
+- Resumo por talhão em cartões embaixo, aberto no computador e recolhido no celular.
+- t_mapa_sat.js com 41 verificações.
+
+## 0.19.1 · 11/12/2026 · Mapa no Perfil hídrico, mais leve, com desenho de pivôs e áreas (itens 171 e 172 aprovados em 11/12/2026; item 170 sem resposta)
+
+Pedidos de 11/12: mapa no Perfil hídrico como seletor, talhão só com a cor, mapa lento, criar pivôs (4 quadrantes) e áreas quadradas como a RU35.
+
+- Umidade do solo → Perfil hídrico: mapa no topo; tocar num talhão (pivô ou área) mostra o perfil dele abaixo e destaca o talhão; no celular a tela desce até o perfil. A aba "Mapa" separada saiu.
+- Talhão só com a cor da umidade (sem %), no Perfil hídrico e no Mapa; nome e % no toque/mouse.
+- Mapa mais leve: durante arrastar/zoom a camada dos pivôs só se move (transform) e é redesenhada no fim; posição gravada só no fim; tiles do zoom anterior ficam até os novos chegarem. Corrigido o empilhamento que escondia os pivôs sob as imagens.
+- Ajustar pivôs no satélite: + Novo pivô (desenhar: centro e arrastar até a borda), Redesenhar, raio (− + barra e ponto da borda), fatias (inteiro, 2, 4 quadrantes, Talhões… com o nome de cada fatia), giro ↺ ↻ 15°.
+- Áreas que não são pivô (coleção nova "areas"): + Área retangular e + Área livre, nome do talhão, projeto/setor e ha; cantos e posição ajustáveis; entram em slTals (Perfil hídrico, análises, laudos) e no mapa com a cor da umidade.
+- t_mapa_sat.js com 36 verificações; t_solo.js ajustado (talhão só com a cor).
+
 ## 0.19.0 · 11/12/2026 · Mapa com satélite ao vivo (aprovada em 11/12/2026, itens 167 a 169)
 
 Plano aprovado em 11/12: Esri como principal, Mapbox e Google como opção, Sentinel-2 2016 sem chave; pivôs em círculos com talhões em fatias, como no mapa atual.

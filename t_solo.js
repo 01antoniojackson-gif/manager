@@ -83,7 +83,8 @@ async function vai(pg, v) { const b = pg.locator('.rail > [data-go="' + v + '"]'
   await vai(pg, 'mapa'); await pg.waitForTimeout(150); await pg.click('[data-sll="solo"]'); await pg.waitForTimeout(200);
   const cor = await pg.evaluate(() => { const p = document.querySelector('path[data-p="p01"][data-t="3"]'); return p && p.getAttribute('fill'); });
   const txt = await pg.$$eval('#ovl text', x => x.map(e => e.textContent).filter(t => /%$/.test(t)));
-  confere('mapa: RU36 pintado pela situação e com a umidade em cima', !!cor && cor !== 'var(--tx3)' && txt.length >= 1, cor + ' · ' + txt.join(','));
+  const tit = await pg.evaluate(() => { const p = document.querySelector('path[data-p="p01"][data-t="3"] title'); return p && p.textContent; });
+  confere('mapa: RU36 pintado pela situação, só a cor no talhão (a % fica no nome ao tocar)', !!cor && cor !== 'var(--tx3)' && txt.length === 0 && /RU36 · Pivô 01 · \w+ \d+,\d%/.test(tit || ''), cor + ' · ' + tit);
   await pg.click('path[data-p="p01"][data-t="3"]'); await pg.waitForTimeout(200);
   confere('clicar no talhão abre o perfil hídrico no painel', (await pg.textContent('.side')).includes('RU36') && (await pg.textContent('.side')).includes('Déficit p/ CC'));
 
