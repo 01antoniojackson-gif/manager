@@ -42,7 +42,7 @@ function confere(nome, ok, extra) { console.log((ok ? 'OK    ' : 'FALHOU ') + no
   confere('pivô 07: 135 aspersores, 28 tampões, 6 torres, 160,5 m³/h, 367,74 m', JSON.stringify(a7) === '[135,28,6,160.5,367.74]', JSON.stringify(a7));
   confere('pivô 07: 6 vãos e balanço', (await main()).includes('Vão 6') && (await main()).includes('Balanço'));
   await ir('mapa');
-  confere('Mapa de Jaguaruana sem imagem, com o pivô 07 e o painel', (await main()).includes('Mapa de Jaguaruana ainda sem imagem') && (await main()).includes('Fazenda Jaguaruana'));
+  confere('Mapa de Jaguaruana no satélite (sem imagem fixa), com o pivô 07 e o painel', !!(await pg.$('#gmbox')) && (await main()).includes('Nenhum pivô de Jaguaruana posicionado no satélite') && (await main()).includes('Fazenda Jaguaruana'));
   await ir('cfg');
   confere('Configurações de Jaguaruana com o cadastro dos projetos', (await main()).includes('Jaguaruana'));
   await fz('lim');

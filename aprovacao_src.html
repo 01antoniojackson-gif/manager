@@ -1,4 +1,4 @@
-<title>IrrigaManager v0.18.3 · Cada laudo no seu talhão (ITENS 165 e 166)</title>
+<title>IrrigaManager v0.19.0 · Mapa com satélite ao vivo (ITENS 167 a 169)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>/* Página de aprovação no padrão de docs/padrao-pagina-aprovacao.md: marfim e ouro (Claro), azul-noite e ouro (Escuro),
@@ -88,10 +88,10 @@ textarea{width:100%;min-height:44px;border:1px solid var(--bd);border-radius:var
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<div class="topo"><div class="topo-in"><b>IrrigaManager · v0.18.3</b><span id="cont">0 de 0 respondidos</span><span class="sp"></span><button type="button" class="bt pr" id="copiar">Copiar respostas</button></div></div>
+<div class="topo"><div class="topo-in"><b>IrrigaManager · v0.19.0</b><span id="cont">0 de 0 respondidos</span><span class="sp"></span><button type="button" class="bt pr" id="copiar">Copiar respostas</button></div></div>
 <main>
-<h1>IrrigaManager v0.18.3 · Cada laudo cai no seu talhão</h1>
-<p class="sub">Pedido de 10/12 (“quero uma forma que eu envie todos os laudos e eles se encaixem nos seus talhões”), depois do laudo da RU44 ter virado “A30”. <b>PROPOSTA</b> é o app de verdade importando os seus laudos da RU44 e da RU64 de uma vez; <b>HOJE</b> é a versão 0.18.2 com os mesmos arquivos.</p>
+<h1>IrrigaManager v0.19.0 · Mapa com satélite ao vivo</h1>
+<p class="sub">Plano aprovado em 11/12 (Esri principal, Mapbox e Google como opção, Sentinel-2 2016 sem chave; pivôs em círculos como no mapa atual). <b>PROPOSTA</b> é o app de verdade, mas <b>o fundo de satélite das fotos é simulado</b> (aqui não tenho internet; no seu computador vêm as imagens reais) e as umidades do mapa são de exemplo. <b>HOJE</b> é a versão 0.18.3.</p>
 <ul class="como"><li>Toque numa imagem para ampliar. Na imagem ampliada, toque de novo para alternar entre HOJE e PROPOSTA.</li><li>As respostas ficam guardadas neste aparelho até você copiar.</li></ul>
 <div id="itens" style="display:contents"></div>
 <section class="fim" aria-labelledby="fimT">
@@ -108,7 +108,7 @@ textarea{width:100%;min-height:44px;border:1px solid var(--bd);border-radius:var
   <li>Jaguaruana: modelo do WhatsApp, lâmina nos relatórios e campos de bomba e válvula (guardados para depois).</li>
   <li>Firebase: acesso em vários aparelhos e perfis.</li>
  </ul>
- <p>Testes: <b>tools/testes/t_solo_textura.js</b> (41 verificações) e os outros 17, todos passando (648 no total).</p>
+ <p>Testes: <b>tools/testes/t_mapa_sat.js</b> (23 verificações) e os outros 18, todos passando (670 no total).</p>
  <button type="button" class="bt pr gr" id="copiar2">Copiar respostas</button><span id="copiado" role="status"></span><pre id="saida" hidden></pre>
 </section>
 </main>
@@ -117,14 +117,15 @@ textarea{width:100%;min-height:44px;border:1px solid var(--bd);border-radius:var
 (function(){'use strict';
 var IM=/*SHOTS*/;
 var S=IM.src,DM=IM.dim;
-var REF='tools/testes/t_solo_textura.js';
+var REF='tools/testes/t_mapa_sat.js';
 var G=[
-{g:'Cada laudo cai no seu talhão',it:[
- {t:'Reconhecimento do talhão',p:['O laudo da RU44 traz a gleba <b>“RU4423521”</b> (nome + código) e a profundidade “0 a 30 cm”; o app lia o “a 30” como talhão <b>A30</b>. Agora: apelido já ligado → gleba igual a um talhão → <b>nome do arquivo</b> (RUS_SOL_<b>RU44</b>_…) → gleba que começa com o nome do talhão (<b>RU44</b>23521) → talhão novo.','A profundidade nunca mais vira nome de talhão. A prévia mostra “gleba no laudo: RU4423521” para conferir.','Resultado com os seus arquivos: RU44 → <b>RU44 · Pivô 03</b> (0-20, “no laudo: 0-30 cm”, areia franca, 82,5/7,3/10,2%); RU64 → talhão novo, guardado. É só selecionar todos os PDFs e salvar.'],r:'RU44 no Pivô 03 sozinho; sem A30',par:[['Importar os laudos da RU44 e da RU64 juntos','h_prev','p_prev']]},
- {t:'Ligar a um talhão e apelido',p:['No quadro <b>Laudos guardados</b>, cada laudo tem “ligar a um talhão…” + <b>Ligar</b>: passa a textura e a química para o talhão escolhido, sem importar de novo.','O app <b>lembra</b> a ligação: o próximo laudo com o mesmo nome de gleba já cai no talhão. O mesmo vale quando você troca o talhão na prévia antes de salvar.','O “A30” que ficou guardado aí: é só usar “apagar” (ou Ligar ao RU44) e importar de novo.'],r:'648 verificações passando (5 novas)',par:[['Laudos guardados com Ligar',null,'p_pend']]}
+{g:'Mapa com satélite ao vivo',it:[
+ {t:'Satélite ao vivo no mapa',p:['No <b>Mapa</b> (e na nova aba <b>Umidade do solo → Mapa</b>): botão <b>Imagem | Satélite</b>. No satélite você arrasta, dá zoom na roda do mouse, nos botões + − ou com dois dedos no celular, e ⌖ enquadra todos os pivôs.','Os pivôs continuam em <b>círculos com os talhões em fatias</b>, como hoje, com as camadas <b>Manutenção</b> e <b>Umidade do solo</b> (cores e % da última análise). Tocar num talhão abre o painel ao lado.','Jaguaruana, que não tinha imagem, passa a usar o satélite.','<b>Onde funciona:</b> Firebase, GitHub Pages ou o index.html no computador. No link do claude.ai as imagens de fora são bloqueadas: o app avisa e oferece “Usar a imagem fixa”.'],r:'zoom, arrastar e camada de umidade no satélite',par:[['Mapa (manutenção)','h_mapa','p_mapa'],['Camada Umidade do solo (umidades de exemplo)',null,'p_solo']]},
+ {t:'Colocar os pivôs no satélite',p:['Em <b>Ajustar pivôs no mapa</b>: escolha o pivô, toque em <b>Posicionar no mapa</b> e depois no centro do pivô na imagem.','Com <b>2 pivôs</b> posicionados, <b>Alinhar os outros pela imagem</b> coloca os demais da área na posição e no tamanho certos, usando o mapa fixo de hoje. Depois é só conferir.','Ajuste fino: arraste o ponto laranja, raio em <b>metros</b> e giro dos talhões. Fica salvo com latitude e longitude reais.'],r:'2 pivôs posicionados → 6 de 6 alinhados',par:[['Ajustar pivôs no satélite',null,'p_editar']]},
+ {t:'Provedor, chave e controle de uso',p:['<b>Configurações → Mapa de satélite</b>: provedor (Esri, Mapbox, Google ou Sentinel-2 2016 sem chave), chave e vencimento. A chave fica no app e o campo aparece vazio por segurança. Cole a sua chave da Esri aqui (não no chat).','Aviso no sininho 30 dias antes de a chave vencer. Contador aproximado de imagens carregadas no mês neste navegador; o consumo real fica no painel da Esri (2 milhões grátis, pagamento por uso desligado).','Atribuição de cada provedor no canto do mapa, como os termos pedem.'],r:'670 verificações passando (23 novas)',par:[['Configurações',null,'p_cfg'],['Satélite bloqueado (link do claude.ai)',null,'p_bloq']]}
 ]}];
-(function(){var n=165;G.forEach(function(g){g.it.forEach(function(it){it.n=n++;});});})();
-var host=document.getElementById('itens'),KEY='im-aprov-v0183',sv={};try{sv=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){sv={};}
+(function(){var n=167;G.forEach(function(g){g.it.forEach(function(it){it.n=n++;});});})();
+var host=document.getElementById('itens'),KEY='im-aprov-v0190',sv={};try{sv=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){sv={};}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(sv));}catch(e){}}
 var TOT=0,PARES={};
 function fig(lado,k,par,leg,cel,cap){if(!k)return '<figure class="'+lado+(cel?' cel':'')+'"><figcaption>'+(lado==='hoje'?'HOJE':'PROPOSTA')+'</figcaption><div class="vazio">'+(lado==='hoje'?'Não existe hoje.':'')+'</div></figure>';
@@ -142,7 +143,7 @@ G.forEach(function(gr){var h=document.createElement('h2');h.className='grupo';h.
  });});
 function cont(){var n=0;Object.keys(sv).forEach(function(k){if(sv[k].v)n++;});document.getElementById('cont').textContent=n+' de '+TOT+' respondidos';}
 cont();
-function texto(){var o=['IrrigaManager v0.18.3 · Cada laudo no seu talhão · respostas',''];G.forEach(function(gr){o.push(gr.g);gr.it.forEach(function(it){var s=sv[it.n]||{};o.push('ITEM '+it.n+' · '+it.t.replace(/<[^>]+>/g,'')+': '+(s.v||'Sem resposta'));if(s.c&&s.c.trim())o.push('  Comentário: '+s.c.trim());});o.push('');});return o.join('\n');}
+function texto(){var o=['IrrigaManager v0.19.0 · Mapa com satélite ao vivo · respostas',''];G.forEach(function(gr){o.push(gr.g);gr.it.forEach(function(it){var s=sv[it.n]||{};o.push('ITEM '+it.n+' · '+it.t.replace(/<[^>]+>/g,'')+': '+(s.v||'Sem resposta'));if(s.c&&s.c.trim())o.push('  Comentário: '+s.c.trim());});o.push('');});return o.join('\n');}
 function copiar(){var t=texto(),out=document.getElementById('saida'),ok=document.getElementById('copiado');out.textContent=t;out.hidden=false;
  function done(){ok.textContent='Copiado. Cole na conversa.';}
  function fb(){var r=document.createRange();r.selectNodeContents(out);var s=window.getSelection();s.removeAllRanges();s.addRange(r);try{if(document.execCommand('copy'))done();else ok.textContent='Selecionei o texto abaixo: copie com Ctrl+C ou segurando o dedo.';}catch(e){ok.textContent='Selecionei o texto abaixo: copie com Ctrl+C ou segurando o dedo.';}}

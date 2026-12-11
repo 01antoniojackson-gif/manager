@@ -1,5 +1,16 @@
 # Histórico de versões
 
+## 0.19.0 · 11/12/2026 · Mapa com satélite ao vivo (aprovada em 11/12/2026, itens 167 a 169)
+
+Plano aprovado em 11/12: Esri como principal, Mapbox e Google como opção, Sentinel-2 2016 sem chave; pivôs em círculos com talhões em fatias, como no mapa atual.
+
+- Mapa e nova aba Umidade do solo → Mapa: fundo "Imagem | Satélite"; satélite ao vivo com arrastar, roda do mouse, + − e pinça no celular, ⌖ para enquadrar; motor de mapa próprio (sem biblioteca externa). Jaguaruana passa a usar o satélite.
+- Pivôs no satélite: Posicionar no mapa (toque no centro), "Alinhar os outros pela imagem" a partir de 2 pivôs (transformação de semelhança), arrastar o centro, raio em metros e giro; salvos com latitude e longitude.
+- Camadas Manutenção e Umidade do solo no satélite (mesmas cores e % do mapa fixo).
+- Configurações → Mapa de satélite: provedor, chave (guardada no app, campo mascarado) e vencimento; aviso 30 dias antes; contador aproximado de tiles do mês; atribuição de cada provedor.
+- Satélite bloqueado (link do claude.ai) ou chave errada: aviso com "Usar a imagem fixa".
+- Teste novo t_mapa_sat.js (23 verificações, tiles simulados); t_fazendas.js ajustado para Jaguaruana no satélite.
+
 ## 0.18.3 · 10/12/2026 · Cada laudo cai no seu talhão (aprovada em 10/12/2026, itens 165 e 166)
 
 Pedido de 10/12: "quero uma forma que eu envie todos os laudos e eles se encaixem nos seus talhões" (o laudo da RU44, gleba "RU4423521", 0 a 30 cm, virava "A30").
